@@ -1,0 +1,5 @@
+# Data attribution
+
+[examples.json](examples.json) contains 543 selected, reserialized examples from John MacFarlane's [CommonMark Spec 0.30](https://spec.commonmark.org/0.30/) ([JSON](https://spec.commonmark.org/0.30/spec.json), 19 June 2021). Input, expected output, numbering and source positions are unchanged. The subset and derived rendering data in this directory are distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The experimental interpretation and selection are ours. The authors and maintainers have not endorsed this study.
+
+The output differences come from [Marked](https://github.com/markedjs/marked) and [Mistune](https://github.com/lepture/mistune). Revision identifiers and original subjects are listed in [screen.csv](screen.csv). No application source is bundled. [forms.json](forms.json) contains test verdicts from the earlier [forms study](../../counterexamples/README.md) using MohammadAmin Zaheri, [Workarounds in Software Forms](https://doi.org/10.5281/zenodo.14292103), 2024, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
