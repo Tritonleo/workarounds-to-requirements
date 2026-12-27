@@ -1,0 +1,88 @@
+"""Outcome-side records only. No selection or generation module imports this file."""
+
+from goals import P, M, S
+
+# B -> (F, witness pattern, input, expected, witness citation, goal citation, evidence type)
+CASES = {
+    "1ae477e": (
+        "e1c3f8e",
+        ".x/**/*",
+        ".x/a/",
+        True,
+        (M, "7ed71cd", "test/patterns.js", 293),
+        (P, "1362559", "test/dotfiles.js", 25),
+        "cross",
+    ),
+    "e1c3f8e": (
+        "2282df0",
+        "a/!(b*)",
+        "a/b/c",
+        False,
+        (P, "2677de2", "test/extglobs.js", 352),
+        (P, "e1c3f8e", "test/slashes-posix.js", 251),
+        "disputed",
+    ),
+    "2282df0": (
+        "56083ef",
+        "**/!(*.d).ts",
+        "/file.d.something.ts",
+        True,
+        (P, "56083ef", "test/extglobs.js", 66),
+        None,
+        "reconstructed",
+    ),
+    "2f75242": (
+        "197671d",
+        "+(a)?(b)",
+        "aa",
+        True,
+        (P, "197671d", "test/extglobs.js", 277),
+        (P, "2f75242", "test/globstars.js", 203),
+        "same",
+    ),
+    "56083ef": (
+        "9f241ef",
+        "/!(*.d).{ts,tsx}",
+        "/file.d.ts",
+        False,
+        (P, "9f241ef", "test/extglobs.js", 75),
+        (P, "56083ef", "test/extglobs.js", 61),
+        "same",
+    ),
+    "f35d0b8": (
+        "35b00ba",
+        "@(a|a[)])b",
+        "a)b",
+        True,
+        (M, "35b00ba", "test/patterns.js", 341),
+        (M, "f35d0b8", "test/patterns.js", 329),
+        "same",
+    ),
+    "297b6c1": (
+        "fd0b3ab",
+        ".",
+        ".",
+        True,
+        (P, "2677de2", "test/non-globs.js", 37),
+        (P, "2677de2", "test/stars.js", 356),
+        "cross",
+    ),
+    "b378dc8": (
+        "7ed71cd",
+        "@(foo)*",
+        "foo",
+        True,
+        (M, "7ed71cd", "test/patterns.js", 584),
+        (M, "b378dc8", "test/patterns.js", 462),
+        "same",
+    ),
+    "044c54c": (
+        "046da7f",
+        "^0.0.3",
+        "0.0.3-alpha",
+        False,
+        (S, "046da7f", "test/fixtures/range-exclude.js", 82),
+        (S, "044c54c", "test/fixtures/range-exclude.js", 81),
+        "same",
+    ),
+}

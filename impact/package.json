@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "@isaacs/brace-expansion": "5.0.1",
+    "brace-expansion": "2.0.2",
+    "esbuild": "0.25.12",
+    "lru-cache": "6.0.0"
+  }
+}
