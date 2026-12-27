@@ -1,0 +1,53 @@
+{
+  "n": 70,
+  "same_probe": true,
+  "same_observations": 70,
+  "multi": {
+    "probe": {
+      "visible": {
+        "count": 3,
+        "length": 84,
+        "file_chars": 0,
+        "hours": 16,
+        "title_chars": 17,
+        "hits": 1
+      },
+      "initial_exact": true,
+      "correct_lookup": true,
+      "same_length": true,
+      "preserved_neighbors": true,
+      "full_task": true
+    },
+    "counts": {
+      "initial_exact": 70,
+      "correct_lookup": 70,
+      "same_length": 70,
+      "preserved_neighbors": 70,
+      "full_task": 70
+    }
+  },
+  "copy_error": {
+    "probe": {
+      "visible": {
+        "count": 3,
+        "length": 84,
+        "file_chars": 0,
+        "hours": 16,
+        "title_chars": 17,
+        "hits": 1
+      },
+      "initial_exact": true,
+      "correct_lookup": true,
+      "same_length": true,
+      "preserved_neighbors": false,
+      "full_task": false
+    },
+    "counts": {
+      "initial_exact": 70,
+      "correct_lookup": 70,
+      "same_length": 70,
+      "preserved_neighbors": 0,
+      "full_task": 0
+    }
+  }
+}
