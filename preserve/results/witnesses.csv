@@ -1,0 +1,11 @@
+case,probe,old,new,want,B,G,U,H,I,all,audit,origin
+40e3a83,"""attorney""","""attorneys""","""attornies""","""attorneys""",0,0,0,0,0,0,1,audit
+40e3a83,"""callus""","""calluses""","""callus""","""calluses""",0,0,0,0,0,0,1,audit
+40e3a83,"""valley""","""valleys""","""vallies""","""valleys""",0,0,0,0,0,0,1,audit
+40e3a83,"""whiskey""","""whiskeys""","""whiskies""","""whiskeys""",0,0,0,0,0,0,1,audit
+40e3a83,"""zeus""","""zeuses""","""zeus""","""zeuses""",0,0,0,0,0,0,1,audit
+b0d49bd,"""01.15.2020.""",false,true,false,0,1,0,0,0,1,0,edit
+cd92fb3,"""+""",false,true,false,1,0,0,0,1,1,0,background
+cd92fb3,"""+e2""",false,true,false,0,0,0,0,0,0,1,audit
+cd92fb3,"""-""",false,true,false,1,0,0,0,1,1,0,background
+cd92fb3,"""-.""",false,true,false,0,1,0,0,0,1,0,edit

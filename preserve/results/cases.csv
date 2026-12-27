@@ -1,0 +1,66 @@
+case,project,goal,day,anchor,target_gain,candidates,losses,written,B,G,U,H,I,all,audit,untrimmed
+03b137c,inflection,potato → potatoes,2015-05-03,+,2,24,0,1,0,0,0,0,0,0,0,0
+044159d,validator.js,宽松模式接受布尔别名,2021-07-16,+,3,24,0,1,0,0,0,0,0,0,0,0
+057282a,pluralize,emphases → emphasis,2017-08-20,+,3,24,0,1,0,0,0,0,0,0,0,0
+0836777,validator.js,年份之前不能有负号,2024-04-27,=,0,24,0,0,0,0,0,0,0,0,0,0
+0a94077,pluralize,mud → mud,2018-04-07,+,3,24,0,0,0,0,0,0,0,0,0,0
+12b27a2,validator.js,区间内仍须符合指定长度,2024-10-16,+,3,24,0,1,0,0,0,0,0,0,0,0
+13dcc34,pluralize,ponies → pony,2015-09-16,+,3,24,0,1,0,0,0,0,0,0,0,0
+1969b3a,inflection,passerby → passersby,2020-04-06,+,2,24,0,1,0,0,0,0,0,0,0,0
+1a802e2,validator.js,默认接受前导零,2016-09-27,+,3,24,0,1,0,0,0,0,0,0,0,0
+2630dd7,pluralize,aircraft → aircraft,2019-03-06,+,3,24,0,1,0,0,0,0,0,0,0,0
+2827aa6,pluralize,callus → calluses,2014-05-25,+,3,24,0,1,0,0,0,0,0,0,0,0
+2866bb1,validator.js,允许时间包含秒,2025-03-27,+,3,24,0,1,0,0,0,0,0,0,0,0
+2a58035,pluralize,police → police,2018-04-07,+,3,24,0,1,0,0,0,0,0,0,0,0
+2b70821,validator.js,逗号小数按数值下限判断,2018-05-03,=,2,24,0,1,0,0,0,0,0,0,0,0
+2b7f3e3,pluralize,echo → echoes,2015-01-23,+,3,24,0,1,0,0,0,0,0,0,0,0
+34064dd,pluralize,octopus → octopuses,2019-04-14,+,3,24,0,1,0,0,0,0,0,0,0,0
+350b309,pluralize,groupies → groupie,2016-06-22,+,3,24,0,1,0,0,0,0,0,0,0,0
+36f03cd,pluralize,canvas → canvases,2021-10-06,+,3,24,0,0,0,0,0,0,0,0,0,0
+3c8e30c,pluralize,garbage → garbage,2015-08-03,+,1,24,0,1,0,0,0,0,0,0,0,0
+40e3a83,pluralize,index → indices,2014-04-10,=,0,24,5,1,0,0,0,0,0,0,5,10
+47f3492,validator.js,经纬度括号须成对,2019-08-03,+,3,24,0,1,0,0,0,0,0,0,0,0
+55ae11e,validator.js,孤立正负号不是浮点数,2017-11-24,+,2,20,0,1,0,0,0,0,0,0,0,0
+57ddea0,pluralize,wildlife → wildlife,2015-08-03,+,1,24,0,1,0,0,0,0,0,0,0,0
+5940c9f,pluralize,firmware → firmware,2019-01-13,+,3,24,0,1,0,0,0,0,0,0,0,0
+5a4a0aa,pluralize,anime → anime,2017-07-04,+,3,24,0,0,0,0,0,0,0,0,0,0
+5df6cca,pluralize,giraffe → giraffes,2014-09-28,=,0,24,0,1,0,0,0,0,0,0,0,0
+619d29f,inflection,human → humans,2015-05-03,+,2,24,0,1,0,0,0,0,0,0,0,0
+6531047,validator.js,要求颜色有井号,2025-12-03,+,3,24,0,1,0,0,0,0,0,0,0,0
+6ea6c3d,pluralize,is → are,2015-09-03,+,3,24,0,1,0,0,0,0,0,0,0,0
+782732d,pluralize,carnivorous → carnivorous,2017-07-04,=,0,24,0,1,0,0,0,0,0,0,0,0
+7ec8e1e,pluralize,has → have,2016-06-10,+,3,24,0,0,0,0,0,0,0,0,0,0
+86f29d6,pluralize,analytics → analytics,2019-01-30,+,3,24,0,0,0,0,0,0,0,0,0,0
+88df830,pluralize,only → only,2019-01-13,+,3,24,0,1,0,0,0,0,0,0,0,0
+8a989b7,pluralize,surprises → surprise,2019-04-14,+,3,24,0,1,0,0,0,0,0,0,0,0
+8bbbc48,pluralize,audio → audio,2017-07-18,+,3,24,0,0,0,0,0,0,0,0,0,0
+8e4d1f7,pluralize,was → were,2016-05-05,+,3,24,0,0,0,0,0,0,0,0,0,0
+94ac6fe,pluralize,enterprises → enterprise,2019-04-14,+,3,24,0,1,0,0,0,0,0,0,0,0
+98501f9,pluralize,roof → roofs,2014-11-17,+,3,24,0,1,0,0,0,0,0,0,0,0
+9ed8331,pluralize,you → you,2015-08-03,+,1,24,0,1,0,0,0,0,0,0,0,0
+a18d57d,validator.js,允许两位小数透明度,2025-03-27,+,3,24,0,1,0,0,0,0,0,0,0,0
+abb3991,pluralize,cookies → cookie,2019-08-27,+,3,24,0,1,0,0,0,0,0,0,0,0
+acdebd6,validator.js,空上下界不限制整数,2024-06-22,+,3,24,0,1,0,0,0,0,0,0,0,0
+b0d49bd,validator.js,支持点分隔的月日年,2021-09-26,+,3,24,1,1,0,1,0,0,0,1,0,1
+b2a999d,validator.js,百分比颜色不能带额外尾缀,2023-01-29,=,2,24,0,1,0,0,0,0,0,0,0,0
+b2b4f12,pluralize,passerby → passersby,2019-03-13,+,3,24,0,0,0,0,0,0,0,0,0,0
+b34a335,validator.js,端口不允许多余的前导零,2024-04-25,+,3,24,0,1,0,0,0,0,0,0,0,0
+bed7687,pluralize,software → software,2019-04-14,+,3,24,0,0,0,0,0,0,0,0,0,0
+c05a6ce,pluralize,mail → mail,2016-04-09,+,3,24,0,0,0,0,0,0,0,0,0,0
+c46c6af,pluralize,databases → database,2019-05-24,+,3,24,0,1,0,0,0,0,0,0,0,0
+c5de013,pluralize,personnel → personnel,2019-05-24,+,3,24,0,0,0,0,0,0,0,0,0,0
+c87dead,pluralize,bureau → bureaus,2014-11-17,=,0,24,0,1,0,0,0,0,0,0,0,0
+c94bfde,validator.js,拒绝混用日期分隔符,2020-09-20,+,3,24,0,0,0,0,0,0,0,0,0,0
+cd92fb3,validator.js,带正负号的纯小数合法,2017-02-01,+,3,24,4,1,2,1,0,0,2,3,1,1
+d457eca,validator.js,变体选择符不额外计数,2025-11-05,=,0,24,0,1,0,0,0,0,0,0,0,0
+d4f87f1,pluralize,pokemon → pokemon,2019-05-24,+,3,24,0,1,0,0,0,0,0,0,0,0
+d5d28cc,pluralize,abuses → abuse,2017-08-20,+,3,24,0,1,0,0,0,0,0,0,0,0
+de7b35e,pluralize,christmas → christmases,2017-11-19,+,3,24,0,1,0,0,0,0,0,0,0,0
+e43bf69,pluralize,captives → captive,2015-08-03,=,0,24,0,1,0,0,0,0,0,0,0,0
+e7f0363,validator.js,显式允许前导零,2016-05-28,+,3,24,0,1,0,0,0,0,0,0,0,0
+eb787ef,validator.js,允许带透明度的颜色,2020-01-14,+,3,24,0,1,0,0,0,0,0,0,0,0
+ed57765,pluralize,tennis → tennis,2017-05-16,+,3,24,0,1,0,0,0,0,0,0,0,0
+f663b1d,pluralize,whiskey → whiskeys,2019-05-23,+,3,24,0,1,0,0,0,0,0,0,0,0
+f81d857,validator.js,选项允许颜色分量周围有空格,2024-06-22,+,3,24,0,0,0,0,0,0,0,0,0,1
+fc31e6e,validator.js,拒绝带多余分量的日期,2024-10-27,=,0,24,0,0,0,0,0,0,0,0,0,0
+ff56dcf,validator.js,日期缺少分量时返回假,2024-08-25,+,1,24,0,1,0,0,0,0,0,0,0,0

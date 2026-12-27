@@ -1,6 +1,6 @@
 # 从用户绕行到可验证的软件需求
 
-**Paper 2B · Workarounds to Requirements**　|　目标会议 ICSE / FSE　|　三类表单与三轮开源软件实验
+**Paper 2B · Workarounds to Requirements**　|　目标会议 ICSE / FSE　|　三类表单与四轮开源软件实验
 
 > 用户不得不绕路时，什么证据足以支持新增一个功能？
 
@@ -8,9 +8,9 @@
 
 **研究主线**　固定任务和必要约束，比较现有软件的不同用法、候选修复以及候选新功能。用独立验收测试排除不能解决问题的建议。若多个目标都能解释同一行为，记录缺失的证据，必要时只追问一次。
 
-[论文主线](docs/research-plan.md) · [修改采纳决策](acceptance/README.md) · [验证修复与发现回归](paired-search/README.md) · [组合覆盖与反馈搜索](adaptive/README.md) · [人事表单](forms/README.md) · [会议注册与成绩录入](counterexamples/README.md) · [实验协议](docs/protocol.md) · [预实验逐题记录](pilot/evaluation/cases.md) · [文献笔记](literature/reading-notes.md)
+[论文主线](docs/research-plan.md) · [保护要求与反例生成](preserve/README.md) · [修改采纳决策](acceptance/README.md) · [验证修复与发现回归](paired-search/README.md) · [组合覆盖与反馈搜索](adaptive/README.md) · [人事表单](forms/README.md) · [会议注册与成绩录入](counterexamples/README.md) · [实验协议](docs/protocol.md) · [预实验逐题记录](pilot/evaluation/cases.md) · [文献笔记](literature/reading-notes.md)
 
-**最新结果**　[四次测试后，是否值得接受修改？](acceptance/Paper2B-acceptance.pdf) 在 43 项新改动上，动态分配明确判对 36 项，上轮差异引导 31 项，固定预选套件 37 项。自动方案固定各查两次也判对 36 项。动态方案的 4 次误接受中，3 项在可选池里没有能否决修改的输入。[逐项判断](acceptance/cases.md) · [复现步骤](acceptance/reproduce.md)
+**最新结果**　[从修改目标推断保护要求](preserve/Paper2B-preserve.pdf)。65 项非 TOML 历史改动中，候选和额外验收合计发现 3 项保护回归。新生成器覆盖 2 项，等量背景池覆盖 1 项。但每项只选四次时，新选择器在合并池漏掉了两项可达的回归。预选手写例和静态组合各找到 1 项。[逐项核对](preserve/cases.md) · [复现步骤](preserve/reproduce.md)
 
 ## 目前有什么证据
 
@@ -23,6 +23,7 @@
 | [两种 Markdown 解析器的历史修复](adaptive/README.md) | 每项四次测试，主种子下组合加反馈检出 12/20，规范原序 9/20，预先挑选 10/20 | 静态组合也检出 12 项。32 个种子仅 13 次超过预选，稳定版本复查 12 项中 11 项来自 Marked |
 | [需求与新旧版本差异](paired-search/README.md) | 50 项代表例由错变对，36 项仍有同类输入失败。差异搜索发现其中 8 项，漏掉 28 项 | 正式版本保留两类变化的 6 项中，差异搜索 0/6，固定套件 1/6。对照包含公开手写例和助手预选例，未招募测试者 |
 | [修改采纳决策](acceptance/README.md) | 43 项中，动态方案正确接受 29 项、正确拒绝 7 项、误接受 4 项、暂缓 3 项。32 个种子下与固定配额自动方案的最终判断完全相同 | 3 个项目都处理 TOML。35 项正式版本复查仅对应 14 个版本对。手写对照使用既有输入，未招募独立测试人员 |
+| [保护要求与反例生成](preserve/README.md) | 上轮 4 项 TOML 漏检均生成同类失败，其中 3 项有保护回归。新软件中，日期多一个点和小数删除全部数字的反例在保护排序中排第 8 和第 12，均落在两个名额之外 | 已知漏检仅作开发诊断。新实验依赖结构化目标和领域规则。仅看额外验收发现回归的两项，生成器与等量背景池各命中 1 项 |
 
 **表单开发集**　[会议注册与成绩录入](counterexamples/README.md)各有 9 条路径，每条路径最多给 4 个测试。程序断言固定时，自动选例检出 11/14 条问题路径，人工选例检出 13/14 条，双方均保留 4 条合格路径。自动选例更早找到一些问题，最终漏掉两个需要特定组合或精确上限才能触发的故障，另有一个故障双方都漏掉。详见[报告](counterexamples/Paper2B-counterexamples.pdf)与[预算曲线](counterexamples/results/budget.svg)。
 
@@ -30,7 +31,7 @@
 
 ## 下一步先做什么
 
-先检验能否生成与目标含义接近、但必须继续拒绝的输入，再比较不同选择器能否在四次测试内找到已有反例。分开报告候选池缺失和选例漏检。下一批对照应加入独立测试人员在同一事前信息下编写的套件。需要新增能力的主张还要结合原版替代路径和真实用户是否接受相应成本。见[研究计划](docs/research-plan.md)。
+在新的项目上固定两次保护检查，一次检查本次放宽后仍要成立的必要条件，另一次覆盖可能受全局修改影响的不同输入。用独立验收比较生成、截断与四次选例三处损失。下一批对照应加入独立测试人员在同一事前信息下编写的套件。需要新增能力的主张还要结合原版替代路径和真实用户是否接受相应成本。见[研究计划](docs/research-plan.md)。
 
 ## 复核现有结果
 
@@ -48,6 +49,7 @@ python3 tools/verify.py --forms /path/to/workarounds-in-software-forms.zip
 
 | 目录 | 阅读入口 |
 | --- | --- |
+| [preserve](preserve/) | [65 项改动](preserve/cases.md)、[四页报告](preserve/Paper2B-preserve.pdf)、[生成对比](preserve/results/generation.csv)、[选例对比](preserve/results/selection.csv)、[复现说明](preserve/reproduce.md) |
 | [acceptance](acceptance/) | [43 项逐一复查](acceptance/cases.md)、[四页报告](acceptance/Paper2B-acceptance.pdf)、[等预算比较](acceptance/results/summary.csv)、[反例可见性](acceptance/results/exposure.csv)、[复现说明](acceptance/reproduce.md) |
 | [paired-search](paired-search/) | [67 项历史改动](paired-search/cases.md)、[四页报告](paired-search/Paper2B-paired-search.pdf)、[等预算比较](paired-search/results/summary.csv)、[稳定版本复查](paired-search/results/stable_cases.csv)、[复现说明](paired-search/reproduce.md) |
 | [adaptive](adaptive/) | [20 个历史修复](adaptive/review.md)、[四页报告](adaptive/Paper2B-adaptive.pdf)、[搜索记录](adaptive/results/primary.csv)、[复核](adaptive/reproduce.md) |
