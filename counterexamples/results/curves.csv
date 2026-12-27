@@ -1,0 +1,529 @@
+domain,arm,budget,detected,false_reject,missed
+REG,F,1,0,0,alias comma conditional limit32 menu neighbor sorted
+REG,F,2,5,0,conditional limit32
+REG,F,3,5,0,conditional limit32
+REG,F,4,7,0,
+REG,G,1,5,0,conditional limit32
+REG,G,2,5,0,conditional limit32
+REG,G,3,6,0,conditional
+REG,G,4,6,0,conditional
+REG,R0,1,4,0,alias neighbor sorted
+REG,R0,2,7,0,
+REG,R0,3,7,0,
+REG,R0,4,7,0,
+REG,R1,1,3,0,conditional limit32 neighbor sorted
+REG,R1,2,4,0,conditional limit32 neighbor
+REG,R1,3,5,0,conditional limit32
+REG,R1,4,6,0,limit32
+REG,R2,1,4,0,alias limit32 neighbor
+REG,R2,2,6,0,limit32
+REG,R2,3,6,0,limit32
+REG,R2,4,7,0,
+REG,R3,1,3,0,alias conditional limit32 neighbor
+REG,R3,2,5,0,alias conditional
+REG,R3,3,5,0,alias conditional
+REG,R3,4,6,0,conditional
+REG,R4,1,3,0,alias conditional limit32 neighbor
+REG,R4,2,5,0,conditional limit32
+REG,R4,3,7,0,
+REG,R4,4,7,0,
+REG,R5,1,5,0,conditional limit32
+REG,R5,2,5,0,conditional limit32
+REG,R5,3,5,0,conditional limit32
+REG,R5,4,5,0,conditional limit32
+REG,R6,1,3,0,alias limit32 neighbor sorted
+REG,R6,2,5,0,alias neighbor
+REG,R6,3,6,0,neighbor
+REG,R6,4,6,0,neighbor
+REG,R7,1,3,0,alias conditional limit32 neighbor
+REG,R7,2,4,0,alias limit32 neighbor
+REG,R7,3,6,0,alias
+REG,R7,4,6,0,alias
+REG,R8,1,4,0,conditional limit32 neighbor
+REG,R8,2,4,0,conditional limit32 neighbor
+REG,R8,3,4,0,conditional limit32 neighbor
+REG,R8,4,6,0,neighbor
+REG,R9,1,4,0,alias limit32 neighbor
+REG,R9,2,5,0,alias limit32
+REG,R9,3,6,0,limit32
+REG,R9,4,6,0,limit32
+REG,R10,1,1,0,alias comma limit32 menu neighbor sorted
+REG,R10,2,6,0,limit32
+REG,R10,3,7,0,
+REG,R10,4,7,0,
+REG,R11,1,5,0,conditional limit32
+REG,R11,2,5,0,conditional limit32
+REG,R11,3,5,0,conditional limit32
+REG,R11,4,5,0,conditional limit32
+REG,R12,1,5,0,conditional limit32
+REG,R12,2,6,0,limit32
+REG,R12,3,6,0,limit32
+REG,R12,4,6,0,limit32
+REG,R13,1,4,0,conditional limit32 neighbor
+REG,R13,2,6,0,neighbor
+REG,R13,3,7,0,
+REG,R13,4,7,0,
+REG,R14,1,5,0,alias conditional
+REG,R14,2,6,0,conditional
+REG,R14,3,6,0,conditional
+REG,R14,4,6,0,conditional
+REG,R15,1,5,0,conditional limit32
+REG,R15,2,5,0,conditional limit32
+REG,R15,3,5,0,conditional limit32
+REG,R15,4,5,0,conditional limit32
+REG,R16,1,5,0,alias neighbor
+REG,R16,2,6,0,neighbor
+REG,R16,3,7,0,
+REG,R16,4,7,0,
+REG,R17,1,4,0,alias limit32 neighbor
+REG,R17,2,6,0,limit32
+REG,R17,3,7,0,
+REG,R17,4,7,0,
+REG,R18,1,2,0,alias conditional limit32 neighbor sorted
+REG,R18,2,5,0,conditional limit32
+REG,R18,3,6,0,limit32
+REG,R18,4,6,0,limit32
+REG,R19,1,5,0,conditional limit32
+REG,R19,2,6,0,limit32
+REG,R19,3,7,0,
+REG,R19,4,7,0,
+REG,R20,1,3,0,alias limit32 neighbor sorted
+REG,R20,2,5,0,limit32 neighbor
+REG,R20,3,6,0,limit32
+REG,R20,4,6,0,limit32
+REG,R21,1,4,0,conditional limit32 neighbor
+REG,R21,2,5,0,conditional limit32
+REG,R21,3,5,0,conditional limit32
+REG,R21,4,7,0,
+REG,R22,1,4,0,conditional limit32 sorted
+REG,R22,2,6,0,limit32
+REG,R22,3,6,0,limit32
+REG,R22,4,6,0,limit32
+REG,R23,1,5,0,alias neighbor
+REG,R23,2,6,0,alias
+REG,R23,3,6,0,alias
+REG,R23,4,7,0,
+REG,R24,1,4,0,alias neighbor sorted
+REG,R24,2,4,0,alias neighbor sorted
+REG,R24,3,7,0,
+REG,R24,4,7,0,
+REG,R25,1,4,0,conditional limit32 neighbor
+REG,R25,2,4,0,conditional limit32 neighbor
+REG,R25,3,5,0,limit32 neighbor
+REG,R25,4,5,0,limit32 neighbor
+REG,R26,1,4,0,alias conditional sorted
+REG,R26,2,6,0,alias
+REG,R26,3,6,0,alias
+REG,R26,4,6,0,alias
+REG,R27,1,5,0,alias neighbor
+REG,R27,2,5,0,alias neighbor
+REG,R27,3,7,0,
+REG,R27,4,7,0,
+REG,R28,1,4,0,alias limit32 neighbor
+REG,R28,2,6,0,alias
+REG,R28,3,7,0,
+REG,R28,4,7,0,
+REG,R29,1,4,0,alias conditional limit32
+REG,R29,2,4,0,alias conditional limit32
+REG,R29,3,5,0,conditional limit32
+REG,R29,4,5,0,conditional limit32
+REG,R30,1,5,0,alias neighbor
+REG,R30,2,5,0,alias neighbor
+REG,R30,3,7,0,
+REG,R30,4,7,0,
+REG,R31,1,0,0,alias comma conditional limit32 menu neighbor sorted
+REG,R31,2,5,0,limit32 neighbor
+REG,R31,3,5,0,limit32 neighbor
+REG,R31,4,6,0,neighbor
+REG,H0,1,5,0,conditional limit32
+REG,H0,2,5,0,conditional limit32
+REG,H0,3,5,0,conditional limit32
+REG,H0,4,6,0,conditional
+REG,H1,1,5,0,conditional limit32
+REG,H1,2,7,0,
+REG,H1,3,7,0,
+REG,H1,4,7,0,
+REG,H2,1,5,0,conditional limit32
+REG,H2,2,6,0,limit32
+REG,H2,3,6,0,limit32
+REG,H2,4,6,0,limit32
+REG,H3,1,5,0,alias conditional
+REG,H3,2,5,0,alias conditional
+REG,H3,3,5,0,alias conditional
+REG,H3,4,6,0,conditional
+REG,H4,1,5,0,conditional limit32
+REG,H4,2,5,0,conditional limit32
+REG,H4,3,5,0,conditional limit32
+REG,H4,4,5,0,conditional limit32
+REG,H5,1,5,0,conditional limit32
+REG,H5,2,6,0,limit32
+REG,H5,3,6,0,limit32
+REG,H5,4,6,0,limit32
+REG,H6,1,5,0,alias conditional
+REG,H6,2,5,0,alias conditional
+REG,H6,3,6,0,conditional
+REG,H6,4,6,0,conditional
+REG,H7,1,5,0,alias conditional
+REG,H7,2,5,0,alias conditional
+REG,H7,3,6,0,conditional
+REG,H7,4,6,0,conditional
+REG,H8,1,5,0,conditional limit32
+REG,H8,2,7,0,
+REG,H8,3,7,0,
+REG,H8,4,7,0,
+REG,H9,1,4,0,alias conditional limit32
+REG,H9,2,5,0,conditional limit32
+REG,H9,3,6,0,conditional
+REG,H9,4,6,0,conditional
+REG,H10,1,5,0,conditional limit32
+REG,H10,2,5,0,conditional limit32
+REG,H10,3,5,0,conditional limit32
+REG,H10,4,6,0,conditional
+REG,H11,1,5,0,conditional limit32
+REG,H11,2,5,0,conditional limit32
+REG,H11,3,5,0,conditional limit32
+REG,H11,4,6,0,conditional
+REG,H12,1,5,0,conditional limit32
+REG,H12,2,5,0,conditional limit32
+REG,H12,3,5,0,conditional limit32
+REG,H12,4,5,0,conditional limit32
+REG,H13,1,5,0,conditional limit32
+REG,H13,2,5,0,conditional limit32
+REG,H13,3,6,0,conditional
+REG,H13,4,6,0,conditional
+REG,H14,1,5,0,alias conditional
+REG,H14,2,5,0,alias conditional
+REG,H14,3,6,0,conditional
+REG,H14,4,6,0,conditional
+REG,H15,1,5,0,conditional limit32
+REG,H15,2,5,0,conditional limit32
+REG,H15,3,5,0,conditional limit32
+REG,H15,4,6,0,conditional
+REG,H16,1,5,0,alias conditional
+REG,H16,2,6,0,conditional
+REG,H16,3,6,0,conditional
+REG,H16,4,6,0,conditional
+REG,H17,1,5,0,conditional limit32
+REG,H17,2,5,0,conditional limit32
+REG,H17,3,6,0,conditional
+REG,H17,4,6,0,conditional
+REG,H18,1,5,0,conditional limit32
+REG,H18,2,5,0,conditional limit32
+REG,H18,3,5,0,conditional limit32
+REG,H18,4,5,0,conditional limit32
+REG,H19,1,5,0,conditional limit32
+REG,H19,2,6,0,limit32
+REG,H19,3,6,0,limit32
+REG,H19,4,6,0,limit32
+REG,H20,1,5,0,conditional limit32
+REG,H20,2,6,0,limit32
+REG,H20,3,6,0,limit32
+REG,H20,4,7,0,
+REG,H21,1,5,0,conditional limit32
+REG,H21,2,5,0,conditional limit32
+REG,H21,3,5,0,conditional limit32
+REG,H21,4,6,0,conditional
+REG,H22,1,4,0,conditional limit32 sorted
+REG,H22,2,6,0,limit32
+REG,H22,3,6,0,limit32
+REG,H22,4,7,0,
+REG,H23,1,4,0,alias conditional limit32
+REG,H23,2,5,0,conditional limit32
+REG,H23,3,5,0,conditional limit32
+REG,H23,4,6,0,conditional
+REG,H24,1,5,0,conditional limit32
+REG,H24,2,5,0,conditional limit32
+REG,H24,3,6,0,conditional
+REG,H24,4,6,0,conditional
+REG,H25,1,4,0,alias conditional limit32
+REG,H25,2,4,0,alias conditional limit32
+REG,H25,3,5,0,conditional limit32
+REG,H25,4,6,0,conditional
+REG,H26,1,4,0,alias conditional sorted
+REG,H26,2,6,0,conditional
+REG,H26,3,6,0,conditional
+REG,H26,4,6,0,conditional
+REG,H27,1,5,0,conditional limit32
+REG,H27,2,5,0,conditional limit32
+REG,H27,3,6,0,conditional
+REG,H27,4,6,0,conditional
+REG,H28,1,5,0,alias conditional
+REG,H28,2,6,0,alias
+REG,H28,3,7,0,
+REG,H28,4,7,0,
+REG,H29,1,4,0,alias conditional limit32
+REG,H29,2,6,0,alias
+REG,H29,3,7,0,
+REG,H29,4,7,0,
+REG,H30,1,5,0,conditional limit32
+REG,H30,2,5,0,conditional limit32
+REG,H30,3,5,0,conditional limit32
+REG,H30,4,5,0,conditional limit32
+REG,H31,1,5,0,conditional limit32
+REG,H31,2,7,0,
+REG,H31,3,7,0,
+REG,H31,4,7,0,
+TA,F,1,1,0,limit104 negative no_bonus slider spin zero
+TA,F,2,5,0,negative zero
+TA,F,3,5,0,negative zero
+TA,F,4,6,0,negative
+TA,G,1,4,0,limit104 negative zero
+TA,G,2,4,0,limit104 negative zero
+TA,G,3,5,0,limit104 negative
+TA,G,4,5,0,limit104 negative
+TA,R0,1,5,0,negative zero
+TA,R0,2,5,0,negative zero
+TA,R0,3,5,0,negative zero
+TA,R0,4,5,0,negative zero
+TA,R1,1,1,0,limit104 negative neighbor slider spin zero
+TA,R1,2,2,0,limit104 negative slider spin zero
+TA,R1,3,2,0,limit104 negative slider spin zero
+TA,R1,4,2,0,limit104 negative slider spin zero
+TA,R2,1,1,0,limit104 negative neighbor slider spin zero
+TA,R2,2,1,0,limit104 negative neighbor slider spin zero
+TA,R2,3,2,0,limit104 negative slider spin zero
+TA,R2,4,5,0,negative zero
+TA,R3,1,0,0,limit104 negative neighbor no_bonus slider spin zero
+TA,R3,2,1,0,limit104 negative neighbor slider spin zero
+TA,R3,3,2,0,limit104 negative slider spin zero
+TA,R3,4,4,0,limit104 negative zero
+TA,R4,1,1,0,limit104 negative neighbor slider spin zero
+TA,R4,2,2,0,limit104 negative slider spin zero
+TA,R4,3,2,0,limit104 negative slider spin zero
+TA,R4,4,2,0,limit104 negative slider spin zero
+TA,R5,1,1,0,limit104 negative neighbor slider spin zero
+TA,R5,2,3,0,limit104 negative neighbor zero
+TA,R5,3,3,0,limit104 negative neighbor zero
+TA,R5,4,4,0,limit104 negative zero
+TA,R6,1,2,0,limit104 negative slider spin zero
+TA,R6,2,2,0,limit104 negative slider spin zero
+TA,R6,3,2,0,limit104 negative slider spin zero
+TA,R6,4,2,0,limit104 negative slider spin zero
+TA,R7,1,0,0,limit104 negative neighbor no_bonus slider spin zero
+TA,R7,2,2,0,limit104 negative slider spin zero
+TA,R7,3,2,0,limit104 negative slider spin zero
+TA,R7,4,2,0,limit104 negative slider spin zero
+TA,R8,1,2,0,limit104 negative slider spin zero
+TA,R8,2,2,0,limit104 negative slider spin zero
+TA,R8,3,2,0,limit104 negative slider spin zero
+TA,R8,4,2,0,limit104 negative slider spin zero
+TA,R9,1,1,0,limit104 negative no_bonus slider spin zero
+TA,R9,2,2,0,limit104 negative slider spin zero
+TA,R9,3,2,0,limit104 negative slider spin zero
+TA,R9,4,2,0,limit104 negative slider spin zero
+TA,R10,1,1,0,limit104 negative neighbor slider spin zero
+TA,R10,2,1,0,limit104 negative neighbor slider spin zero
+TA,R10,3,5,0,negative zero
+TA,R10,4,5,0,negative zero
+TA,R11,1,3,0,limit104 negative neighbor zero
+TA,R11,2,4,0,limit104 negative zero
+TA,R11,3,4,0,limit104 negative zero
+TA,R11,4,4,0,limit104 negative zero
+TA,R12,1,3,0,limit104 negative neighbor zero
+TA,R12,2,3,0,limit104 negative neighbor zero
+TA,R12,3,4,0,limit104 negative zero
+TA,R12,4,4,0,limit104 negative zero
+TA,R13,1,1,0,limit104 negative neighbor slider spin zero
+TA,R13,2,1,0,limit104 negative neighbor slider spin zero
+TA,R13,3,2,0,limit104 negative slider spin zero
+TA,R13,4,2,0,limit104 negative slider spin zero
+TA,R14,1,1,0,limit104 negative neighbor slider spin zero
+TA,R14,2,2,0,limit104 negative slider spin zero
+TA,R14,3,2,0,limit104 negative slider spin zero
+TA,R14,4,2,0,limit104 negative slider spin zero
+TA,R15,1,1,0,limit104 negative neighbor slider spin zero
+TA,R15,2,3,0,limit104 neighbor spin zero
+TA,R15,3,3,0,limit104 neighbor spin zero
+TA,R15,4,3,0,limit104 neighbor spin zero
+TA,R16,1,5,0,negative zero
+TA,R16,2,5,0,negative zero
+TA,R16,3,5,0,negative zero
+TA,R16,4,5,0,negative zero
+TA,R17,1,2,0,limit104 negative slider spin zero
+TA,R17,2,2,0,limit104 negative slider spin zero
+TA,R17,3,2,0,limit104 negative slider spin zero
+TA,R17,4,2,0,limit104 negative slider spin zero
+TA,R18,1,1,0,limit104 negative neighbor slider spin zero
+TA,R18,2,1,0,limit104 negative neighbor slider spin zero
+TA,R18,3,1,0,limit104 negative neighbor slider spin zero
+TA,R18,4,2,0,limit104 negative slider spin zero
+TA,R19,1,1,0,limit104 negative no_bonus slider spin zero
+TA,R19,2,1,0,limit104 negative no_bonus slider spin zero
+TA,R19,3,1,0,limit104 negative no_bonus slider spin zero
+TA,R19,4,1,0,limit104 negative no_bonus slider spin zero
+TA,R20,1,2,0,limit104 negative slider spin zero
+TA,R20,2,2,0,limit104 negative slider spin zero
+TA,R20,3,2,0,limit104 negative slider spin zero
+TA,R20,4,2,0,limit104 negative slider spin zero
+TA,R21,1,2,0,limit104 negative slider spin zero
+TA,R21,2,2,0,limit104 negative slider spin zero
+TA,R21,3,2,0,limit104 negative slider spin zero
+TA,R21,4,4,0,limit104 negative zero
+TA,R22,1,1,0,limit104 negative neighbor slider spin zero
+TA,R22,2,2,0,limit104 negative slider spin zero
+TA,R22,3,2,0,limit104 negative slider spin zero
+TA,R22,4,2,0,limit104 negative slider spin zero
+TA,R23,1,2,0,limit104 negative slider spin zero
+TA,R23,2,2,0,limit104 negative slider spin zero
+TA,R23,3,3,0,limit104 negative spin zero
+TA,R23,4,3,0,limit104 negative spin zero
+TA,R24,1,4,0,limit104 negative zero
+TA,R24,2,4,0,limit104 negative zero
+TA,R24,3,4,0,limit104 negative zero
+TA,R24,4,4,0,limit104 negative zero
+TA,R25,1,2,0,limit104 negative slider spin zero
+TA,R25,2,3,0,limit104 negative spin zero
+TA,R25,3,3,0,limit104 negative spin zero
+TA,R25,4,3,0,limit104 negative spin zero
+TA,R26,1,1,0,limit104 negative neighbor slider spin zero
+TA,R26,2,2,0,limit104 negative slider spin zero
+TA,R26,3,2,0,limit104 negative slider spin zero
+TA,R26,4,2,0,limit104 negative slider spin zero
+TA,R27,1,3,0,limit104 negative neighbor zero
+TA,R27,2,3,0,limit104 negative neighbor zero
+TA,R27,3,4,0,limit104 negative zero
+TA,R27,4,4,0,limit104 negative zero
+TA,R28,1,0,0,limit104 negative neighbor no_bonus slider spin zero
+TA,R28,2,1,0,limit104 negative neighbor slider spin zero
+TA,R28,3,2,0,limit104 negative slider spin zero
+TA,R28,4,2,0,limit104 negative slider spin zero
+TA,R29,1,1,0,limit104 negative neighbor slider spin zero
+TA,R29,2,2,0,limit104 negative slider spin zero
+TA,R29,3,2,0,limit104 negative slider spin zero
+TA,R29,4,2,0,limit104 negative slider spin zero
+TA,R30,1,2,0,limit104 negative slider spin zero
+TA,R30,2,2,0,limit104 negative slider spin zero
+TA,R30,3,2,0,limit104 negative slider spin zero
+TA,R30,4,2,0,limit104 negative slider spin zero
+TA,R31,1,2,0,limit104 neighbor no_bonus spin zero
+TA,R31,2,5,0,limit104 zero
+TA,R31,3,5,0,limit104 zero
+TA,R31,4,5,0,limit104 zero
+TA,H0,1,5,0,negative zero
+TA,H0,2,6,0,zero
+TA,H0,3,6,0,zero
+TA,H0,4,7,0,
+TA,H1,1,4,0,limit104 negative zero
+TA,H1,2,4,0,limit104 negative zero
+TA,H1,3,5,0,limit104 negative
+TA,H1,4,5,0,limit104 negative
+TA,H2,1,5,0,negative zero
+TA,H2,2,5,0,negative zero
+TA,H2,3,6,0,negative
+TA,H2,4,6,0,negative
+TA,H3,1,4,0,limit104 negative zero
+TA,H3,2,4,0,limit104 negative zero
+TA,H3,3,5,0,limit104 negative
+TA,H3,4,6,0,negative
+TA,H4,1,4,0,limit104 negative zero
+TA,H4,2,4,0,limit104 negative zero
+TA,H4,3,5,0,limit104 negative
+TA,H4,4,6,0,negative
+TA,H5,1,4,0,limit104 negative zero
+TA,H5,2,4,0,limit104 negative zero
+TA,H5,3,5,0,limit104 negative
+TA,H5,4,5,0,limit104 negative
+TA,H6,1,2,0,limit104 negative slider spin zero
+TA,H6,2,3,0,limit104 negative spin zero
+TA,H6,3,5,0,limit104 negative
+TA,H6,4,5,0,limit104 negative
+TA,H7,1,4,0,limit104 negative zero
+TA,H7,2,4,0,limit104 negative zero
+TA,H7,3,5,0,limit104 negative
+TA,H7,4,6,0,negative
+TA,H8,1,4,0,limit104 negative zero
+TA,H8,2,4,0,limit104 negative zero
+TA,H8,3,5,0,limit104 negative
+TA,H8,4,5,0,limit104 negative
+TA,H9,1,4,0,limit104 negative zero
+TA,H9,2,4,0,limit104 negative zero
+TA,H9,3,4,0,limit104 negative zero
+TA,H9,4,5,0,limit104 negative
+TA,H10,1,4,0,limit104 negative zero
+TA,H10,2,4,0,limit104 negative zero
+TA,H10,3,5,0,limit104 negative
+TA,H10,4,6,0,negative
+TA,H11,1,4,0,limit104 negative zero
+TA,H11,2,5,0,limit104 zero
+TA,H11,3,6,0,limit104
+TA,H11,4,7,0,
+TA,H12,1,4,0,limit104 negative zero
+TA,H12,2,4,0,limit104 negative zero
+TA,H12,3,5,0,limit104 negative
+TA,H12,4,5,0,limit104 negative
+TA,H13,1,4,0,limit104 negative zero
+TA,H13,2,5,0,limit104 zero
+TA,H13,3,5,0,limit104 zero
+TA,H13,4,6,0,limit104
+TA,H14,1,5,0,negative zero
+TA,H14,2,5,0,negative zero
+TA,H14,3,6,0,negative
+TA,H14,4,6,0,negative
+TA,H15,1,4,0,limit104 negative zero
+TA,H15,2,5,0,limit104 zero
+TA,H15,3,6,0,limit104
+TA,H15,4,6,0,limit104
+TA,H16,1,5,0,negative zero
+TA,H16,2,5,0,negative zero
+TA,H16,3,5,0,negative zero
+TA,H16,4,6,0,negative
+TA,H17,1,5,0,negative zero
+TA,H17,2,5,0,negative zero
+TA,H17,3,5,0,negative zero
+TA,H17,4,6,0,negative
+TA,H18,1,4,0,limit104 negative zero
+TA,H18,2,5,0,limit104 zero
+TA,H18,3,6,0,limit104
+TA,H18,4,6,0,limit104
+TA,H19,1,2,0,limit104 negative slider spin zero
+TA,H19,2,4,0,limit104 spin zero
+TA,H19,3,6,0,limit104
+TA,H19,4,6,0,limit104
+TA,H20,1,5,0,negative zero
+TA,H20,2,5,0,negative zero
+TA,H20,3,5,0,negative zero
+TA,H20,4,6,0,negative
+TA,H21,1,5,0,negative zero
+TA,H21,2,6,0,zero
+TA,H21,3,6,0,zero
+TA,H21,4,7,0,
+TA,H22,1,4,0,limit104 negative zero
+TA,H22,2,4,0,limit104 negative zero
+TA,H22,3,5,0,limit104 negative
+TA,H22,4,5,0,limit104 negative
+TA,H23,1,5,0,negative zero
+TA,H23,2,6,0,zero
+TA,H23,3,6,0,zero
+TA,H23,4,7,0,
+TA,H24,1,4,0,limit104 negative zero
+TA,H24,2,4,0,limit104 negative zero
+TA,H24,3,5,0,limit104 negative
+TA,H24,4,5,0,limit104 negative
+TA,H25,1,2,0,limit104 negative slider spin zero
+TA,H25,2,3,0,limit104 negative spin zero
+TA,H25,3,5,0,limit104 negative
+TA,H25,4,5,0,limit104 negative
+TA,H26,1,5,0,negative zero
+TA,H26,2,5,0,negative zero
+TA,H26,3,5,0,negative zero
+TA,H26,4,6,0,negative
+TA,H27,1,5,0,negative zero
+TA,H27,2,5,0,negative zero
+TA,H27,3,5,0,negative zero
+TA,H27,4,6,0,negative
+TA,H28,1,5,0,negative zero
+TA,H28,2,5,0,negative zero
+TA,H28,3,5,0,negative zero
+TA,H28,4,6,0,negative
+TA,H29,1,5,0,negative zero
+TA,H29,2,5,0,negative zero
+TA,H29,3,5,0,negative zero
+TA,H29,4,6,0,negative
+TA,H30,1,5,0,negative zero
+TA,H30,2,5,0,negative zero
+TA,H30,3,5,0,negative zero
+TA,H30,4,6,0,negative
+TA,H31,1,4,0,limit104 negative zero
+TA,H31,2,4,0,limit104 negative zero
+TA,H31,3,5,0,limit104 negative
+TA,H31,4,6,0,negative

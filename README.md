@@ -1,6 +1,6 @@
 # 从用户绕行到可验证的软件需求
 
-**Paper 2B · Workarounds to Requirements**　|　目标会议 ICSE / FSE　|　已完成人事表单验证器小试
+**Paper 2B · Workarounds to Requirements**　|　目标会议 ICSE / FSE　|　已完成三类表单的开发实验
 
 > 用户不得不绕路时，什么证据足以支持新增一个功能？
 
@@ -8,7 +8,7 @@
 
 **研究主线**　固定任务和必要约束，比较现有软件的不同用法、候选修复以及候选新功能。用独立验收测试排除不能解决问题的建议。若多个目标都能解释同一行为，记录缺失的证据，必要时只追问一次。
 
-[论文主线](docs/research-plan.md) · [表单实验](forms/README.md) · [实验协议](docs/protocol.md) · [预实验逐题记录](pilot/evaluation/cases.md) · [文献笔记](literature/reading-notes.md)
+[论文主线](docs/research-plan.md) · [人事表单](forms/README.md) · [会议注册与成绩录入](counterexamples/README.md) · [实验协议](docs/protocol.md) · [预实验逐题记录](pilot/evaluation/cases.md) · [文献笔记](literature/reading-notes.md)
 
 ## 目前有什么证据
 
@@ -19,11 +19,13 @@
 | [公开表单的字段复算](literature/forms_check.json) | 70 条三号码输入中，去掉标签后 70 条都能保留号码及顺序，0 条能逐字保留原文 | 只模拟 38 字符截断规则，没有验证 GUI、持久化、用户偏好或使用成本 |
 | [人事表单配对实验](forms/README.md) | 6 条路径各跑 390 条输入。紧凑写法能手工改号，附件能保留原文。5 项设定中只有按第二槽查改需要新增能力 | 一个任务族，要求由研究者设定。两款模型共 288 次单选，未达到误报、有效召回和覆盖的联合判据 |
 
+**新增实验**　[会议注册与成绩录入](counterexamples/README.md)各有 9 条路径，每条路径最多给 4 个测试。程序断言固定时，自动选例检出 11/14 条问题路径，人工选例检出 13/14 条，双方均保留 4 条合格路径。自动选例更早找到一些问题，最终漏掉两个需要特定组合或精确上限才能触发的故障，另有一个故障双方都漏掉。详见[报告](counterexamples/Paper2B-counterexamples.pdf)与[预算曲线](counterexamples/results/budget.svg)。
+
 **核心假设尚未得到支持。** 执行可以推翻具体的实现承诺，但把观察结果交给模型，未能稳定减少不必要的新增建议。另一个反例更能说明测试设计的重要性。两版程序首次保存和查询表现相同，修改第二号后，第三号在正常版 70/70 保持原值，在故障版 0/70 保持原值。详见[三页报告](forms/Paper2B-forms.pdf)与[逐题对照图](forms/results/choices.svg)。
 
 ## 下一步先做什么
 
-把“按某个号码查询”与“编辑时不破坏其他号码”拆开验收。下一轮在新的表单任务中，比较仅把运行结果交给模型、按必要条件排除候选、按未解决的约束追加一次检查三种方法。单列拒答、计算成本和真实缺口召回，避免仅靠减少建议数量降低误报。见[研究计划](docs/research-plan.md)。
+在未参与设计的应用和自然故障上，比较按单项覆盖选例与按“字段和边界值、操作和起始值”组合选例。把选例和日志判读分开评估。需要新增能力的主张还要结合原版替代路径和真实用户是否接受相应成本。见[研究计划](docs/research-plan.md)。
 
 ## 复核现有结果
 
@@ -33,7 +35,7 @@ Python 3.11 或更高版本，无需第三方依赖。下列命令在临时目�
 python3 tools/verify.py
 ```
 
-可选地传入 [Zenodo 原始存档](https://doi.org/10.5281/zenodo.14292103)，同时复算原始字段统计。要实际重新执行表单与模型，见[重跑说明](forms/reproduce.md)。
+可选地传入 [Zenodo 原始存档](https://doi.org/10.5281/zenodo.14292103)，同时复算原始字段统计和剔除重复起始值的结果。实际执行表单和模型请参阅[人事表单](forms/reproduce.md)及[会议和成绩表单](counterexamples/reproduce.md)的复现说明。
 
 ```bash
 python3 tools/verify.py --forms /path/to/workarounds-in-software-forms.zip
@@ -41,6 +43,7 @@ python3 tools/verify.py --forms /path/to/workarounds-in-software-forms.zip
 
 | 目录 | 阅读入口 |
 | --- | --- |
+| [counterexamples](counterexamples/) | [反例实验](counterexamples/README.md)、[设计](counterexamples/plan.md)、[复现说明](counterexamples/reproduce.md)、[首个反例](counterexamples/results/witnesses.csv) |
 | [forms](forms/) | [结果](forms/README.md)、[实验约定](forms/design.md)、[复现说明](forms/reproduce.md)、[逐题记录](forms/results/decisions.csv) |
 | [docs](docs/) | [选题与贡献边界](docs/research-plan.md)、[配对实验草案](docs/protocol.md) |
 | [pilot](pilot/) | [复现说明](pilot/README.md)、[评分规则](pilot/evaluation/rubric.md)、[原始推理记录](pilot/run/)、[评分明细](pilot/evaluation/scored.csv) |

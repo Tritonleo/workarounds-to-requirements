@@ -1,0 +1,3 @@
+model,calls,input_tokens,completion_tokens,elapsed_ms
+qwen,84,23262,294,207545
+ministral,84,70394,168,320058

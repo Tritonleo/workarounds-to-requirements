@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="550" viewBox="0 0 1080 550">
+<title>每条路径执行一到四次测试后检出的不合格路径数</title>
+<rect width="1080" height="550" fill="#ffffff"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="32" y="42" font-size="26" font-weight="700" fill="#173345" text-anchor="start">每条路径给几次测试机会，会改变哪种方法更好</text>
+<text x="32" y="76" font-size="17" font-weight="400" fill="#173345" text-anchor="start">纵轴为已检出的不合格路径数。两表各有 7 条，其中原版路径 2 条、人工注入故障 5 条。</text>
+<line x1="32" x2="84" y1="113" y2="113" stroke="#718096" stroke-width="3" stroke-dasharray="6 5"/>
+<text x="97" y="119" font-size="17" font-weight="500" fill="#718096" text-anchor="start">均匀随机抽取（32 组均值）</text>
+<line x1="360" x2="412" y1="113" y2="113" stroke="#ba550b" stroke-width="3" stroke-dasharray="none"/>
+<rect x="380" y="107" width="12" height="12" fill="#ba550b"/>
+<text x="425" y="119" font-size="17" font-weight="500" fill="#ba550b" text-anchor="start">人工固定套件</text>
+<line x1="600" x2="652" y1="113" y2="113" stroke="#007669" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="626" cy="113" r="5" stroke="#007669" stroke-width="3" fill="white"/>
+<text x="665" y="119" font-size="17" font-weight="500" fill="#007669" text-anchor="start">自动生成</text>
+<text x="70" y="167" font-size="21" font-weight="700" fill="#173345" text-anchor="start">会议注册</text>
+<line x1="70" x2="427" y1="445" y2="445" stroke="#d4e0e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="54" y="450" font-size="15" font-weight="400" fill="#425e6e" text-anchor="end">0</text>
+<line x1="70" x2="427" y1="410" y2="410" stroke="#d4e0e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="54" y="415" font-size="15" font-weight="400" fill="#425e6e" text-anchor="end">1</text>
+<line x1="70" x2="427" y1="375" y2="375" stroke="#d4e0e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="54" y="380" font-size="15" font-weight="400" fill="#425e6e" text-anchor="end">2</text>
+<line x1="70" x2="427" y1="340" y2="340" stroke="#d4e0e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="54" y="345" font-size="15" font-weight="400" fill="#425e6e" text-anchor="end">3</text>
+<line x1="70" x2="427" y1="305" y2="305" stroke="#d4e0e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="54" y="310" font-size="15" font-weight="400" fill="#425e6e" text-anchor="end">4</text>
+<line x1="70" x2="427" y1="270" y2="270" stroke="#d4e0e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="54" y="275" font-size="15" font-weight="400" fill="#425e6e" text-anchor="end">5</text>
+<line x1="70" x2="427" y1="235" y2="235" stroke="#d4e0e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="54" y="240" font-size="15" font-weight="400" fill="#425e6e" text-anchor="end">6</text>
+<line x1="70" x2="427" y1="200" y2="200" stroke="#d4e0e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="54" y="205" font-size="15" font-weight="400" fill="#425e6e" text-anchor="end">7</text>
+<text x="70" y="474" font-size="16" font-weight="400" fill="#425e6e" text-anchor="middle">1 次</text>
+<text x="189" y="474" font-size="16" font-weight="400" fill="#425e6e" text-anchor="middle">2 次</text>
+<text x="308" y="474" font-size="16" font-weight="400" fill="#425e6e" text-anchor="middle">3 次</text>
+<text x="427" y="474" font-size="16" font-weight="400" fill="#425e6e" text-anchor="middle">4 次</text>
+<line x1="70" x2="189" y1="310.469" y2="261.25" stroke="#718096" stroke-width="3" stroke-dasharray="6 5"/>
+<line x1="189" x2="308" y1="261.25" y2="235" stroke="#718096" stroke-width="3" stroke-dasharray="6 5"/>
+<line x1="308" x2="427" y1="235" y2="225.156" stroke="#718096" stroke-width="3" stroke-dasharray="6 5"/>
+<text x="442" y="225.156" font-size="16" font-weight="700" fill="#718096" text-anchor="start">6.28</text>
+<line x1="70" x2="189" y1="445" y2="270" stroke="#ba550b" stroke-width="3" stroke-dasharray="none"/>
+<line x1="189" x2="308" y1="270" y2="270" stroke="#ba550b" stroke-width="3" stroke-dasharray="none"/>
+<line x1="308" x2="427" y1="270" y2="200" stroke="#ba550b" stroke-width="3" stroke-dasharray="none"/>
+<rect x="64" y="439" width="12" height="12" fill="#ba550b"/>
+<rect x="183" y="264" width="12" height="12" fill="#ba550b"/>
+<rect x="302" y="264" width="12" height="12" fill="#ba550b"/>
+<rect x="421" y="194" width="12" height="12" fill="#ba550b"/>
+<text x="442" y="206" font-size="16" font-weight="700" fill="#ba550b" text-anchor="start">7</text>
+<line x1="70" x2="189" y1="270" y2="270" stroke="#007669" stroke-width="3" stroke-dasharray="none"/>
+<line x1="189" x2="308" y1="270" y2="235" stroke="#007669" stroke-width="3" stroke-dasharray="none"/>
+<line x1="308" x2="427" y1="235" y2="235" stroke="#007669" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="70" cy="270" r="5" stroke="#007669" stroke-width="3" fill="white"/>
+<circle cx="189" cy="270" r="5" stroke="#007669" stroke-width="3" fill="white"/>
+<circle cx="308" cy="235" r="5" stroke="#007669" stroke-width="3" fill="white"/>
+<circle cx="427" cy="235" r="5" stroke="#007669" stroke-width="3" fill="white"/>
+<text x="442" y="248" font-size="16" font-weight="700" fill="#007669" text-anchor="start">6</text>
+<text x="595" y="167" font-size="21" font-weight="700" fill="#173345" text-anchor="start">成绩录入</text>
+<line x1="595" x2="952" y1="445" y2="445" stroke="#d4e0e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="579" y="450" font-size="15" font-weight="400" fill="#425e6e" text-anchor="end">0</text>
+<line x1="595" x2="952" y1="410" y2="410" stroke="#d4e0e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="579" y="415" font-size="15" font-weight="400" fill="#425e6e" text-anchor="end">1</text>
+<line x1="595" x2="952" y1="375" y2="375" stroke="#d4e0e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="579" y="380" font-size="15" font-weight="400" fill="#425e6e" text-anchor="end">2</text>
+<line x1="595" x2="952" y1="340" y2="340" stroke="#d4e0e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="579" y="345" font-size="15" font-weight="400" fill="#425e6e" text-anchor="end">3</text>
+<line x1="595" x2="952" y1="305" y2="305" stroke="#d4e0e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="579" y="310" font-size="15" font-weight="400" fill="#425e6e" text-anchor="end">4</text>
+<line x1="595" x2="952" y1="270" y2="270" stroke="#d4e0e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="579" y="275" font-size="15" font-weight="400" fill="#425e6e" text-anchor="end">5</text>
+<line x1="595" x2="952" y1="235" y2="235" stroke="#d4e0e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="579" y="240" font-size="15" font-weight="400" fill="#425e6e" text-anchor="end">6</text>
+<line x1="595" x2="952" y1="200" y2="200" stroke="#d4e0e5" stroke-width="1" stroke-dasharray="none"/>
+<text x="579" y="205" font-size="15" font-weight="400" fill="#425e6e" text-anchor="end">7</text>
+<text x="595" y="474" font-size="16" font-weight="400" fill="#425e6e" text-anchor="middle">1 次</text>
+<text x="714" y="474" font-size="16" font-weight="400" fill="#425e6e" text-anchor="middle">2 次</text>
+<text x="833" y="474" font-size="16" font-weight="400" fill="#425e6e" text-anchor="middle">3 次</text>
+<text x="952" y="474" font-size="16" font-weight="400" fill="#425e6e" text-anchor="middle">4 次</text>
+<line x1="595" x2="714" y1="384.844" y2="362.969" stroke="#718096" stroke-width="3" stroke-dasharray="6 5"/>
+<line x1="714" x2="833" y1="362.969" y2="350.938" stroke="#718096" stroke-width="3" stroke-dasharray="6 5"/>
+<line x1="833" x2="952" y1="350.938" y2="341.094" stroke="#718096" stroke-width="3" stroke-dasharray="6 5"/>
+<text x="967" y="347.094" font-size="16" font-weight="700" fill="#718096" text-anchor="start">2.97</text>
+<line x1="595" x2="714" y1="410" y2="270" stroke="#ba550b" stroke-width="3" stroke-dasharray="none"/>
+<line x1="714" x2="833" y1="270" y2="270" stroke="#ba550b" stroke-width="3" stroke-dasharray="none"/>
+<line x1="833" x2="952" y1="270" y2="235" stroke="#ba550b" stroke-width="3" stroke-dasharray="none"/>
+<rect x="589" y="404" width="12" height="12" fill="#ba550b"/>
+<rect x="708" y="264" width="12" height="12" fill="#ba550b"/>
+<rect x="827" y="264" width="12" height="12" fill="#ba550b"/>
+<rect x="946" y="229" width="12" height="12" fill="#ba550b"/>
+<text x="967" y="241" font-size="16" font-weight="700" fill="#ba550b" text-anchor="start">6</text>
+<line x1="595" x2="714" y1="305" y2="305" stroke="#007669" stroke-width="3" stroke-dasharray="none"/>
+<line x1="714" x2="833" y1="305" y2="270" stroke="#007669" stroke-width="3" stroke-dasharray="none"/>
+<line x1="833" x2="952" y1="270" y2="270" stroke="#007669" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="595" cy="305" r="5" stroke="#007669" stroke-width="3" fill="white"/>
+<circle cx="714" cy="305" r="5" stroke="#007669" stroke-width="3" fill="white"/>
+<circle cx="833" cy="270" r="5" stroke="#007669" stroke-width="3" fill="white"/>
+<circle cx="952" cy="270" r="5" stroke="#007669" stroke-width="3" fill="white"/>
+<text x="967" y="276" font-size="16" font-weight="700" fill="#007669" text-anchor="start">5</text>
+<text x="32" y="521" font-size="16" font-weight="400" fill="#425e6e" text-anchor="start">同一套断言判定。人工套件从普通输入起步，自动生成优先选取覆盖条件多的输入。曲线依赖用例顺序。</text>
+</g>
+</svg>

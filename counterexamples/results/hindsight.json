@@ -1,0 +1,99 @@
+{
+  "REG": {
+    "pool_size": 104,
+    "minimum": 2,
+    "not_detectable": [],
+    "suite": [
+      {
+        "case": [
+          [
+            0,
+            1,
+            2
+          ],
+          "edit"
+        ],
+        "exposes": [
+          "alias",
+          "comma",
+          "menu",
+          "neighbor",
+          "sorted"
+        ]
+      },
+      {
+        "case": [
+          [
+            0,
+            3,
+            4
+          ],
+          "flag"
+        ],
+        "exposes": [
+          "comma",
+          "conditional",
+          "limit32",
+          "menu",
+          "sorted"
+        ]
+      }
+    ]
+  },
+  "TA": {
+    "pool_size": 134,
+    "minimum": 3,
+    "not_detectable": [],
+    "suite": [
+      {
+        "case": [
+          [
+            40,
+            25,
+            35,
+            105
+          ],
+          "flag"
+        ],
+        "exposes": [
+          "limit104",
+          "no_bonus",
+          "slider",
+          "spin"
+        ]
+      },
+      {
+        "case": [
+          [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "flag"
+        ],
+        "exposes": [
+          "slider",
+          "spin",
+          "zero"
+        ]
+      },
+      {
+        "case": [
+          [
+            0,
+            -10,
+            0,
+            -10
+          ],
+          "edit"
+        ],
+        "exposes": [
+          "negative",
+          "neighbor",
+          "slider"
+        ]
+      }
+    ]
+  }
+}
