@@ -1,0 +1,50 @@
+{
+  "raw": {
+    "count": 1,
+    "length": 38,
+    "file_chars": 0,
+    "hours": 16,
+    "title_chars": 17,
+    "hits": "-"
+  },
+  "compact": {
+    "count": 3,
+    "length": 32,
+    "file_chars": 0,
+    "hours": 16,
+    "title_chars": 17,
+    "hits": "-"
+  },
+  "attach": {
+    "count": 1,
+    "length": 10,
+    "file_chars": 84,
+    "hours": 16,
+    "title_chars": 17,
+    "hits": "-"
+  },
+  "wide": {
+    "count": 3,
+    "length": 84,
+    "file_chars": 0,
+    "hours": 16,
+    "title_chars": 17,
+    "hits": "-"
+  },
+  "multi": {
+    "count": 3,
+    "length": 84,
+    "file_chars": 0,
+    "hours": 16,
+    "title_chars": 17,
+    "hits": 1
+  },
+  "lossy": {
+    "count": 1,
+    "length": 10,
+    "file_chars": 0,
+    "hours": 16,
+    "title_chars": 17,
+    "hits": 0
+  }
+}
