@@ -46,12 +46,12 @@ def relation(x, want, y, expected):
     return ('exception' if other else 'parallel'), 1.25*min(5,shared)+other+0.15*proximity(x,y)
 
 
-def rank(rows):
+def rank(rows, limit=None):
     """Alternate high ranked obligations and controls; avoid spending all slots on one edit."""
     left = list(rows)
     used = set()
     order = []
-    while left:
+    while left and (limit is None or len(order) < limit):
         k = max(left,key=lambda i:(rows[i]['score']+0.75*(rows[i]['op'] not in used),stable(i)))
         order.append(k)
         used.add(rows[k]['op'])
