@@ -1,0 +1,44 @@
+case,project,goal,source,pure,visible,hidden,anchor,gold,benefit,failed_target,lost_guard,visible_loss,optional_loss,first_failure,novel,union,strict,H,I,C,D,Q,A
+0a2cd0e,toml,带转义双引号的键保留引号,A,0,151,410,~,reject,0,4,0,0,0,0a2cd0e.a.stored,reject,reject,reject,reject,reject,reject,reject,reject,reject
+0a6f804,toml,小数秒和时区偏移同时保留,S,1,152,408,+,accept,4,0,0,0,0,,accept,accept,accept,accept,accept,accept,accept,accept,accept
+11dc421,toml,引号内的等号不切分键,A,1,151,409,=,accept,2,0,0,0,0,,accept,accept,accept,accept,accept,accept,accept,accept,accept
+1d591c9,tomli,内联表不能从父层继续扩展内部已封闭的表或数组,S,1,150,409,+,accept,4,0,0,0,0,,accept,accept,accept,accept,accept,accept,accept,accept,accept
+1f14df1,toml,内联表末尾布尔值后的空格不改变内容,S,1,153,407,+,accept,4,0,0,0,0,,accept,accept,accept,accept,accept,accept,accept,accept,accept
+22834cf,tomli,拒绝内联表内重复键,S,1,152,407,+,accept,4,0,0,0,0,,accept,accept,accept,accept,accept,accept,accept,accept,accept
+230f0c9,toml,带引号的表名允许以点开头,A,0,151,410,+,accept,4,0,0,0,0,,accept,accept,accept,accept,accept,accept,accept,accept,accept
+2b5aafb,tomlkit,日期或日期时间后允许空格,U,1,152,409,=,accept,1,0,0,0,0,,defer,accept,accept,defer,accept,defer,defer,accept,accept
+30267db,toml,数组内允许多行基本字符串,A,0,152,409,+,accept,4,0,0,0,0,,accept,accept,accept,accept,accept,accept,accept,accept,accept
+349ab70,toml,无时区的本地日期时间保留小数秒,A,1,153,407,+,accept,4,0,0,0,0,,accept,accept,accept,accept,accept,accept,accept,accept,accept
+3bff550,tomlkit,接受不同类型元素的数组,S,1,151,407,+,accept,4,0,0,0,0,,accept,accept,accept,accept,accept,accept,accept,accept,accept
+4d09672,toml,支持带符号的无穷大和非数,S,1,153,407,+,reject,4,0,2,2,0,s106,reject,reject,reject,reject,reject,accept,accept,accept,accept
+55e97ee,tomli,标量下方不可创建深层表,S,1,148,410,+,accept,4,0,0,0,0,,accept,accept,accept,accept,accept,accept,accept,accept,accept
+5a9d3a4,tomlkit,后置子表与原有父表合并,U,1,151,410,+,reject,4,0,1,0,0,s355,reject,reject,reject,accept,accept,accept,accept,accept,accept
+60274fa,tomli,未闭合的数组和表应产生声明的解析错误,S,1,151,408,+,accept,3,0,0,0,0,,accept,accept,accept,accept,accept,accept,accept,accept,accept
+60536f8,tomlkit,非法日期时间不能当作数字或普通值,U,1,153,408,=,defer,0,0,0,0,0,,defer,defer,defer,defer,defer,defer,defer,defer,defer
+653a1ef,tomli,内联表标量不能再扩展成表,S,1,151,408,+,accept,4,0,0,0,0,,accept,accept,accept,accept,accept,accept,accept,accept,accept
+65bab75,toml,时间戳的 UTC 后缀允许小写 z,S,1,152,408,+,accept,3,0,0,0,0,,accept,accept,accept,accept,accept,accept,accept,accept,accept
+6d51c0a,toml,混合类型数组保留各元素的类型,S,1,150,408,+,accept,4,0,0,0,0,,accept,accept,accept,accept,accept,accept,accept,accept,accept
+7094082,tomli,内联命名空间封闭后不可再声明表,S,1,150,407,=,accept,2,0,0,0,0,,accept,accept,accept,defer,accept,defer,defer,accept,accept
+776c960,tomlkit,跨过其他表后能补充子表并保留原值,U,1,151,410,=,defer,0,0,0,0,0,,defer,defer,defer,defer,defer,defer,defer,defer,defer
+77756e8,toml,正负零均按整数零处理,A,0,153,408,+,accept,3,0,0,0,0,,accept,accept,accept,accept,accept,accept,accept,accept,accept
+783cc8a,tomlkit,数组元素间逗号不可缺失或重复,U,1,150,410,+,accept,4,0,0,0,0,,accept,accept,accept,accept,accept,accept,accept,accept,accept
+7b02849,tomlkit,拒绝内联表分隔符缺失或重复,U,1,152,408,+,accept,4,0,0,0,0,,accept,accept,accept,accept,accept,accept,accept,accept,accept
+7bafb6e,toml,数组内的内联表可以继续嵌套表,S,1,152,408,+,accept,4,0,0,0,0,,accept,accept,accept,accept,accept,accept,accept,accept,accept
+7c2a103,tomlkit,拒绝超出 Unicode 标量范围的转义,S,1,152,407,+,accept,2,0,0,0,0,,accept,accept,accept,accept,accept,accept,accept,accept,accept
+87b5e22,toml,支持二进制八进制和十六进制整数字面量,S,1,152,407,x,reject,1,3,1,2,0,87b5e22.h,reject,reject,reject,reject,reject,reject,reject,reject,reject
+8d34a60,tomli,不存在的日期须抛出解析错误,S,1,153,406,+,accept,4,0,0,0,0,,accept,accept,accept,accept,accept,accept,accept,accept,accept
+91df038,tomli,拒绝孤立代理码点转义,S,1,153,407,+,accept,4,0,0,0,0,,accept,accept,accept,accept,accept,accept,accept,accept,accept
+948211d,tomli,拒绝对已建立的表或表数组重复赋值,S,1,151,408,=,accept,1,0,0,2,0,,defer,reject,accept,defer,accept,defer,defer,accept,accept
+9633573,toml,基本字符串键还原转义后的名字,S,1,151,409,~,reject,1,3,0,0,0,9633573.b.stored,reject,reject,reject,reject,reject,reject,reject,reject,reject
+ab5cf76,toml,引号内的方括号属于表名,A,0,153,408,+,accept,4,0,0,0,0,,accept,accept,accept,accept,accept,accept,accept,accept,accept
+ac29c55,toml,点分键按层级合并,S,1,150,409,~,reject,2,2,4,2,0,s432.stored,reject,reject,reject,reject,reject,reject,reject,reject,reject
+b49a3e4,tomlkit,允许空的带引号表名,U,1,151,409,+,accept,3,0,0,0,0,,accept,accept,accept,accept,accept,accept,accept,accept,accept
+c0d1fcc,toml,不带时间的日期按本地日期读取,S,1,153,406,+,accept,4,0,0,0,0,,accept,accept,accept,accept,accept,accept,accept,accept,accept
+cc89aca,tomlkit,表头中带引号的方括号不作为结束符,U,1,152,409,+,reject,3,1,1,0,0,cc89aca.j,reject,reject,reject,accept,accept,accept,accept,accept,accept
+ddd39c2,toml,字面量字符串中的反斜线不作为转义处理,A,1,152,408,=,defer,0,0,0,0,0,,defer,defer,defer,defer,defer,defer,defer,defer,defer
+de23e48,tomlkit,引号内另一种引号作为表名文字,U,1,152,409,+,accept,2,0,0,0,0,,accept,accept,accept,accept,accept,accept,accept,accept,accept
+e4f44e3,tomli,时间戳的分隔符和 UTC 标记不区分大小写,S,1,153,407,+,accept,4,0,0,0,0,,accept,accept,accept,accept,accept,accept,accept,accept,accept
+f2fe1ce,toml,拒绝非 Unicode 标量转义,S,1,153,406,+,reject,2,1,0,0,0,s295.stored,accept,reject,reject,accept,reject,accept,accept,reject,reject
+f4f0b84,toml,等号紧接本地时间仍然解析为时间,U,1,152,409,+,reject,2,2,0,0,0,f4f0b84.b.stored,reject,reject,reject,accept,reject,accept,accept,reject,reject
+f9d9332,toml,十六进制数中的 e 不触发浮点解析,A,0,152,409,+,reject,2,2,76,28,5,f9d9332.b.stored,reject,reject,reject,reject,reject,accept,reject,reject,reject
+fefb29f,tomlkit,多行基本字符串开头的 CRLF 被移除,U,1,152,409,+,reject,3,1,0,0,0,fefb29f.h,reject,reject,reject,accept,accept,accept,accept,accept,accept
