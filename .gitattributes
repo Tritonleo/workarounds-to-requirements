@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.pdf binary
+# CSV writers emit CRLF. Preserve the original model text inside quoted fields.
+*.csv -text whitespace=cr-at-eol
+pilot/evaluation/*.csv -text whitespace=cr-at-eol,-blank-at-eol
+pilot/evaluation/cases.md whitespace=-blank-at-eol

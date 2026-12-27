@@ -1,0 +1,41 @@
+{
+  "source": "https://zenodo.org/api/records/14292103/files/workarounds-in-software-forms.zip/content",
+  "archive_sha256": "4d6712ab1479cee6fb26a924ee5e931dcc3a17bb8d485b65445c20a61157b4f8",
+  "label_rows": 920,
+  "participant_count": 15,
+  "type_counts": {
+    "Data adjustment": 271,
+    "Fallback": 178,
+    "Functional adjustment": 289,
+    "Data loss": 160,
+    "No workaround": 22
+  },
+  "participant_form_record_keys": 630,
+  "rows_per_key": {
+    "1": 395,
+    "2": 180,
+    "3": 55
+  },
+  "hr_max_chars": 38,
+  "hr_input_lengths": {
+    "10": 320,
+    "84": 70
+  },
+  "hr_all": {
+    "n": 390,
+    "as_is_all_numbers_preserved": 320,
+    "space_separated_all_numbers_preserved": 390,
+    "as_is_exact_text_preserved": 320,
+    "space_separated_exact_text_preserved": 320
+  },
+  "hr_three_numbers": {
+    "n": 70,
+    "as_is_all_numbers_preserved": 0,
+    "space_separated_all_numbers_preserved": 70,
+    "as_is_exact_text_preserved": 0,
+    "space_separated_exact_text_preserved": 0
+  },
+  "hr_three_numbers_compact_lengths": [
+    32
+  ]
+}
