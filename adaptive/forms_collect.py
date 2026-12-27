@@ -22,9 +22,9 @@ def collect(source):
                 for case in space(d):
                     raw = exercise(app, d, p, case)
                     log = project(d, case, raw)
-                    if violates(log) != bool(judge(d, p, case, raw)):
+                    if violates([log]) != bool(judge(d, p, case, raw)):
                         raise ValueError((d, p, case))
-                    bits.append('1' if violates(log) else '0')
+                    bits.append('1' if violates([log]) else '0')
             rows[p] = ''.join(bits)
             print(d, p, len(bits), flush=True)
     return result
