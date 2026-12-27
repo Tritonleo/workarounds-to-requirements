@@ -1,0 +1,706 @@
+[
+  {
+    "case": "2c0e47a4",
+    "cohort": "commit",
+    "ids": [
+      581,
+      579,
+      588,
+      591
+    ],
+    "observed": [
+      "<p><img src=\"/url\" alt=\"foo\"></p>\n",
+      "<p><img src=\"url\" alt=\"foo\"></p>\n",
+      "<p><img src=\"/url\" alt=\"*foo* bar\" title=\"title\"></p>\n",
+      "<p>![foo]</p>\n"
+    ],
+    "repaired": [
+      "<p><img src=\"/url\" alt=\"foo\"></p>\n",
+      "<p><img src=\"url\" alt=\"foo\"></p>\n",
+      "<p><img src=\"/url\" alt=\"foo bar\" title=\"title\"></p>\n",
+      "<p>![foo]</p>\n"
+    ]
+  },
+  {
+    "case": "2c0e47a4",
+    "cohort": "release",
+    "ids": [
+      581,
+      579,
+      588,
+      591
+    ],
+    "observed": [
+      "<p><img src=\"/url\" alt=\"foo\"></p>\n",
+      "<p><img src=\"url\" alt=\"foo\"></p>\n",
+      "<p><img src=\"/url\" alt=\"*foo* bar\" title=\"title\"></p>\n",
+      "<p>![foo]</p>\n"
+    ],
+    "repaired": [
+      "<p><img src=\"/url\" alt=\"foo\"></p>\n",
+      "<p><img src=\"url\" alt=\"foo\"></p>\n",
+      "<p><img src=\"/url\" alt=\"foo bar\" title=\"title\"></p>\n",
+      "<p>![foo]</p>\n"
+    ]
+  },
+  {
+    "case": "e071e25d",
+    "cohort": "commit",
+    "ids": [
+      489,
+      533,
+      525,
+      500
+    ],
+    "observed": [
+      "<p>[link](foo\nbar)</p>\n",
+      "<p>*<a href=\"/uri\">foo*</a></p>\n",
+      "<p><a href=\"uri\">foo&lt;http://example.com/?search=</a>&gt;</p>\n",
+      "<p><a href=\"#fragment\">link</a></p>\n<p><a href=\"http://example.com#fragment\">link</a></p>\n<p><a href=\"http://example.com?foo=3#frag\">link</a></p>\n"
+    ],
+    "repaired": [
+      "<p>[link](foo\nbar)</p>\n",
+      "<p>*<a href=\"/uri\">foo*</a></p>\n",
+      "<p><a href=\"uri\">foo&lt;http://example.com/?search=</a>&gt;</p>\n",
+      "<p><a href=\"#fragment\">link</a></p>\n<p><a href=\"http://example.com#fragment\">link</a></p>\n<p><a href=\"http://example.com?foo=3#frag\">link</a></p>\n"
+    ]
+  },
+  {
+    "case": "e071e25d",
+    "cohort": "release",
+    "ids": [
+      489,
+      533,
+      525,
+      500
+    ],
+    "observed": [
+      "<p>[link](foo\nbar)</p>\n",
+      "<p>*<a href=\"/uri\">foo*</a></p>\n",
+      "<p><a href=\"uri\">foo&lt;http://example.com/?search=</a>&gt;</p>\n",
+      "<p><a href=\"#fragment\">link</a></p>\n<p><a href=\"http://example.com#fragment\">link</a></p>\n<p><a href=\"http://example.com?foo=3#frag\">link</a></p>\n"
+    ],
+    "repaired": [
+      "<p>[link](foo\nbar)</p>\n",
+      "<p>*<a href=\"/uri\">foo*</a></p>\n",
+      "<p><a href=\"uri\">foo&lt;http://example.com/?search=</a>&gt;</p>\n",
+      "<p><a href=\"#fragment\">link</a></p>\n<p><a href=\"http://example.com#fragment\">link</a></p>\n<p><a href=\"http://example.com?foo=3#frag\">link</a></p>\n"
+    ]
+  },
+  {
+    "case": "72b63739",
+    "cohort": "commit",
+    "ids": [
+      489,
+      533,
+      525,
+      500
+    ],
+    "observed": [
+      "<p>[link](foo\nbar)</p>\n",
+      "<p>*<a href=\"/uri\">foo*</a></p>\n",
+      "<p><a href=\"uri\">foo&lt;http://example.com/?search=</a>&gt;</p>\n",
+      "<p><a href=\"#fragment\">link</a></p>\n<p><a href=\"http://example.com#fragment\">link</a></p>\n<p><a href=\"http://example.com?foo=3#frag\">link</a></p>\n"
+    ],
+    "repaired": [
+      "<p>[link](foo\nbar)</p>\n",
+      "<p>*<a href=\"/uri\">foo*</a></p>\n",
+      "<p><a href=\"uri\">foo&lt;http://example.com/?search=</a>&gt;</p>\n",
+      "<p><a href=\"#fragment\">link</a></p>\n<p><a href=\"http://example.com#fragment\">link</a></p>\n<p><a href=\"http://example.com?foo=3#frag\">link</a></p>\n"
+    ]
+  },
+  {
+    "case": "72b63739",
+    "cohort": "release",
+    "ids": [
+      489,
+      533,
+      525,
+      500
+    ],
+    "observed": [
+      "<p>[link](foo\nbar)</p>\n",
+      "<p>*<a href=\"/uri\">foo*</a></p>\n",
+      "<p><a href=\"uri\">foo&lt;http://example.com/?search=</a>&gt;</p>\n",
+      "<p><a href=\"#fragment\">link</a></p>\n<p><a href=\"http://example.com#fragment\">link</a></p>\n<p><a href=\"http://example.com?foo=3#frag\">link</a></p>\n"
+    ],
+    "repaired": [
+      "<p>[link](foo\nbar)</p>\n",
+      "<p>*<a href=\"/uri\">foo*</a></p>\n",
+      "<p><a href=\"uri\">foo&lt;http://example.com/?search=</a>&gt;</p>\n",
+      "<p><a href=\"#fragment\">link</a></p>\n<p><a href=\"http://example.com#fragment\">link</a></p>\n<p><a href=\"http://example.com?foo=3#frag\">link</a></p>\n"
+    ]
+  },
+  {
+    "case": "d28e4c65",
+    "cohort": "commit",
+    "ids": [
+      254,
+      275,
+      278,
+      297
+    ],
+    "observed": [
+      "<ol>\n<li><p>A paragraph\nwith two lines.</p>\n<pre><code>indented code\n</code></pre>\n<blockquote>\n<p>A block quote.</p>\n</blockquote>\n</li>\n</ol>\n",
+      "<p>   foo</p>\n<p>bar</p>\n",
+      "<ul>\n<li> foo</li>\n<li><pre><code>bar\n</code></pre>\n</li>\n<li><pre><code> baz\n</code></pre>\n</li>\n</ul>\n",
+      "<ol start=\"10\">\n<li>foo</li>\n</ol>\n<ul>\n<li>bar</li>\n</ul>\n"
+    ],
+    "repaired": [
+      "<ol>\n<li><p>A paragraph\nwith two lines.</p>\n<pre><code>indented code\n</code></pre>\n<blockquote>\n<p>A block quote.</p>\n</blockquote>\n</li>\n</ol>\n",
+      "<p>   foo</p>\n<p>bar</p>\n",
+      "<ul>\n<li>foo</li>\n<li><pre><code>bar\n</code></pre>\n</li>\n<li><pre><code>baz\n</code></pre>\n</li>\n</ul>\n",
+      "<ol start=\"10\">\n<li>foo</li>\n</ol>\n<ul>\n<li>bar</li>\n</ul>\n"
+    ]
+  },
+  {
+    "case": "d28e4c65",
+    "cohort": "release",
+    "ids": [
+      254,
+      275,
+      278,
+      297
+    ],
+    "observed": [
+      "<ol>\n<li><p>A paragraph\nwith two lines.</p>\n<pre><code>indented code\n</code></pre>\n<blockquote>\n<p>A block quote.</p>\n</blockquote>\n</li>\n</ol>\n",
+      "<p>   foo</p>\n<p>bar</p>\n",
+      "<ul>\n<li> foo</li>\n<li><pre><code>bar\n</code></pre>\n</li>\n<li><pre><code> baz\n</code></pre>\n</li>\n</ul>\n",
+      "<ol start=\"10\">\n<li>foo</li>\n</ol>\n<ul>\n<li>bar</li>\n</ul>\n"
+    ],
+    "repaired": [
+      "<ol>\n<li><p>A paragraph\nwith two lines.</p>\n<pre><code>indented code\n</code></pre>\n<blockquote>\n<p>A block quote.</p>\n</blockquote>\n</li>\n</ol>\n",
+      "<p>   foo</p>\n<p>bar</p>\n",
+      "<ul>\n<li>foo</li>\n<li><pre><code>bar\n</code></pre>\n</li>\n<li><pre><code>baz\n</code></pre>\n</li>\n</ul>\n",
+      "<ol start=\"10\">\n<li>foo</li>\n</ol>\n<ul>\n<li>bar</li>\n</ul>\n"
+    ]
+  },
+  {
+    "case": "7ab81850",
+    "cohort": "commit",
+    "ids": [
+      242,
+      234,
+      230,
+      237
+    ],
+    "observed": [
+      "<blockquote>\n<p>foo</p>\n</blockquote>\n<blockquote>\n<p>bar</p>\n</blockquote>\n",
+      "<blockquote>\n<p>foo</p>\n</blockquote>\n<hr>\n",
+      "<blockquote>\n<h1>Foo</h1>\n<p>bar\nbaz</p>\n</blockquote>\n",
+      "<blockquote>\n<pre><code>foo\n</code></pre>\n</blockquote>\n<pre><code>\n</code></pre>\n"
+    ],
+    "repaired": [
+      "<blockquote>\n<p>foo</p>\n</blockquote>\n<blockquote>\n<p>bar</p>\n</blockquote>\n",
+      "<blockquote>\n<p>foo</p>\n</blockquote>\n<hr>\n",
+      "<blockquote>\n<h1>Foo</h1>\n<p>bar\nbaz</p>\n</blockquote>\n",
+      "<blockquote>\n<pre><code>\n</code></pre>\n</blockquote>\n<p>foo</p>\n<pre><code>\n</code></pre>\n"
+    ]
+  },
+  {
+    "case": "7ab81850",
+    "cohort": "release",
+    "ids": [
+      242,
+      234,
+      230,
+      237
+    ],
+    "observed": [
+      "<blockquote>\n<p>foo</p>\n</blockquote>\n<blockquote>\n<p>bar</p>\n</blockquote>\n",
+      "<blockquote>\n<p>foo</p>\n</blockquote>\n<hr>\n",
+      "<blockquote>\n<h1>Foo</h1>\n<p>bar\nbaz</p>\n</blockquote>\n",
+      "<blockquote>\n<pre><code>foo\n</code></pre>\n</blockquote>\n<pre><code>\n</code></pre>\n"
+    ],
+    "repaired": [
+      "<blockquote>\n<p>foo</p>\n</blockquote>\n<blockquote>\n<p>bar</p>\n</blockquote>\n",
+      "<blockquote>\n<p>foo</p>\n</blockquote>\n<hr>\n",
+      "<blockquote>\n<h1>Foo</h1>\n<p>bar\nbaz</p>\n</blockquote>\n",
+      "<blockquote>\n<pre><code>\n</code></pre>\n</blockquote>\n<p>foo</p>\n<pre><code>\n</code></pre>\n"
+    ]
+  },
+  {
+    "case": "e9f0eed7",
+    "cohort": "commit",
+    "ids": [
+      83,
+      82,
+      91,
+      97
+    ],
+    "observed": [
+      "<h2>Foo</h2>\n<h1>Foo</h1>\n",
+      "<h1>  Foo <em>bar\nbaz</em>\t</h1>\n",
+      "<h2>`Foo</h2>\n<p>`</p>\n<h2>&lt;a title=&quot;a lot</h2>\n<p>of dashes&quot;/&gt;</p>\n",
+      "<p>====</p>\n"
+    ],
+    "repaired": [
+      "<h2>Foo</h2>\n<h1>Foo</h1>\n",
+      "<h1>  Foo <em>bar\nbaz</em>\t</h1>\n",
+      "<h2>`Foo</h2>\n<p>`</p>\n<h2>&lt;a title=&quot;a lot</h2>\n<p>of dashes&quot;/&gt;</p>\n",
+      "<p>====</p>\n"
+    ]
+  },
+  {
+    "case": "e9f0eed7",
+    "cohort": "release",
+    "ids": [
+      83,
+      82,
+      91,
+      97
+    ],
+    "observed": [
+      "<h2>Foo</h2>\n<h1>Foo</h1>\n",
+      "<h1>  Foo <em>bar\nbaz</em>\t</h1>\n",
+      "<h2>`Foo</h2>\n<p>`</p>\n<h2>&lt;a title=&quot;a lot</h2>\n<p>of dashes&quot;/&gt;</p>\n",
+      "<p>====</p>\n"
+    ],
+    "repaired": [
+      "<h2>Foo</h2>\n<h1>Foo</h1>\n",
+      "<h1>  Foo <em>bar\nbaz</em>\t</h1>\n",
+      "<h2>`Foo</h2>\n<p>`</p>\n<h2>&lt;a title=&quot;a lot</h2>\n<p>of dashes&quot;/&gt;</p>\n",
+      "<p>====</p>\n"
+    ]
+  },
+  {
+    "case": "e692634f",
+    "cohort": "commit",
+    "ids": [
+      9,
+      3,
+      6,
+      11
+    ],
+    "observed": [
+      "<ul>\n<li>foo<ul>\n<li>bar<ul>\n<li>baz</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n",
+      "<pre><code>a\ta\n\u1f50\ta\n</code></pre>\n",
+      "<blockquote>\n<pre><code>foo\n</code></pre>\n</blockquote>\n",
+      "<hr>\n"
+    ],
+    "repaired": [
+      "<ul>\n<li>foo<ul>\n<li>bar<ul>\n<li>baz</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n",
+      "<pre><code>a\ta\n\u1f50\ta\n</code></pre>\n",
+      "<blockquote>\n<pre><code>foo\n</code></pre>\n</blockquote>\n",
+      "<hr>\n"
+    ]
+  },
+  {
+    "case": "e692634f",
+    "cohort": "release",
+    "ids": [
+      9,
+      3,
+      6,
+      11
+    ],
+    "observed": [
+      "<ul>\n<li>foo<ul>\n<li>bar<ul>\n<li>baz</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n",
+      "<pre><code>a\ta\n\u1f50\ta\n</code></pre>\n",
+      "<blockquote>\n<pre><code>foo\n</code></pre>\n</blockquote>\n",
+      "<hr>\n"
+    ],
+    "repaired": [
+      "<ul>\n<li>foo<ul>\n<li>bar<ul>\n<li>baz</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n",
+      "<pre><code>a\ta\n\u1f50\ta\n</code></pre>\n",
+      "<blockquote>\n<pre><code>foo\n</code></pre>\n</blockquote>\n",
+      "<hr>\n"
+    ]
+  },
+  {
+    "case": "4aee878a",
+    "cohort": "commit",
+    "ids": [
+      83,
+      82,
+      97,
+      91
+    ],
+    "observed": [
+      "<h2>Foo</h2>\n<h1>Foo</h1>\n",
+      "<p>  Foo <em>bar\nbaz</em>\t\n====</p>\n",
+      "<p>====</p>\n",
+      "<h2>`Foo</h2>\n<p>`</p>\n<h2>&lt;a title=&quot;a lot</h2>\n<p>of dashes&quot;/&gt;</p>\n"
+    ],
+    "repaired": [
+      "<h2>Foo</h2>\n<h1>Foo</h1>\n",
+      "<h1>  Foo <em>bar\nbaz</em>\t</h1>\n",
+      "<p>====</p>\n",
+      "<h2>`Foo</h2>\n<p>`</p>\n<h2>&lt;a title=&quot;a lot</h2>\n<p>of dashes&quot;/&gt;</p>\n"
+    ]
+  },
+  {
+    "case": "4aee878a",
+    "cohort": "release",
+    "ids": [
+      83,
+      82,
+      97,
+      91
+    ],
+    "observed": [
+      "<h2>Foo</h2>\n<h1>Foo</h1>\n",
+      "<p>  Foo <em>bar\nbaz</em>\t\n====</p>\n",
+      "<p>====</p>\n",
+      "<h2>`Foo</h2>\n<p>`</p>\n<h2>&lt;a title=&quot;a lot</h2>\n<p>of dashes&quot;/&gt;</p>\n"
+    ],
+    "repaired": [
+      "<h2>Foo</h2>\n<h1>Foo</h1>\n",
+      "<h1>  Foo <em>bar\nbaz</em>\t</h1>\n",
+      "<p>====</p>\n",
+      "<h2>`Foo</h2>\n<p>`</p>\n<h2>&lt;a title=&quot;a lot</h2>\n<p>of dashes&quot;/&gt;</p>\n"
+    ]
+  },
+  {
+    "case": "b7eea950",
+    "cohort": "commit",
+    "ids": [
+      195,
+      209,
+      214,
+      193
+    ],
+    "observed": [
+      "<p>[Foo bar]:\n<my url>\n&#39;title&#39;</p>\n<p>[Foo bar]</p>\n",
+      "<p>[foo]: /url &quot;title&quot; ok</p>\n",
+      "<h1><a href=\"/url\">Foo</a></h1>\n<blockquote>\n<p>bar</p>\n</blockquote>\n",
+      "<p><a href=\"/url\" title=\"the title\">foo</a></p>\n"
+    ],
+    "repaired": [
+      "<p><a href=\"my%20url\" title=\"title\">Foo bar</a></p>\n",
+      "<p>[foo]: /url &quot;title&quot; ok</p>\n",
+      "<h1><a href=\"/url\">Foo</a></h1>\n<blockquote>\n<p>bar</p>\n</blockquote>\n",
+      "<p><a href=\"/url\" title=\"the title\">foo</a></p>\n"
+    ]
+  },
+  {
+    "case": "b7eea950",
+    "cohort": "release",
+    "ids": [
+      195,
+      209,
+      214,
+      193
+    ],
+    "observed": [
+      "<p>[Foo bar]:\n<my url>\n&#39;title&#39;</p>\n<p>[Foo bar]</p>\n",
+      "<p>[foo]: /url &quot;title&quot; ok</p>\n",
+      "<h1><a href=\"/url\">Foo</a></h1>\n<blockquote>\n<p>bar</p>\n</blockquote>\n",
+      "<p><a href=\"/url\" title=\"the title\">foo</a></p>\n"
+    ],
+    "repaired": [
+      "<p><a href=\"my%20url\" title=\"title\">Foo bar</a></p>\n",
+      "<p>[foo]: /url &quot;title&quot; ok</p>\n",
+      "<h1><a href=\"/url\">Foo</a></h1>\n<blockquote>\n<p>bar</p>\n</blockquote>\n",
+      "<p><a href=\"/url\" title=\"the title\">foo</a></p>\n"
+    ]
+  },
+  {
+    "case": "44a2a239",
+    "cohort": "commit",
+    "ids": [
+      13,
+      23,
+      17,
+      14
+    ],
+    "observed": [
+      "<p>\\\t\\A\\a\\ \\3\\\u03c6\\\u00ab</p>\n",
+      "<p><a href=\"/bar%5C*\" title=\"ti\\*tle\">foo</a></p>\n",
+      "<p><code>\\[\\`</code></p>\n",
+      "<p>*not emphasized*\n&lt;br/&gt; not a tag\n[not a link](/foo)\n`not code`\n1. not a list\n* not a list\n# not a heading\n[foo]: /url &quot;not a reference&quot;\n&amp;ouml; not a character entity</p>\n"
+    ],
+    "repaired": [
+      "<p>\\\t\\A\\a\\ \\3\\\u03c6\\\u00ab</p>\n",
+      "<p><a href=\"/bar*\" title=\"ti*tle\">foo</a></p>\n",
+      "<p><code>\\[\\`</code></p>\n",
+      "<p>*not emphasized*\n&lt;br/&gt; not a tag\n[not a link](/foo)\n`not code`\n1. not a list\n* not a list\n# not a heading\n[foo]: /url &quot;not a reference&quot;\n&amp;ouml; not a character entity</p>\n"
+    ]
+  },
+  {
+    "case": "44a2a239",
+    "cohort": "release",
+    "ids": [
+      13,
+      23,
+      17,
+      14
+    ],
+    "observed": [
+      "<p>\\\t\\A\\a\\ \\3\\\u03c6\\\u00ab</p>\n",
+      "<p><a href=\"/bar%5C*\" title=\"ti\\*tle\">foo</a></p>\n",
+      "<p><code>\\[\\`</code></p>\n",
+      "<p>*not emphasized*\n&lt;br/&gt; not a tag\n[not a link](/foo)\n`not code`\n1. not a list\n* not a list\n# not a heading\n[foo]: /url &quot;not a reference&quot;\n&amp;ouml; not a character entity</p>\n"
+    ],
+    "repaired": [
+      "<p>\\\t\\A\\a\\ \\3\\\u03c6\\\u00ab</p>\n",
+      "<p><a href=\"/bar*\" title=\"ti*tle\">foo</a></p>\n",
+      "<p><code>\\[\\`</code></p>\n",
+      "<p>*not emphasized*\n&lt;br/&gt; not a tag\n[not a link](/foo)\n`not code`\n1. not a list\n* not a list\n# not a heading\n[foo]: /url &quot;not a reference&quot;\n&amp;ouml; not a character entity</p>\n"
+    ]
+  },
+  {
+    "case": "7d196651",
+    "cohort": "commit",
+    "ids": [
+      9,
+      3,
+      6,
+      11
+    ],
+    "observed": [
+      "<ul>\n<li>foo<ul>\n<li>bar<ul>\n<li>baz</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n",
+      "<pre><code>a    a\n\u1f50    a\n</code></pre>\n",
+      "<blockquote>\n<pre><code>   foo\n</code></pre>\n</blockquote>\n",
+      "<hr>\n"
+    ],
+    "repaired": [
+      "<ul>\n<li>foo<ul>\n<li>bar<ul>\n<li>baz</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n",
+      "<pre><code>a\ta\n\u1f50\ta\n</code></pre>\n",
+      "<blockquote>\n<pre><code>foo\n</code></pre>\n</blockquote>\n",
+      "<hr>\n"
+    ]
+  },
+  {
+    "case": "7d196651",
+    "cohort": "release",
+    "ids": [
+      9,
+      3,
+      6,
+      11
+    ],
+    "observed": [
+      "<ul>\n<li>foo<ul>\n<li>bar<ul>\n<li>baz</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n",
+      "<pre><code>a    a\n\u1f50    a\n</code></pre>\n",
+      "<blockquote>\n<pre><code>   foo\n</code></pre>\n</blockquote>\n",
+      "<hr>\n"
+    ],
+    "repaired": [
+      "<ul>\n<li>foo<ul>\n<li>bar<ul>\n<li>baz</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n",
+      "<pre><code>a\ta\n\u1f50\ta\n</code></pre>\n",
+      "<blockquote>\n<pre><code>foo\n</code></pre>\n</blockquote>\n",
+      "<hr>\n"
+    ]
+  },
+  {
+    "case": "710077ed",
+    "cohort": "commit",
+    "ids": [
+      398,
+      403,
+      479,
+      420
+    ],
+    "observed": [
+      "<p><em>(<strong>foo</strong>)</em></p>\n",
+      "<p><em>foo <a href=\"/url\">bar</a></em></p>\n",
+      "<p>**a<a href=\"http://foo.bar/?q=**\">http://foo.bar/?q=**</a></p>\n",
+      "<p>**** is not an empty strong emphasis</p>\n"
+    ],
+    "repaired": [
+      "<p><em>(<strong>foo</strong>)</em></p>\n",
+      "<p><em>foo <a href=\"/url\">bar</a></em></p>\n",
+      "<p>**a<a href=\"http://foo.bar/?q=**\">http://foo.bar/?q=**</a></p>\n",
+      "<p>**** is not an empty strong emphasis</p>\n"
+    ]
+  },
+  {
+    "case": "4622e4b5",
+    "cohort": "commit",
+    "ids": [
+      195,
+      209,
+      214,
+      193
+    ],
+    "observed": [
+      "<p><a href=\"my url\" title=\"title\">Foo bar</a></p>",
+      "<p>[foo]: /url &quot;title&quot; ok</p>",
+      "<h1><a href=\"/url\">Foo</a></h1>\n<blockquote><p>bar</p>\n\n</blockquote>",
+      "<p><a href=\"/url\" title=\"the title\">foo</a></p>"
+    ],
+    "repaired": [
+      "<p><a href=\"my%20url\" title=\"title\">Foo bar</a></p>",
+      "<p>[foo]: /url &quot;title&quot; ok</p>",
+      "<h1><a href=\"/url\">Foo</a></h1>\n<blockquote><p>bar</p>\n\n</blockquote>",
+      "<p><a href=\"/url\" title=\"the title\">foo</a></p>"
+    ]
+  },
+  {
+    "case": "48f99c1d",
+    "cohort": "commit",
+    "ids": [
+      338,
+      335,
+      342,
+      334
+    ],
+    "observed": [
+      "<p><code>foo\\`bar</code></p>",
+      "<p><code>\nfoo\nbar  \nbaz\n</code></p>",
+      "<p><a href=\"/foo%60\">not a `link</a></p>",
+      "<p><code>\u00a0</code>\n<code>  </code></p>"
+    ],
+    "repaired": [
+      "<p><code>foo\\</code>bar`</p>",
+      "<p><code>foo bar   baz</code></p>",
+      "<p><a href=\"/foo%60\">not a `link</a></p>",
+      "<p><code>\u00a0</code>\n<code>  </code></p>"
+    ]
+  },
+  {
+    "case": "b8d26602",
+    "cohort": "commit",
+    "ids": [
+      489,
+      533,
+      525,
+      500
+    ],
+    "observed": [
+      "<p>[link](foo\nbar)</p>",
+      "<p><em>[foo</em>]<a href=\"/uri\">ref</a></p>",
+      "<p><a href=\"uri\">foo&lt;http://example.com/?search=</a>&gt;</p>",
+      "<p><a href=\"#fragment\">link</a></p>\n<p><a href=\"http://example.com#fragment\">link</a></p>\n<p><a href=\"http://example.com?foo=3#frag\">link</a></p>"
+    ],
+    "repaired": [
+      "<p>[link](foo\nbar)</p>",
+      "<p><em>[foo</em>]<a href=\"/uri\">ref</a></p>",
+      "<p><a href=\"uri\">foo&lt;http://example.com/?search=</a>&gt;</p>",
+      "<p><a href=\"#fragment\">link</a></p>\n<p><a href=\"http://example.com#fragment\">link</a></p>\n<p><a href=\"http://example.com?foo=3#frag\">link</a></p>"
+    ]
+  },
+  {
+    "case": "e803146c",
+    "cohort": "commit",
+    "ids": [
+      581,
+      579,
+      588,
+      573
+    ],
+    "observed": [
+      "<p>![foo]<a href=\"/url\">bar</a></p>",
+      null,
+      "<p>![<em>foo</em> bar]</p>\n<p>[<em>foo</em> bar]: /url &quot;title&quot;</p>",
+      null
+    ],
+    "repaired": [
+      "<p>![foo]<a href=\"/url\">bar</a></p>",
+      "<p><img src=\"url\" alt=\"foo\" /></p>",
+      "<p>![<em>foo</em> bar]</p>\n<p>[<em>foo</em> bar]: /url &quot;title&quot;</p>",
+      "<p>![foo <img src=\"/url\" alt=\"bar\" />](/url2)</p>"
+    ]
+  },
+  {
+    "case": "c90174e8",
+    "cohort": "commit",
+    "ids": [
+      254,
+      275,
+      278,
+      297
+    ],
+    "observed": [
+      "<ol>\n<li><p>A paragraph\nwith two lines.\n\n    indented code</p>\n</li>\n</ol>\n<pre><code>&gt; A block quote.</code></pre>\n",
+      "<p>   foo</p>\n<p>bar</p>\n",
+      "<ul>\n<li>  foo</li>\n<li><pre><code>bar\n</code></pre>\n</li>\n<li><pre><code>  baz</code></pre>\n</li>\n</ul>\n",
+      "<ol start=\"10\">\n<li>foo</li>\n</ol>\n<ul>\n<li>bar</li>\n</ul>\n"
+    ],
+    "repaired": [
+      "<ol>\n<li>\n<p>A paragraph\nwith two lines.</p>\n<pre><code>indented code\n</code></pre>\n<blockquote>\n<p>A block quote.</p>\n</blockquote></li>\n</ol>",
+      "<p>foo</p>\n<p>bar</p>",
+      "<ul>\n<li>foo</li>\n<li>\n<pre><code>bar\n</code></pre></li>\n<li>\n<pre><code>  baz</code></pre></li>\n</ul>",
+      "<ol start=\"10\">\n<li>foo</li>\n</ol>\n<ul>\n<li>bar</li>\n</ul>"
+    ]
+  },
+  {
+    "case": "4890455c",
+    "cohort": "commit",
+    "ids": [
+      73,
+      77,
+      65,
+      71
+    ],
+    "observed": [
+      "<h3>foo ###</h3>\n",
+      "<hr />\n<h2>foo</h2>\n<hr />\n",
+      "<p>## foo</p>\n",
+      "<h2>foo ##</h2>\n<h3>bar    ###</h3>\n"
+    ],
+    "repaired": [
+      "<h3>foo</h3>\n",
+      "<hr />\n<h2>foo</h2>\n<hr />\n",
+      "<p>## foo</p>\n",
+      "<h2>foo</h2>\n<h3>bar</h3>\n"
+    ]
+  },
+  {
+    "case": "0f1b3d38",
+    "cohort": "commit",
+    "ids": [
+      398,
+      403,
+      480,
+      434
+    ],
+    "observed": [
+      "<p><em>(</em>_foo__)_</p>\n",
+      "<p><em>foo <a href=\"/url\">bar</a></em></p>\n",
+      "<p><strong>a&lt;http://foo.bar/?q=</strong>&gt;</p>\n",
+      "<p>____ is not an empty strong emphasis</p>\n"
+    ],
+    "repaired": [
+      "<p><em>(</em>_foo__)_</p>\n",
+      "<p><em>foo <a href=\"/url\">bar</a></em></p>\n",
+      "<p><strong>a&lt;http://foo.bar/?q=</strong>&gt;</p>\n",
+      "<p>____ is not an empty strong emphasis</p>\n"
+    ]
+  },
+  {
+    "case": "46cdc77f",
+    "cohort": "commit",
+    "ids": [
+      315,
+      321,
+      305,
+      324
+    ],
+    "observed": [
+      "<ul>\n<li><p>a</p>\n</li>\n<li></li>\n<li><p>c</p>\n</li>\n</ul>\n",
+      "<ul>\n<li>a<blockquote>\nb</blockquote>\n<pre><code>c\n</code></pre>\n</li>\n<li>d</li>\n</ul>\n",
+      "<p>The number of windows in my house is</p>\n<ol>\n<li>The number of doors is 6.</li>\n</ol>\n",
+      "<ol>\n<li><pre><code>foo\n</code></pre>\n<p>bar</p>\n</li>\n</ol>\n"
+    ],
+    "repaired": [
+      "<ul>\n<li><p>a</p>\n</li>\n<li></li>\n<li><p>c</p>\n</li>\n</ul>\n",
+      "<ul>\n<li>a<blockquote>\n<p>b</p>\n</blockquote>\n<pre><code>c\n</code></pre>\n</li>\n<li>d</li>\n</ul>\n",
+      "<p>The number of windows in my house is</p>\n<ol>\n<li>The number of doors is 6.</li>\n</ol>\n",
+      "<ol>\n<li><pre><code>foo\n</code></pre>\n<p>bar</p>\n</li>\n</ol>\n"
+    ]
+  },
+  {
+    "case": "46cdc77f",
+    "cohort": "release",
+    "ids": [
+      315,
+      321,
+      305,
+      324
+    ],
+    "observed": [
+      "<ul>\n<li><p>a</p>\n</li>\n<li></li>\n<li><p>c</p>\n</li>\n</ul>\n",
+      "<ul>\n<li>a<blockquote>\nb</blockquote>\n<pre><code>c\n</code></pre>\n</li>\n<li>d</li>\n</ul>\n",
+      "<p>The number of windows in my house is</p>\n<ol>\n<li>The number of doors is 6.</li>\n</ol>\n",
+      "<ol>\n<li><pre><code>foo\n</code></pre>\n<p>bar</p>\n</li>\n</ol>\n"
+    ],
+    "repaired": [
+      "<ul>\n<li><p>a</p>\n</li>\n<li></li>\n<li><p>c</p>\n</li>\n</ul>\n",
+      "<ul>\n<li>a<blockquote>\n<p>b</p>\n</blockquote>\n<pre><code>c\n</code></pre>\n</li>\n<li>d</li>\n</ul>\n",
+      "<p>The number of windows in my house is</p>\n<ol>\n<li>The number of doors is 6.</li>\n</ol>\n",
+      "<ol>\n<li><pre><code>foo\n</code></pre>\n<p>bar</p>\n</li>\n</ol>\n"
+    ]
+  }
+]

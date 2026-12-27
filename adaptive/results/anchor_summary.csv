@@ -1,0 +1,7 @@
+cohort,arm,baseline,seed0,avg,low,high,better,equal,worse
+commit,C,10,10,8.84375,8,10,0,6,26
+commit,P,10,10,8.96875,8,10,0,7,25
+commit,A,10,10,8.96875,8,10,0,7,25
+release,C,5,6,5.40625,5,6,13,19,0
+release,P,5,6,5.40625,5,6,13,19,0
+release,A,5,6,5.40625,5,6,13,19,0

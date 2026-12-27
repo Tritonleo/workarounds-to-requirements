@@ -73,7 +73,7 @@ def render(root, name, sha, documents):
                  '--format=cjs', '--outfile=app.cjs')
             text = call('node', '--permission', '--allow-fs-read='+d, '-e', NODE, payload=documents)
         values = json.loads(text)
-        if not all(v is None or isinstance(v, str) for v in values) or not any(values):
+        if not all(v is None or isinstance(v, str) for v in values) or not values:
             raise ValueError('no usable result')
         return values
 
@@ -89,7 +89,7 @@ def collect(root, filename, dest):
         if (name, sha) not in cache:
             try:
                 out = render(root, name, sha, documents)
-                if len(out) != len(rows):
+                if len(out) != len(rows) or not any(out):
                     raise ValueError('missing outputs')
                 delta = {i: v for i, v in zip(rows, out) if normal(v) != expected[i]}
                 data = dump(delta)

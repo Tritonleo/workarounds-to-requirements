@@ -1,6 +1,6 @@
 # 从用户绕行到可验证的软件需求
 
-**Paper 2B · Workarounds to Requirements**　|　目标会议 ICSE / FSE　|　已完成三类表单的开发实验
+**Paper 2B · Workarounds to Requirements**　|　目标会议 ICSE / FSE　|　已复核 20 个上游修复和三类表单
 
 > 用户不得不绕路时，什么证据足以支持新增一个功能？
 
@@ -8,7 +8,7 @@
 
 **研究主线**　固定任务和必要约束，比较现有软件的不同用法、候选修复以及候选新功能。用独立验收测试排除不能解决问题的建议。若多个目标都能解释同一行为，记录缺失的证据，必要时只追问一次。
 
-[论文主线](docs/research-plan.md) · [人事表单](forms/README.md) · [会议注册与成绩录入](counterexamples/README.md) · [实验协议](docs/protocol.md) · [预实验逐题记录](pilot/evaluation/cases.md) · [文献笔记](literature/reading-notes.md)
+[论文主线](docs/research-plan.md) · [组合覆盖与反馈搜索](adaptive/README.md) · [人事表单](forms/README.md) · [会议注册与成绩录入](counterexamples/README.md) · [实验协议](docs/protocol.md) · [预实验逐题记录](pilot/evaluation/cases.md) · [文献笔记](literature/reading-notes.md)
 
 ## 目前有什么证据
 
@@ -18,18 +18,19 @@
 | [33 篇文献调研](literature/report.md) | Anochimie 已能从变通提出功能请求或故障报告。流程挖掘也已有反事实干预分析 | 18 篇选读全文，15 篇依据摘要。调研不能证明全球首创 |
 | [公开表单的字段复算](literature/forms_check.json) | 70 条三号码输入中，去掉标签后 70 条都能保留号码及顺序，0 条能逐字保留原文 | 只模拟 38 字符截断规则，没有验证 GUI、持久化、用户偏好或使用成本 |
 | [人事表单配对实验](forms/README.md) | 6 条路径各跑 390 条输入。紧凑写法能手工改号，附件能保留原文。5 项设定中只有按第二槽查改需要新增能力 | 一个任务族，要求由研究者设定。两款模型共 288 次单选，未达到误报、有效召回和覆盖的联合判据 |
+| [两种 Markdown 解析器的历史修复](adaptive/README.md) | 每项四次测试，主种子下组合加反馈检出 12/20，规范原序 9/20，预先挑选 10/20 | 静态组合也检出 12 项。32 个种子仅 13 次超过预选，稳定版本复查 12 项中 11 项来自 Marked |
 
-**新增实验**　[会议注册与成绩录入](counterexamples/README.md)各有 9 条路径，每条路径最多给 4 个测试。程序断言固定时，自动选例检出 11/14 条问题路径，人工选例检出 13/14 条，双方均保留 4 条合格路径。自动选例更早找到一些问题，最终漏掉两个需要特定组合或精确上限才能触发的故障，另有一个故障双方都漏掉。详见[报告](counterexamples/Paper2B-counterexamples.pdf)与[预算曲线](counterexamples/results/budget.svg)。
+**表单开发集**　[会议注册与成绩录入](counterexamples/README.md)各有 9 条路径，每条路径最多给 4 个测试。程序断言固定时，自动选例检出 11/14 条问题路径，人工选例检出 13/14 条，双方均保留 4 条合格路径。自动选例更早找到一些问题，最终漏掉两个需要特定组合或精确上限才能触发的故障，另有一个故障双方都漏掉。详见[报告](counterexamples/Paper2B-counterexamples.pdf)与[预算曲线](counterexamples/results/budget.svg)。
 
 **核心假设尚未得到支持。** 执行可以推翻具体的实现承诺，但把观察结果交给模型，未能稳定减少不必要的新增建议。另一个反例更能说明测试设计的重要性。两版程序首次保存和查询表现相同，修改第二号后，第三号在正常版 70/70 保持原值，在故障版 0/70 保持原值。详见[三页报告](forms/Paper2B-forms.pdf)与[逐题对照图](forms/results/choices.svg)。
 
 ## 下一步先做什么
 
-在未参与设计的应用和自然故障上，比较按单项覆盖选例与按“字段和边界值、操作和起始值”组合选例。把选例和日志判读分开评估。需要新增能力的主张还要结合原版替代路径和真实用户是否接受相应成本。见[研究计划](docs/research-plan.md)。
+新应用上优先验证一次改动是否同时解决目标问题、保留相邻行为。分开记录目标命中、无关异常和新引入的回归。下一批对照应加入独立测试人员在同一事前信息下编写的套件。需要新增能力的主张还要结合原版替代路径和真实用户是否接受相应成本。见[研究计划](docs/research-plan.md)。
 
 ## 复核现有结果
 
-Python 3.11 或更高版本，无需第三方依赖。下列命令在临时目录重建预实验汇总，并复核表单实验的请求摘要、逐题评分、统计表、图与本地链接。默认离线运行，无需模型权重。
+Python 3.11 或更高版本，无需第三方依赖。下列命令在临时目录重建预实验汇总，并复核表单实验的请求摘要、逐题评分、历史修复的逐步选例、统计表、图与本地链接。默认离线运行，无需模型权重。
 
 ```bash
 python3 tools/verify.py
@@ -43,6 +44,7 @@ python3 tools/verify.py --forms /path/to/workarounds-in-software-forms.zip
 
 | 目录 | 阅读入口 |
 | --- | --- |
+| [adaptive](adaptive/) | [20 个历史修复](adaptive/review.md)、[四页报告](adaptive/Paper2B-adaptive.pdf)、[搜索记录](adaptive/results/primary.csv)、[复核](adaptive/reproduce.md) |
 | [counterexamples](counterexamples/) | [反例实验](counterexamples/README.md)、[设计](counterexamples/plan.md)、[复现说明](counterexamples/reproduce.md)、[首个反例](counterexamples/results/witnesses.csv) |
 | [forms](forms/) | [结果](forms/README.md)、[实验约定](forms/design.md)、[复现说明](forms/reproduce.md)、[逐题记录](forms/results/decisions.csv) |
 | [docs](docs/) | [选题与贡献边界](docs/research-plan.md)、[配对实验草案](docs/protocol.md) |
