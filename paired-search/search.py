@@ -15,7 +15,13 @@ class Search:
             if len(set(ids)) != BUDGET or not set(ids) <= inputs.keys():
                 raise ValueError('missing baseline')
         self.tokens = {k: frozenset(v['fields'].items()) for k,v in inputs.items()}
-        self.pairs = {k: frozenset(combinations(sorted(v),2)) for k,v in self.tokens.items()}
+        # Exact bitsets for the frozen pair sets: bit_count gives the same cardinality.
+        columns = {}
+        self.pairs = {}
+        for k,v in self.tokens.items():
+            self.pairs[k] = sum(1 << columns.setdefault(pair,len(columns))
+                                for pair in combinations(sorted(v),2))
+        self.gains = {}
         self.families = {k:v['family'] for k,v in inputs.items()}
         self.expected = {k:v['contract'] for k,v in inputs.items()}
         self.cache = {}
@@ -34,7 +40,7 @@ class Search:
         assert arm in ARMS and 1 <= budget <= BUDGET
         remaining = self.ids.copy()
         Random(seed).shuffle(remaining)
-        trace, covered = {}, set()
+        trace, covered = {}, 0
         for step in range(budget):
             if arm in self.fixed:
                 choice = self.fixed[arm][step]
@@ -43,8 +49,10 @@ class Search:
             elif arm == 'R':
                 choice = remaining[0]
             else:
-                gains = {i: len(self.pairs[i] - covered) for i in remaining}
-                top = max(gains.values()) or 1
+                if covered not in self.gains:
+                    gains = {i: (v & ~covered).bit_count() for i,v in self.pairs.items()}
+                    self.gains[covered] = gains, max(gains.values()) or 1
+                gains, top = self.gains[covered]
 
                 def value(k):
                     g = gains[k] / top
@@ -68,7 +76,7 @@ class Search:
 
                 choice = max(remaining, key=value)
             remaining.remove(choice)
-            covered.update(self.pairs[choice])
+            covered |= self.pairs[choice]
             outcome = observe(choice)
             if outcome not in ('+','-','=','x','~'):
                 raise ValueError('invalid outcome')

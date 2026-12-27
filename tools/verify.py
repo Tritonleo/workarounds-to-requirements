@@ -78,7 +78,7 @@ def verify_sources():
     queries = load_table(LIT / "queries.csv")
     require(len(queries) == 121 and [r["批次编号"] for r in queries if not r["实际返回"]] == ["OP3"],
             "Search record changed")
-    for page in [ROOT / "README.md", *[f for d in ("docs", "literature", "pilot", "forms", "counterexamples", "adaptive")
+    for page in [ROOT / "README.md", *[f for d in ("docs", "literature", "pilot", "forms", "counterexamples", "adaptive", "paired-search")
                                       for f in (ROOT / d).rglob("*.md")]]:
         prose = re.sub(r"```.*?```", "", page.read_text(encoding="utf-8"), flags=re.DOTALL)
         for link in re.findall(r"\]\(([^)]+)\)", prose):
@@ -116,6 +116,9 @@ if __name__ == "__main__":
     for script in ("analyze.py", "diagnostics.py", "figure.py", "test_study.py"):
         flags = [] if script == "test_study.py" else ["--check"]
         subprocess.run([sys.executable, "-E", "-B", ROOT / "adaptive" / script, *flags], check=True)
+    for script in ("evaluate.py", "audit.py", "tags.py", "stable.py", "test_pairs.py"):
+        flags = [] if script == "test_pairs.py" else ["--check"]
+        subprocess.run([sys.executable, "-E", "-B", ROOT / "paired-search" / script, *flags], check=True)
     if args.forms:
         verify_forms(args.forms)
     else:

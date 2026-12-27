@@ -16,6 +16,7 @@ DATA = ROOT/'results'
 sys.path.insert(0, str(ROOT.parent/'adaptive'))
 from corpus import SUITES, features
 from markup import normal
+sys.path.pop(0)
 
 CSV = {
     'quote': ('c5 c7 c8 c11 c12 c13 c14 c15 c16 c17 c18 c19 c21 c22 c23 c24 p47', 'c7 c12 c18 p47'),
