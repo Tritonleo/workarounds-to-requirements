@@ -39,6 +39,11 @@ REPOS = {
         [],
     ),
 }
+EXTRA = {
+    'showdown':('showdownjs/showdown','612c8ce661a3cbf8322cde608342f5d9ed8e837a','d1a8d16344b855ea2f37677ee8a9e0cc2c597ea4',['dist/showdown.js']),
+    'marked':('markedjs/marked','df8640cd366e67525ffb45b5552f50d8078d909c','9e8d83a58c75d7ad1fa471ca65e2746bbf0c4842',['lib/marked.js','src/*.js']),
+    'markdown2':('trentm/python-markdown2','b70c40bb944f64b48a713926b91dc0b40c215c6c','34964e3b9fab721cea90b6748ca85ba137db1583',['lib/markdown2.py'])}
+REPOS.update(EXTRA)
 GO = [
     "*.go",
     ":!*_test.go",
@@ -113,8 +118,13 @@ def path(work, app, sha):
 
 def cmd(work, app, sha):
     out = path(work, app, sha)
+    if app=='markdown2':
+        return [sys.executable,'-B','-I',ROOT/'extended.py',out/'markdown2.py']
+    if app in EXTRA:
+        entry=out/('showdown.js' if app=='showdown' else 'marked.js')
+        return ['node','--permission','--allow-fs-read='+str(out),'--allow-fs-read='+str(ROOT/'extended.cjs'),ROOT/'extended.cjs',entry,app]
     if app == "commonmark-java":
-        return ["java", "-XX:ActiveProcessorCount=1", "-Xmx160m", "-cp", out, "Render"]
+        return ["java", "-XX:ActiveProcessorCount=1", "-XX:TieredStopAtLevel=1", "-Xmx160m", "-cp", out, "Render"]
     return [out]
 
 
@@ -137,6 +147,18 @@ def build(work, app, sha):
     if out.exists():
         return True
     out.parent.mkdir(exist_ok=True, parents=True)
+    if app in EXTRA:
+        repo=work/app
+        src=git(repo,'ls-tree','--name-only','-r',sha).decode().splitlines()
+        if app=='marked':
+            files=[x for x in src if x.startswith('src/') and x.endswith('.js')] if 'src/marked.js' in src else ['lib/marked.js']
+        else:files=REPOS[app][3]
+        if any(x not in src for x in files):return False
+        out.mkdir()
+        for x in files:
+            dest=out/Path(x).name
+            dest.write_bytes(git(repo,'show',sha+':'+x))
+        return True
     with tempfile.TemporaryDirectory(dir=work) as tmp:
         d = Path(tmp)
         archive = git(work / app, "archive", sha)

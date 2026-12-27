@@ -14,6 +14,8 @@ from markup import normal
 
 sys.path.insert(0, str(ROOT.parent / "paired-search"))
 from domains import cmark as cmark
+sys.path.pop(0)
+sys.path.pop(0)
 
 normal = lru_cache(120000)(normal)
 
@@ -87,35 +89,6 @@ def provenance(work, reference):
                 )
                 add(tag + "#L" + str(i + 1), chapter, s, y, "archive-spec")
             i = end + 1
-    # Additional project-authored checks: witnesses only, never target or pool seeds.
-    # Only short ordinary formatting, no option-dependent / raw HTML examples.
-    from builds import REPOS
-
-    def fixture(key, x, y):
-        if 0 < len(x) <= 140 and not re.search(r"[<\x00]|://|[a-z]+:", x, re.I):
-            add(key, None, x, y, "fixture")
-
-    for f in ["coverage", "regressions"]:
-        data = git(
-            work / "md4c", "show", REPOS["md4c"][2] + ":test/" + f + ".txt"
-        ).decode()
-        for match in re.finditer(r"(?ms)^`{32} example\n(.*?)^\.\n(.*?)^`{32}$", data):
-            s, y = match.groups()
-            if "`" * 32 not in s + y and "→" not in s + y:
-                fixture(f + "#L" + str(data.count("\n", 0, match.start()) + 2), s, y)
-    data = git(
-        work / "goldmark", "show", REPOS["goldmark"][2] + ":_test/extra.txt"
-    ).decode()
-    for m in re.finditer(
-        r"(?ms)^//(?:- ){8}-//\n(.*?)^//(?:- ){8}-//\n(.*?)(?=^//(?:= ){23}=//|\Z)",
-        data,
-    ):
-        if "options:" in data[: m.start()].lower():
-            break
-        x, y = m.groups()
-        fixture(
-            "extra#L" + str(data.count("\n", 0, m.start()) + 2), x.removesuffix("\n"), y
-        )
     extra = json.loads(
         (ROOT.parent / "paired-search/results/corpus.json").read_bytes()
     )["inputs"]
