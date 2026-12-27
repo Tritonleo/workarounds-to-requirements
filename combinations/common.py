@@ -9,10 +9,11 @@ from functools import lru_cache
 from builds import ROOT, git
 
 sys.path.insert(0, str(ROOT.parent / "adaptive"))
-from corpus import SUITES
+from corpus import SUITES, features as features
 from markup import normal
 
 sys.path.insert(0, str(ROOT.parent / "paired-search"))
+from domains import cmark as cmark
 
 normal = lru_cache(120000)(normal)
 
