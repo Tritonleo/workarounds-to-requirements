@@ -1,6 +1,6 @@
 # 从用户绕行到可验证的软件需求
 
-**Paper 2B · Workarounds to Requirements**　|　目标会议 ICSE / FSE　|　当前阶段为方法设计
+**Paper 2B · Workarounds to Requirements**　|　目标会议 ICSE / FSE　|　已完成人事表单验证器小试
 
 > 用户不得不绕路时，什么证据足以支持新增一个功能？
 
@@ -8,7 +8,7 @@
 
 **研究主线**　固定任务和必要约束，比较现有软件的不同用法、候选修复以及候选新功能。用独立验收测试排除不能解决问题的建议。若多个目标都能解释同一行为，记录缺失的证据，必要时只追问一次。
 
-[论文主线](docs/research-plan.md) · [下一轮实验设计](docs/protocol.md) · [预实验逐题记录](pilot/evaluation/cases.md) · [文献笔记](literature/reading-notes.md)
+[论文主线](docs/research-plan.md) · [表单实验](forms/README.md) · [实验协议](docs/protocol.md) · [预实验逐题记录](pilot/evaluation/cases.md) · [文献笔记](literature/reading-notes.md)
 
 ## 目前有什么证据
 
@@ -17,22 +17,23 @@
 | [12 例预实验](pilot/Paper2B-pilot.pdf) | 原摘要组中，Qwen3 4B 和 Ministral 3 8B 分别完整命中 5/12、7/12。6 条功能增强候选中仅命中 1/6、2/6 | 评分对象是目标恢复。输入来自公开 Issue 的中文改写，单一 AI 评阅，不能据此估计真实用户准确率 |
 | [33 篇文献调研](literature/report.md) | Anochimie 已能从变通提出功能请求或故障报告。流程挖掘也已有反事实干预分析 | 18 篇选读全文，15 篇依据摘要。调研不能证明全球首创 |
 | [公开表单的字段复算](literature/forms_check.json) | 70 条三号码输入中，去掉标签后 70 条都能保留号码及顺序，0 条能逐字保留原文 | 只模拟 38 字符截断规则，没有验证 GUI、持久化、用户偏好或使用成本 |
+| [人事表单配对实验](forms/README.md) | 6 条路径各跑 390 条输入。紧凑写法能手工改号，附件能保留原文。5 项设定中只有按第二槽查改需要新增能力 | 一个任务族，要求由研究者设定。两款模型共 288 次单选，未达到误报、有效召回和覆盖的联合判据 |
 
-**尚待验证的假设**　控制候选方案和预算后，引入配对执行证据可以减少误报新功能，同时维持对真正功能缺口的识别能力。仓库当前没有报告这项实验的结果。
+**核心假设尚未得到支持。** 执行可以推翻具体的实现承诺，但把观察结果交给模型，未能稳定减少不必要的新增建议。另一个反例更能说明测试设计的重要性。两版程序首次保存和查询表现相同，修改第二号后，第三号在正常版 70/70 保持原值，在故障版 0/70 保持原值。详见[三页报告](forms/Paper2B-forms.pdf)与[逐题对照图](forms/results/choices.svg)。
 
 ## 下一步先做什么
 
-用公开人事表单做最小验证。固定三号码输入，分别测试原版、紧凑写法、放宽长度上限和多值字段。对每条路径检查能否保留号码、标签和独立编辑能力。引入一个看似有效却破坏约束的改动，检验系统能否撤回错误建议。见[实验设计与失败判据](docs/protocol.md)。
+把“按某个号码查询”与“编辑时不破坏其他号码”拆开验收。下一轮在新的表单任务中，比较仅把运行结果交给模型、按必要条件排除候选、按未解决的约束追加一次检查三种方法。单列拒答、计算成本和真实缺口召回，避免仅靠减少建议数量降低误报。见[研究计划](docs/research-plan.md)。
 
 ## 复核现有结果
 
-Python 3.11 或更高版本，无需第三方依赖。下列命令在临时目录重建预实验汇总，并检查文献、引用和文件一致性。默认离线运行，无需模型权重。
+Python 3.11 或更高版本，无需第三方依赖。下列命令在临时目录重建预实验汇总，并复核表单实验的请求摘要、逐题评分、统计表、图与本地链接。默认离线运行，无需模型权重。
 
 ```bash
 python3 tools/verify.py
 ```
 
-可选地传入 [Zenodo 原始存档](https://doi.org/10.5281/zenodo.14292103)，同时复算表单统计。
+可选地传入 [Zenodo 原始存档](https://doi.org/10.5281/zenodo.14292103)，同时复算原始字段统计。要实际重新执行表单与模型，见[重跑说明](forms/reproduce.md)。
 
 ```bash
 python3 tools/verify.py --forms /path/to/workarounds-in-software-forms.zip
@@ -40,6 +41,7 @@ python3 tools/verify.py --forms /path/to/workarounds-in-software-forms.zip
 
 | 目录 | 阅读入口 |
 | --- | --- |
+| [forms](forms/) | [结果](forms/README.md)、[实验约定](forms/design.md)、[复现说明](forms/reproduce.md)、[逐题记录](forms/results/decisions.csv) |
 | [docs](docs/) | [选题与贡献边界](docs/research-plan.md)、[配对实验草案](docs/protocol.md) |
 | [pilot](pilot/) | [复现说明](pilot/README.md)、[评分规则](pilot/evaluation/rubric.md)、[原始推理记录](pilot/run/)、[评分明细](pilot/evaluation/scored.csv) |
 | [literature](literature/) | [调研报告 PDF](literature/Paper2B-literature.pdf)、[证据矩阵](literature/evidence.csv)、[BibTeX](literature/Paper2B.bib)、[检索记录](literature/queries.csv)、[数据来源](literature/README.md) |

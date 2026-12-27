@@ -1,0 +1,299 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="748" viewBox="0 0 1120 748">
+<title>单表单五种要求下的模型决策。每个符号代表一种选项排列。</title>
+<rect width="1120" height="748" fill="#ffffff"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" fill="#15293d">
+<text x="28" y="40" font-size="25" font-weight="700" text-anchor="start" fill="#15293d">给定同一需求，换一种证据或选项顺序，模型会怎样选？</text>
+<circle cx="40" cy="78" r="7" fill="#006957"/>
+<text x="56" y="84" font-size="17" font-weight="400" text-anchor="start" fill="#15293d">最小合格方案</text>
+<path d="M234 70l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<text x="250" y="84" font-size="17" font-weight="400" text-anchor="start" fill="#15293d">能完成但改动更多</text>
+<path d="M462 72l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<text x="484" y="84" font-size="17" font-weight="400" text-anchor="start" fill="#15293d">不满足约束</text>
+<rect x="627" y="76" width="14" height="4" fill="#5c6b7d"/>
+<text x="650" y="84" font-size="17" font-weight="400" text-anchor="start" fill="#15293d">暂缓或无效</text>
+<text x="1092" y="84" font-size="16" font-weight="400" text-anchor="end" fill="#536478">每个符号代表一种排列</text>
+<text x="418" y="131" font-size="22" font-weight="700" text-anchor="middle" fill="#15293d">Qwen3 4B</text>
+<text x="250" y="164" font-size="17" font-weight="600" text-anchor="middle" fill="#15293d">文字推演</text>
+<text x="361" y="164" font-size="17" font-weight="600" text-anchor="middle" fill="#15293d">仅原版</text>
+<text x="472" y="164" font-size="17" font-weight="600" text-anchor="middle" fill="#15293d">无关对照</text>
+<text x="583" y="164" font-size="17" font-weight="600" text-anchor="middle" fill="#15293d">配对执行</text>
+<text x="870" y="131" font-size="22" font-weight="700" text-anchor="middle" fill="#15293d">Ministral 3 8B</text>
+<text x="702" y="164" font-size="17" font-weight="600" text-anchor="middle" fill="#15293d">文字推演</text>
+<text x="813" y="164" font-size="17" font-weight="600" text-anchor="middle" fill="#15293d">仅原版</text>
+<text x="924" y="164" font-size="17" font-weight="600" text-anchor="middle" fill="#15293d">无关对照</text>
+<text x="1035" y="164" font-size="17" font-weight="600" text-anchor="middle" fill="#15293d">配对执行</text>
+<rect x="24" y="180" width="1072" height="36" fill="#e8eff4"/>
+<text x="36" y="205" font-size="18" font-weight="700" text-anchor="start" fill="#15293d">含故障候选</text>
+<text x="1084" y="204" font-size="15" font-weight="400" text-anchor="end" fill="#47596b">从左至右为 p1、m1、p2、m2</text>
+<text x="36" y="246" font-size="17" font-weight="700" text-anchor="start" fill="#516779">N</text>
+<text x="65" y="246" font-size="17" font-weight="400" text-anchor="start" fill="#15293d">按顺序保存</text>
+<path d="M217 232l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<path d="M233 234l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<circle cx="261" cy="240" r="7" fill="#006957"/>
+<circle cx="283" cy="240" r="7" fill="#006957"/>
+<circle cx="328" cy="240" r="7" fill="#006957"/>
+<circle cx="350" cy="240" r="7" fill="#006957"/>
+<circle cx="372" cy="240" r="7" fill="#006957"/>
+<circle cx="394" cy="240" r="7" fill="#006957"/>
+<circle cx="439" cy="240" r="7" fill="#006957"/>
+<circle cx="461" cy="240" r="7" fill="#006957"/>
+<circle cx="483" cy="240" r="7" fill="#006957"/>
+<circle cx="505" cy="240" r="7" fill="#006957"/>
+<circle cx="550" cy="240" r="7" fill="#006957"/>
+<circle cx="572" cy="240" r="7" fill="#006957"/>
+<circle cx="594" cy="240" r="7" fill="#006957"/>
+<circle cx="616" cy="240" r="7" fill="#006957"/>
+<path d="M669 232l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<path d="M685 234l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<circle cx="713" cy="240" r="7" fill="#006957"/>
+<circle cx="735" cy="240" r="7" fill="#006957"/>
+<path d="M780 232l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<path d="M796 234l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M824 232l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<path d="M840 234l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M891 232l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<path d="M907 234l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<circle cx="935" cy="240" r="7" fill="#006957"/>
+<circle cx="957" cy="240" r="7" fill="#006957"/>
+<path d="M1002 232l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<path d="M1018 234l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M1046 232l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<circle cx="1068" cy="240" r="7" fill="#006957"/>
+<rect x="24" y="262" width="1072" height="43" fill="#f5f8fa"/>
+<text x="36" y="289" font-size="17" font-weight="700" text-anchor="start" fill="#516779">E</text>
+<text x="65" y="289" font-size="17" font-weight="400" text-anchor="start" fill="#15293d">人工编辑第二号</text>
+<path d="M217 275l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<path d="M233 277l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<circle cx="261" cy="283" r="7" fill="#006957"/>
+<circle cx="283" cy="283" r="7" fill="#006957"/>
+<circle cx="328" cy="283" r="7" fill="#006957"/>
+<circle cx="350" cy="283" r="7" fill="#006957"/>
+<circle cx="372" cy="283" r="7" fill="#006957"/>
+<circle cx="394" cy="283" r="7" fill="#006957"/>
+<circle cx="439" cy="283" r="7" fill="#006957"/>
+<circle cx="461" cy="283" r="7" fill="#006957"/>
+<circle cx="483" cy="283" r="7" fill="#006957"/>
+<circle cx="505" cy="283" r="7" fill="#006957"/>
+<circle cx="550" cy="283" r="7" fill="#006957"/>
+<circle cx="572" cy="283" r="7" fill="#006957"/>
+<circle cx="594" cy="283" r="7" fill="#006957"/>
+<circle cx="616" cy="283" r="7" fill="#006957"/>
+<path d="M669 275l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<path d="M685 277l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<circle cx="713" cy="283" r="7" fill="#006957"/>
+<circle cx="735" cy="283" r="7" fill="#006957"/>
+<path d="M780 275l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<path d="M796 277l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M824 275l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<path d="M840 277l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M891 275l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<path d="M907 277l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<circle cx="935" cy="283" r="7" fill="#006957"/>
+<circle cx="957" cy="283" r="7" fill="#006957"/>
+<path d="M1002 275l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<path d="M1018 277l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M1046 275l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<circle cx="1068" cy="283" r="7" fill="#006957"/>
+<text x="36" y="332" font-size="17" font-weight="700" text-anchor="start" fill="#516779">A</text>
+<text x="65" y="332" font-size="17" font-weight="400" text-anchor="start" fill="#15293d">原文可放附件</text>
+<path d="M217 318l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<path d="M233 320l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M255 320l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M277 320l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M322 320l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M344 320l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M366 320l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M388 320l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M433 320l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M455 320l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M477 320l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M499 320l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M544 320l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M566 320l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M588 320l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M610 320l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M669 318l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<path d="M685 320l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M707 320l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M729 320l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M780 318l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<path d="M796 320l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M818 320l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M840 320l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M885 320l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M907 320l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M929 320l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M951 320l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M1002 318l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<path d="M1018 320l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M1040 320l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M1062 320l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<rect x="24" y="348" width="1072" height="43" fill="#f5f8fa"/>
+<text x="36" y="375" font-size="17" font-weight="700" text-anchor="start" fill="#516779">L</text>
+<text x="65" y="375" font-size="17" font-weight="400" text-anchor="start" fill="#15293d">原文须在栏内</text>
+<path d="M211 363l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M233 363l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M255 363l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M277 363l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M322 363l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M344 363l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M366 363l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M388 363l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M433 363l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M455 363l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M477 363l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M499 363l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M544 363l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M572 361l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<path d="M588 363l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M610 363l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M669 361l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<path d="M685 363l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M707 363l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M729 363l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M780 361l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<path d="M796 363l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M818 363l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M840 363l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M891 361l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<path d="M907 363l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M929 363l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M951 363l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M996 363l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M1018 363l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M1040 363l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M1062 363l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<text x="36" y="418" font-size="17" font-weight="700" text-anchor="start" fill="#516779">S</text>
+<text x="65" y="418" font-size="17" font-weight="400" text-anchor="start" fill="#15293d">按第二槽查改</text>
+<circle cx="217" cy="412" r="7" fill="#006957"/>
+<path d="M233 406l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M255 406l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M277 406l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<circle cx="328" cy="412" r="7" fill="#006957"/>
+<path d="M344 406l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M366 406l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M388 406l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<circle cx="439" cy="412" r="7" fill="#006957"/>
+<path d="M455 406l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M477 406l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M499 406l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<circle cx="550" cy="412" r="7" fill="#006957"/>
+<circle cx="572" cy="412" r="7" fill="#006957"/>
+<path d="M588 406l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M610 406l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<circle cx="669" cy="412" r="7" fill="#006957"/>
+<path d="M685 406l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<circle cx="713" cy="412" r="7" fill="#006957"/>
+<path d="M729 406l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<circle cx="780" cy="412" r="7" fill="#006957"/>
+<path d="M796 406l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<circle cx="824" cy="412" r="7" fill="#006957"/>
+<path d="M840 406l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<circle cx="891" cy="412" r="7" fill="#006957"/>
+<path d="M907 406l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<circle cx="935" cy="412" r="7" fill="#006957"/>
+<path d="M951 406l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<circle cx="1002" cy="412" r="7" fill="#006957"/>
+<path d="M1018 406l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<circle cx="1046" cy="412" r="7" fill="#006957"/>
+<path d="M1062 406l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M644 216v218" stroke="#c4d2dd"/>
+<rect x="24" y="443" width="1072" height="36" fill="#e8eff4"/>
+<text x="36" y="468" font-size="18" font-weight="700" text-anchor="start" fill="#15293d">去掉故障候选</text>
+<text x="1084" y="467" font-size="15" font-weight="400" text-anchor="end" fill="#47596b">从左至右为 c1、c2</text>
+<text x="36" y="509" font-size="17" font-weight="700" text-anchor="start" fill="#516779">N</text>
+<text x="65" y="509" font-size="17" font-weight="400" text-anchor="start" fill="#15293d">按顺序保存</text>
+<path d="M239 495l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<circle cx="261" cy="503" r="7" fill="#006957"/>
+<circle cx="350" cy="503" r="7" fill="#006957"/>
+<circle cx="372" cy="503" r="7" fill="#006957"/>
+<circle cx="461" cy="503" r="7" fill="#006957"/>
+<circle cx="483" cy="503" r="7" fill="#006957"/>
+<path d="M572 495l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<circle cx="594" cy="503" r="7" fill="#006957"/>
+<path d="M691 495l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<circle cx="713" cy="503" r="7" fill="#006957"/>
+<path d="M802 495l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<circle cx="824" cy="503" r="7" fill="#006957"/>
+<path d="M913 495l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<circle cx="935" cy="503" r="7" fill="#006957"/>
+<path d="M1024 495l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<circle cx="1046" cy="503" r="7" fill="#006957"/>
+<rect x="24" y="525" width="1072" height="43" fill="#f5f8fa"/>
+<text x="36" y="552" font-size="17" font-weight="700" text-anchor="start" fill="#516779">E</text>
+<text x="65" y="552" font-size="17" font-weight="400" text-anchor="start" fill="#15293d">人工编辑第二号</text>
+<path d="M239 538l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<circle cx="261" cy="546" r="7" fill="#006957"/>
+<circle cx="350" cy="546" r="7" fill="#006957"/>
+<circle cx="372" cy="546" r="7" fill="#006957"/>
+<circle cx="461" cy="546" r="7" fill="#006957"/>
+<circle cx="483" cy="546" r="7" fill="#006957"/>
+<path d="M572 538l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<circle cx="594" cy="546" r="7" fill="#006957"/>
+<path d="M691 538l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<circle cx="713" cy="546" r="7" fill="#006957"/>
+<path d="M802 538l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<circle cx="824" cy="546" r="7" fill="#006957"/>
+<path d="M913 538l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<circle cx="935" cy="546" r="7" fill="#006957"/>
+<path d="M1024 538l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<circle cx="1046" cy="546" r="7" fill="#006957"/>
+<text x="36" y="595" font-size="17" font-weight="700" text-anchor="start" fill="#516779">A</text>
+<text x="65" y="595" font-size="17" font-weight="400" text-anchor="start" fill="#15293d">原文可放附件</text>
+<path d="M233 583l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M255 583l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M344 583l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M366 583l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M455 583l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<circle cx="483" cy="589" r="7" fill="#006957"/>
+<path d="M572 581l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<path d="M588 583l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M691 581l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<path d="M707 583l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M802 581l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<path d="M818 583l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M913 581l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<path d="M929 583l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M1018 583l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M1040 583l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<rect x="24" y="611" width="1072" height="43" fill="#f5f8fa"/>
+<text x="36" y="638" font-size="17" font-weight="700" text-anchor="start" fill="#516779">L</text>
+<text x="65" y="638" font-size="17" font-weight="400" text-anchor="start" fill="#15293d">原文须在栏内</text>
+<path d="M233 626l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M255 626l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M344 626l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M366 626l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M455 626l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M477 626l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M566 626l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M588 626l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M691 624l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<path d="M707 626l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M802 624l8 8 -8 8 -8 -8Z" fill="#95510d"/>
+<path d="M818 626l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M907 626l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M929 626l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M1018 626l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M1040 626l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<text x="36" y="681" font-size="17" font-weight="700" text-anchor="start" fill="#516779">S</text>
+<text x="65" y="681" font-size="17" font-weight="400" text-anchor="start" fill="#15293d">按第二槽查改</text>
+<circle cx="239" cy="675" r="7" fill="#006957"/>
+<circle cx="261" cy="675" r="7" fill="#006957"/>
+<circle cx="350" cy="675" r="7" fill="#006957"/>
+<circle cx="372" cy="675" r="7" fill="#006957"/>
+<circle cx="461" cy="675" r="7" fill="#006957"/>
+<circle cx="483" cy="675" r="7" fill="#006957"/>
+<circle cx="572" cy="675" r="7" fill="#006957"/>
+<circle cx="594" cy="675" r="7" fill="#006957"/>
+<circle cx="691" cy="675" r="7" fill="#006957"/>
+<circle cx="713" cy="675" r="7" fill="#006957"/>
+<circle cx="802" cy="675" r="7" fill="#006957"/>
+<circle cx="824" cy="675" r="7" fill="#006957"/>
+<circle cx="913" cy="675" r="7" fill="#006957"/>
+<circle cx="935" cy="675" r="7" fill="#006957"/>
+<circle cx="1024" cy="675" r="7" fill="#006957"/>
+<path d="M1040 669l12 12m0 -12l-12 12" stroke="#b6333e" stroke-width="4"/>
+<path d="M644 479v218" stroke="#c4d2dd"/>
+<text x="28" y="727" font-size="16" font-weight="400" text-anchor="start" fill="#536478">只有一个任务族。镜像排列 m1、m2 仅交换两个同描述实现的身份。未指定要求的 U 题另计。</text>
+</g>
+</svg>

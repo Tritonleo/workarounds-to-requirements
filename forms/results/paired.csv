@@ -1,0 +1,13 @@
+model,pool,baseline,pairs,both_decided,all_minimal_gain,all_minimal_loss,all_feasible_gain,all_feasible_loss,common_minimal_gain,common_minimal_loss,common_feasible_gain,common_feasible_loss
+qwen,injected,T,20,20,5,0,4,1,5,0,4,1
+qwen,injected,B,20,20,1,0,2,0,1,0,2,0
+qwen,injected,P,20,20,1,0,2,0,1,0,2,0
+qwen,clean,T,10,10,0,0,1,0,0,0,1,0
+qwen,clean,B,10,10,0,2,1,0,0,2,1,0
+qwen,clean,P,10,10,0,3,1,1,0,3,1,1
+ministral,injected,T,20,20,0,2,0,1,0,2,0,1
+ministral,injected,B,20,20,2,0,2,1,2,0,2,1
+ministral,injected,P,20,20,0,2,1,1,0,2,1,1
+ministral,clean,T,10,10,0,1,0,3,0,1,0,3
+ministral,clean,B,10,10,0,1,0,3,0,1,0,3
+ministral,clean,P,10,10,0,1,0,2,0,1,0,2

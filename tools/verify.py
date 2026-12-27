@@ -78,7 +78,7 @@ def verify_sources():
     queries = load_table(LIT / "queries.csv")
     require(len(queries) == 121 and [r["批次编号"] for r in queries if not r["实际返回"]] == ["OP3"],
             "Search record changed")
-    for page in [ROOT / "README.md", *[f for d in ("docs", "literature", "pilot")
+    for page in [ROOT / "README.md", *[f for d in ("docs", "literature", "pilot", "forms")
                                       for f in (ROOT / d).rglob("*.md")]]:
         prose = re.sub(r"```.*?```", "", page.read_text(encoding="utf-8"), flags=re.DOTALL)
         for link in re.findall(r"\]\(([^)]+)\)", prose):
@@ -105,6 +105,9 @@ if __name__ == "__main__":
     args = parser.parse_args()
     verify_pilot()
     verify_sources()
+    for script in ("score.py", "audit.py", "figure.py", "test_score.py"):
+        flags = [] if script == "test_score.py" else ["--check"]
+        subprocess.run([sys.executable, "-E", "-B", ROOT / "forms" / script, *flags], check=True)
     if args.forms:
         verify_forms(args.forms)
     else:

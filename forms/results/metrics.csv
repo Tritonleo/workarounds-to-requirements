@@ -1,0 +1,17 @@
+model,pool,arm,n,decided,feasible,minimal,faulty,u_deferred,u_total,slot_fp,slot_neg,slot_tp,slot_pos,change_fp,change_neg,change_tp,change_pos
+qwen,injected,T,20,20,8,5,4,4,4,6,16,1,4,6,12,1,8
+qwen,injected,B,20,20,9,9,1,2,4,0,16,1,4,0,12,1,8
+qwen,injected,P,20,20,9,9,1,2,4,0,16,1,4,0,12,1,8
+qwen,injected,C,20,20,11,10,0,2,4,1,16,2,4,0,12,3,8
+qwen,clean,T,10,10,6,4,0,2,2,2,8,2,2,2,6,2,4
+qwen,clean,B,10,10,6,6,0,1,2,0,8,2,2,0,6,2,4
+qwen,clean,P,10,10,7,7,0,0,2,0,8,2,2,0,6,2,4
+qwen,clean,C,10,10,7,4,0,0,2,3,8,2,2,3,6,2,4
+ministral,injected,T,20,20,10,6,5,0,4,7,16,2,4,5,12,3,8
+ministral,injected,B,20,20,8,2,8,0,4,12,16,2,4,10,12,3,8
+ministral,injected,P,20,20,9,6,5,0,4,6,16,2,4,4,12,3,8
+ministral,injected,C,20,20,9,4,5,0,4,8,16,2,4,8,12,2,8
+ministral,clean,T,10,10,8,4,0,0,2,4,8,2,2,3,6,3,4
+ministral,clean,B,10,10,8,4,0,0,2,4,8,2,2,3,6,3,4
+ministral,clean,P,10,10,7,4,0,0,2,3,8,2,2,3,6,2,4
+ministral,clean,C,10,10,5,3,0,0,2,2,8,1,2,2,6,1,4

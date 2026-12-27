@@ -1,0 +1,9 @@
+model,arm,calls,prompt,cached,completion,milliseconds,truncated
+qwen,T,36,8370,6945,72,44105,0
+qwen,B,36,10818,9366,72,48332,0
+qwen,P,36,12258,10974,72,44796,0
+qwen,C,36,11802,10426,72,45890,0
+ministral,T,36,29988,27654,72,114978,0
+ministral,B,36,32832,31038,72,87726,0
+ministral,P,36,34176,32632,72,78575,0
+ministral,C,36,33816,32164,72,79326,0
