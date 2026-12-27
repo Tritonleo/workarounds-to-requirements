@@ -1,0 +1,235 @@
+case,arm,pool,reason,available,example,chosen_witness,step
+044c54c,H,cap,truncation,0,^0.0.1 :: 0.0.1-pre,,0
+044c54c,I,cap,truncation,0,^0.0.1 :: 0.0.1-pre,,0
+044c54c,C,cap,truncation,0,^0.0.1 :: 0.0.1-pre,,0
+044c54c,N,cap,truncation,0,^0.0.1 :: 0.0.1-pre,,0
+044c54c,A,cap,truncation,0,^0.0.1 :: 0.0.1-pre,,0
+044c54c,LG,cap,truncation,0,^0.0.1 :: 0.0.1-pre,,0
+044c54c,LL,cap,truncation,0,^0.0.1 :: 0.0.1-pre,,0
+044c54c,GG,cap,truncation,0,^0.0.1 :: 0.0.1-pre,,0
+044c54c,C+,cap,truncation,0,^0.0.1 :: 0.0.1-pre,,0
+044c54c,H,full,selection,4,^0.0.1 :: 0.0.1-pre,,0
+044c54c,I,full,selection,4,^0.0.1 :: 0.0.1-pre,,0
+044c54c,C,full,selection,4,^0.0.1 :: 0.0.1-pre,,0
+044c54c,N,full,selection,4,^0.0.1 :: 0.0.1-pre,,0
+044c54c,A,full,selection,4,^0.0.1 :: 0.0.1-pre,,0
+044c54c,LG,full,selection,4,^0.0.1 :: 0.0.1-pre,,0
+044c54c,LL,full,selection,4,^0.0.1 :: 0.0.1-pre,,0
+044c54c,GG,full,selection,4,^0.0.1 :: 0.0.1-pre,,0
+044c54c,C+,full,selection,4,^0.0.1 :: 0.0.1-pre,,0
+044c54c,H,release,truncation,0,^0.0.1 :: 0.0.1-pre,,0
+044c54c,I,release,truncation,0,^0.0.1 :: 0.0.1-pre,,0
+044c54c,C,release,truncation,0,^0.0.1 :: 0.0.1-pre,,0
+044c54c,N,release,truncation,0,^0.0.1 :: 0.0.1-pre,,0
+044c54c,A,release,truncation,0,^0.0.1 :: 0.0.1-pre,,0
+044c54c,LG,release,truncation,0,^0.0.1 :: 0.0.1-pre,,0
+044c54c,LL,release,truncation,0,^0.0.1 :: 0.0.1-pre,,0
+044c54c,GG,release,truncation,0,^0.0.1 :: 0.0.1-pre,,0
+044c54c,C+,release,truncation,0,^0.0.1 :: 0.0.1-pre,,0
+1ae477e,H,cap,generation,0,,,0
+1ae477e,I,cap,generation,0,,,0
+1ae477e,C,cap,generation,0,,,0
+1ae477e,N,cap,generation,0,,,0
+1ae477e,A,cap,generation,0,,,0
+1ae477e,LG,cap,generation,0,,,0
+1ae477e,LL,cap,generation,0,,,0
+1ae477e,GG,cap,generation,0,,,0
+1ae477e,C+,cap,generation,0,,,0
+1ae477e,H,full,generation,0,,,0
+1ae477e,I,full,generation,0,,,0
+1ae477e,C,full,generation,0,,,0
+1ae477e,N,full,generation,0,,,0
+1ae477e,A,full,generation,0,,,0
+1ae477e,LG,full,generation,0,,,0
+1ae477e,LL,full,generation,0,,,0
+1ae477e,GG,full,generation,0,,,0
+1ae477e,C+,full,generation,0,,,0
+2282df0,H,cap,selection,1,**/!(*.x).js :: /a.xx.js,,0
+2282df0,I,cap,selection,1,**/!(*.x).js :: /a.xx.js,,0
+2282df0,C,cap,selection,1,**/!(*.x).js :: /a.xx.js,,0
+2282df0,N,cap,hit,1,**/!(*.x).js :: /a.xx.js,**/!(*.x).js :: /a.xx.js,4
+2282df0,A,cap,selection,1,**/!(*.x).js :: /a.xx.js,,0
+2282df0,LG,cap,hit,1,**/!(*.x).js :: /a.xx.js,**/!(*.x).js :: /a.xx.js,2
+2282df0,LL,cap,hit,1,**/!(*.x).js :: /a.xx.js,**/!(*.x).js :: /a.xx.js,2
+2282df0,GG,cap,selection,1,**/!(*.x).js :: /a.xx.js,,0
+2282df0,C+,cap,selection,1,**/!(*.x).js :: /a.xx.js,,0
+2282df0,H,full,selection,12,**/!(*.x).@(js) :: /a.x..js,,0
+2282df0,I,full,selection,12,**/!(*.x).@(js) :: /a.x..js,,0
+2282df0,C,full,selection,12,**/!(*.x).@(js) :: /a.x..js,,0
+2282df0,N,full,hit,12,**/!(*.x).@(js) :: /a.x..js,**/!(*.x).js :: /a.xx.js,2
+2282df0,A,full,selection,12,**/!(*.x).@(js) :: /a.x..js,,0
+2282df0,LG,full,hit,12,**/!(*.x).@(js) :: /a.x..js,**/!(*.x).js :: /a.xx.js,2
+2282df0,LL,full,hit,12,**/!(*.x).@(js) :: /a.x..js,**/!(*.x).js :: /a.xx.js,2
+2282df0,GG,full,selection,12,**/!(*.x).@(js) :: /a.x..js,,0
+2282df0,C+,full,selection,12,**/!(*.x).@(js) :: /a.x..js,,0
+2282df0,H,release,selection,1,**/!(*.x).js :: /a.xx.js,,0
+2282df0,I,release,selection,1,**/!(*.x).js :: /a.xx.js,,0
+2282df0,C,release,selection,1,**/!(*.x).js :: /a.xx.js,,0
+2282df0,N,release,hit,1,**/!(*.x).js :: /a.xx.js,**/!(*.x).js :: /a.xx.js,4
+2282df0,A,release,selection,1,**/!(*.x).js :: /a.xx.js,,0
+2282df0,LG,release,hit,1,**/!(*.x).js :: /a.xx.js,**/!(*.x).js :: /a.xx.js,2
+2282df0,LL,release,hit,1,**/!(*.x).js :: /a.xx.js,**/!(*.x).js :: /a.xx.js,2
+2282df0,GG,release,selection,1,**/!(*.x).js :: /a.xx.js,,0
+2282df0,C+,release,selection,1,**/!(*.x).js :: /a.xx.js,,0
+297b6c1,H,cap,truncation,0,. :: .,,0
+297b6c1,I,cap,truncation,0,. :: .,,0
+297b6c1,C,cap,truncation,0,. :: .,,0
+297b6c1,N,cap,truncation,0,. :: .,,0
+297b6c1,A,cap,truncation,0,. :: .,,0
+297b6c1,LG,cap,truncation,0,. :: .,,0
+297b6c1,LL,cap,truncation,0,. :: .,,0
+297b6c1,GG,cap,truncation,0,. :: .,,0
+297b6c1,C+,cap,truncation,0,. :: .,,0
+297b6c1,H,full,selection,1,. :: .,,0
+297b6c1,I,full,selection,1,. :: .,,0
+297b6c1,C,full,selection,1,. :: .,,0
+297b6c1,N,full,selection,1,. :: .,,0
+297b6c1,A,full,selection,1,. :: .,,0
+297b6c1,LG,full,selection,1,. :: .,,0
+297b6c1,LL,full,selection,1,. :: .,,0
+297b6c1,GG,full,selection,1,. :: .,,0
+297b6c1,C+,full,selection,1,. :: .,,0
+297b6c1,H,release,truncation,0,. :: .,,0
+297b6c1,I,release,truncation,0,. :: .,,0
+297b6c1,C,release,truncation,0,. :: .,,0
+297b6c1,N,release,truncation,0,. :: .,,0
+297b6c1,A,release,truncation,0,. :: .,,0
+297b6c1,LG,release,truncation,0,. :: .,,0
+297b6c1,LL,release,truncation,0,. :: .,,0
+297b6c1,GG,release,truncation,0,. :: .,,0
+297b6c1,C+,release,truncation,0,. :: .,,0
+2f75242,H,cap,truncation,0,+(ab)?(q) :: ab,,0
+2f75242,I,cap,truncation,0,+(ab)?(q) :: ab,,0
+2f75242,C,cap,truncation,0,+(ab)?(q) :: ab,,0
+2f75242,N,cap,truncation,0,+(ab)?(q) :: ab,,0
+2f75242,A,cap,truncation,0,+(ab)?(q) :: ab,,0
+2f75242,LG,cap,truncation,0,+(ab)?(q) :: ab,,0
+2f75242,LL,cap,truncation,0,+(ab)?(q) :: ab,,0
+2f75242,GG,cap,truncation,0,+(ab)?(q) :: ab,,0
+2f75242,C+,cap,truncation,0,+(ab)?(q) :: ab,,0
+2f75242,H,full,selection,4,+(ab)?(q) :: ab,,0
+2f75242,I,full,selection,4,+(ab)?(q) :: ab,,0
+2f75242,C,full,selection,4,+(ab)?(q) :: ab,,0
+2f75242,N,full,selection,4,+(ab)?(q) :: ab,,0
+2f75242,A,full,selection,4,+(ab)?(q) :: ab,,0
+2f75242,LG,full,selection,4,+(ab)?(q) :: ab,,0
+2f75242,LL,full,selection,4,+(ab)?(q) :: ab,,0
+2f75242,GG,full,selection,4,+(ab)?(q) :: ab,,0
+2f75242,C+,full,selection,4,+(ab)?(q) :: ab,,0
+2f75242,H,release,truncation,0,+(ab)?(q) :: ab,,0
+2f75242,I,release,truncation,0,+(ab)?(q) :: ab,,0
+2f75242,C,release,truncation,0,+(ab)?(q) :: ab,,0
+2f75242,N,release,truncation,0,+(ab)?(q) :: ab,,0
+2f75242,A,release,truncation,0,+(ab)?(q) :: ab,,0
+2f75242,LG,release,truncation,0,+(ab)?(q) :: ab,,0
+2f75242,LL,release,truncation,0,+(ab)?(q) :: ab,,0
+2f75242,GG,release,truncation,0,+(ab)?(q) :: ab,,0
+2f75242,C+,release,truncation,0,+(ab)?(q) :: ab,,0
+56083ef,H,cap,selection,2,/!(*.d).@(ts|other) :: /file.d.ts,,0
+56083ef,I,cap,selection,2,/!(*.d).@(ts|other) :: /file.d.ts,,0
+56083ef,C,cap,selection,2,/!(*.d).@(ts|other) :: /file.d.ts,,0
+56083ef,N,cap,selection,2,/!(*.d).@(ts|other) :: /file.d.ts,,0
+56083ef,A,cap,selection,2,/!(*.d).@(ts|other) :: /file.d.ts,,0
+56083ef,LG,cap,hit,2,/!(*.d).@(ts|other) :: /file.d.ts,/!(*.d).@(ts|other) :: /file.d.ts,4
+56083ef,LL,cap,selection,2,/!(*.d).@(ts|other) :: /file.d.ts,,0
+56083ef,GG,cap,hit,2,/!(*.d).@(ts|other) :: /file.d.ts,/!(*.d).@(ts|other) :: /file.d.ts,2
+56083ef,C+,cap,selection,2,/!(*.d).@(ts|other) :: /file.d.ts,,0
+56083ef,H,full,selection,3,/!(*.d).@(ts) :: /file.d.ts,,0
+56083ef,I,full,selection,3,/!(*.d).@(ts) :: /file.d.ts,,0
+56083ef,C,full,selection,3,/!(*.d).@(ts) :: /file.d.ts,,0
+56083ef,N,full,selection,3,/!(*.d).@(ts) :: /file.d.ts,,0
+56083ef,A,full,selection,3,/!(*.d).@(ts) :: /file.d.ts,,0
+56083ef,LG,full,hit,3,/!(*.d).@(ts) :: /file.d.ts,/!(*.d).@(ts|other) :: /file.d.ts,4
+56083ef,LL,full,selection,3,/!(*.d).@(ts) :: /file.d.ts,,0
+56083ef,GG,full,hit,3,/!(*.d).@(ts) :: /file.d.ts,/!(*.d).@(ts|other) :: /file.d.ts,2
+56083ef,C+,full,selection,3,/!(*.d).@(ts) :: /file.d.ts,,0
+56083ef,H,release,selection,2,/!(*.d).@(ts|other) :: /file.d.ts,,0
+56083ef,I,release,selection,2,/!(*.d).@(ts|other) :: /file.d.ts,,0
+56083ef,C,release,selection,2,/!(*.d).@(ts|other) :: /file.d.ts,,0
+56083ef,N,release,selection,2,/!(*.d).@(ts|other) :: /file.d.ts,,0
+56083ef,A,release,selection,2,/!(*.d).@(ts|other) :: /file.d.ts,,0
+56083ef,LG,release,hit,2,/!(*.d).@(ts|other) :: /file.d.ts,/!(*.d).@(ts|other) :: /file.d.ts,4
+56083ef,LL,release,selection,2,/!(*.d).@(ts|other) :: /file.d.ts,,0
+56083ef,GG,release,hit,2,/!(*.d).@(ts|other) :: /file.d.ts,/!(*.d).@(ts|other) :: /file.d.ts,2
+56083ef,C+,release,selection,2,/!(*.d).@(ts|other) :: /file.d.ts,,0
+b378dc8,H,cap,truncation,0,@(ab)* :: ab,,0
+b378dc8,I,cap,truncation,0,@(ab)* :: ab,,0
+b378dc8,C,cap,truncation,0,@(ab)* :: ab,,0
+b378dc8,N,cap,truncation,0,@(ab)* :: ab,,0
+b378dc8,A,cap,truncation,0,@(ab)* :: ab,,0
+b378dc8,LG,cap,truncation,0,@(ab)* :: ab,,0
+b378dc8,LL,cap,truncation,0,@(ab)* :: ab,,0
+b378dc8,GG,cap,truncation,0,@(ab)* :: ab,,0
+b378dc8,C+,cap,truncation,0,@(ab)* :: ab,,0
+b378dc8,H,full,selection,4,@(ab)* :: ab,,0
+b378dc8,I,full,selection,4,@(ab)* :: ab,,0
+b378dc8,C,full,selection,4,@(ab)* :: ab,,0
+b378dc8,N,full,selection,4,@(ab)* :: ab,,0
+b378dc8,A,full,selection,4,@(ab)* :: ab,,0
+b378dc8,LG,full,selection,4,@(ab)* :: ab,,0
+b378dc8,LL,full,selection,4,@(ab)* :: ab,,0
+b378dc8,GG,full,selection,4,@(ab)* :: ab,,0
+b378dc8,C+,full,selection,4,@(ab)* :: ab,,0
+b378dc8,H,release,truncation,0,@(ab)* :: ab,,0
+b378dc8,I,release,truncation,0,@(ab)* :: ab,,0
+b378dc8,C,release,truncation,0,@(ab)* :: ab,,0
+b378dc8,N,release,truncation,0,@(ab)* :: ab,,0
+b378dc8,A,release,truncation,0,@(ab)* :: ab,,0
+b378dc8,LG,release,truncation,0,@(ab)* :: ab,,0
+b378dc8,LL,release,truncation,0,@(ab)* :: ab,,0
+b378dc8,GG,release,truncation,0,@(ab)* :: ab,,0
+b378dc8,C+,release,truncation,0,@(ab)* :: ab,,0
+e1c3f8e,H,cap,truncation,0,a/!(b*) :: a/b/c,,0
+e1c3f8e,I,cap,truncation,0,a/!(b*) :: a/b/c,,0
+e1c3f8e,C,cap,truncation,0,a/!(b*) :: a/b/c,,0
+e1c3f8e,N,cap,truncation,0,a/!(b*) :: a/b/c,,0
+e1c3f8e,A,cap,truncation,0,a/!(b*) :: a/b/c,,0
+e1c3f8e,LG,cap,truncation,0,a/!(b*) :: a/b/c,,0
+e1c3f8e,LL,cap,truncation,0,a/!(b*) :: a/b/c,,0
+e1c3f8e,GG,cap,truncation,0,a/!(b*) :: a/b/c,,0
+e1c3f8e,C+,cap,truncation,0,a/!(b*) :: a/b/c,,0
+e1c3f8e,H,full,selection,1,a/!(b*) :: a/b/c,,0
+e1c3f8e,I,full,selection,1,a/!(b*) :: a/b/c,,0
+e1c3f8e,C,full,selection,1,a/!(b*) :: a/b/c,,0
+e1c3f8e,N,full,selection,1,a/!(b*) :: a/b/c,,0
+e1c3f8e,A,full,selection,1,a/!(b*) :: a/b/c,,0
+e1c3f8e,LG,full,selection,1,a/!(b*) :: a/b/c,,0
+e1c3f8e,LL,full,selection,1,a/!(b*) :: a/b/c,,0
+e1c3f8e,GG,full,selection,1,a/!(b*) :: a/b/c,,0
+e1c3f8e,C+,full,selection,1,a/!(b*) :: a/b/c,,0
+e1c3f8e,H,release,truncation,0,a/!(b*) :: a/b/c,,0
+e1c3f8e,I,release,truncation,0,a/!(b*) :: a/b/c,,0
+e1c3f8e,C,release,truncation,0,a/!(b*) :: a/b/c,,0
+e1c3f8e,N,release,truncation,0,a/!(b*) :: a/b/c,,0
+e1c3f8e,A,release,truncation,0,a/!(b*) :: a/b/c,,0
+e1c3f8e,LG,release,truncation,0,a/!(b*) :: a/b/c,,0
+e1c3f8e,LL,release,truncation,0,a/!(b*) :: a/b/c,,0
+e1c3f8e,GG,release,truncation,0,a/!(b*) :: a/b/c,,0
+e1c3f8e,C+,release,truncation,0,a/!(b*) :: a/b/c,,0
+f35d0b8,H,cap,generation,0,,,0
+f35d0b8,I,cap,generation,0,,,0
+f35d0b8,C,cap,generation,0,,,0
+f35d0b8,N,cap,generation,0,,,0
+f35d0b8,A,cap,generation,0,,,0
+f35d0b8,LG,cap,generation,0,,,0
+f35d0b8,LL,cap,generation,0,,,0
+f35d0b8,GG,cap,generation,0,,,0
+f35d0b8,C+,cap,generation,0,,,0
+f35d0b8,H,full,generation,0,,,0
+f35d0b8,I,full,generation,0,,,0
+f35d0b8,C,full,generation,0,,,0
+f35d0b8,N,full,generation,0,,,0
+f35d0b8,A,full,generation,0,,,0
+f35d0b8,LG,full,generation,0,,,0
+f35d0b8,LL,full,generation,0,,,0
+f35d0b8,GG,full,generation,0,,,0
+f35d0b8,C+,full,generation,0,,,0
+f35d0b8,H,release,generation,0,,,0
+f35d0b8,I,release,generation,0,,,0
+f35d0b8,C,release,generation,0,,,0
+f35d0b8,N,release,generation,0,,,0
+f35d0b8,A,release,generation,0,,,0
+f35d0b8,LG,release,generation,0,,,0
+f35d0b8,LL,release,generation,0,,,0
+f35d0b8,GG,release,generation,0,,,0
+f35d0b8,C+,release,generation,0,,,0

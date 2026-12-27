@@ -1,0 +1,10 @@
+case,project,group,full,synthetic,authored,two_version,confirmed,synthetic_hit,written_hit,exact,kept,kept_exact,kept_two,goal_retained,stable,H,I,C,N,A,LG,LL,GG,C+
+044c54c,node-semver,same,88,80,10,4,4,4,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0
+1ae477e,picomatch,cross,173,142,31,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+2282df0,picomatch,reconstructed,209,178,31,12,12,12,0,0,1,0,1,1,1,0,0,0,4,0,2,2,0,0
+297b6c1,minimatch,cross,141,123,18,2,1,1,0,1,0,0,1,0,1,0,0,0,0,0,0,0,0,0
+2f75242,picomatch,same,151,120,31,12,4,4,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0
+56083ef,picomatch,same,282,251,31,4,3,3,0,0,2,0,3,1,1,0,0,0,0,0,4,0,2,0
+b378dc8,minimatch,same,145,127,18,5,4,4,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0
+e1c3f8e,picomatch,disputed,151,120,31,3,1,0,1,1,0,0,0,1,1,0,0,0,0,0,0,0,0,0
+f35d0b8,minimatch,same,143,125,18,2,0,0,0,0,0,0,2,1,1,0,0,0,0,0,0,0,0,0
