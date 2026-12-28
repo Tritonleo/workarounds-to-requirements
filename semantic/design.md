@@ -15,3 +15,5 @@
 ## 筛查时的运行环境修正
 
 首次筛查已读前三个项目的通过计数和部分事件数，尚未比较新链策略。早期 Python-Markdown 缺少 pkg_resources，禁用 site 后也要显式加载 importlib.util。部分 markdown-it-py 快照把调试信息写到标准输出。补装 setuptools 70.3.0，将渲染期间附带的输出转至标准错误，重跑这两个项目。策略与筛查标准保持不变，失败快照不得作为回归证据。
+
+部分 Python-Markdown 版本在 Python 3.8 下还依赖 importlib_metadata 及 zipp。补齐后重跑该区间。在筛查过程中已知道数个项目有见证和见证编号，尚未查看新链选例结果。评估代码随此项更正存档。
