@@ -58,14 +58,14 @@ signal.signal(signal.SIGPROF, expired)
 
 def attempt(x):
     try:
-        if mode == "marko":
+        if mode in ("marko", "mistletoe"):
             signal.setitimer(signal.ITIMER_PROF, 0.10)
         y = render(x)
         return y if isinstance(y, str) else None
     except Exception:
         return None
     finally:
-        if mode == "marko":
+        if mode in ("marko", "mistletoe"):
             signal.setitimer(signal.ITIMER_PROF, 0)
 
 

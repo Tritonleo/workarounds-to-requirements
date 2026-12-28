@@ -48,9 +48,10 @@ def files(repo, a, event):
     return [
         p
         for p in paths
-        if p.endswith(".py")
+        if p.endswith((".py", ".js", ".java"))
         and not re.search(
-            r"/(?:ext|plugins|directives|tests|cli)/|/renderers/(markdown|rst)\.py", p
+            r"/(?:ext|extensions|plugins|directives|tests|cli)/|/renderers/(markdown|rst)\.py",
+            p,
         )
     ]
 
@@ -99,7 +100,28 @@ def extract(path, source, old, new, observed):
     }
     prior = {i for i, k in observed if k in (0, 2)}
     active = {n: v for n, v in to_src.items() if v in prior and a[n - 1].strip()}
-    before, after = scopes(old), scopes(new)
+    if path.endswith(".py"):
+        before, after = scopes(old), scopes(new)
+    else:
+
+        def group(lines):
+            if path.endswith(".java"):
+                return {Path(path).stem: (1, len(lines), set())}
+            starts = [
+                (i, m[1])
+                for i, line in enumerate(lines, 1)
+                if (m := re.search(r"^(?:module.exports = )?function (\w+)\(", line))
+            ]
+            return {
+                n: (
+                    i,
+                    (starts[j + 1][0] - 1 if j + 1 < len(starts) else len(lines)),
+                    set(),
+                )
+                for j, (i, n) in enumerate(starts)
+            }
+
+        before, after = group(a), group(b)
     oldpos, newpos = set(), set()
     for op, i, j, k, l2 in SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
         if op == "equal":

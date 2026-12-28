@@ -6,11 +6,23 @@ import sys
 import subprocess as sp
 from datetime import datetime
 from pathlib import Path
-from core import APPS, seq, git, read, save, normal, authors
+from core import COVERALLS, APPS, seq, git, read, save, normal, authors
 from uploads import get
 
 
 def eligible(r, change):
+    if r.get("build"):
+        return (
+            r["index"] < change["index"]
+            and bool(r.get("passed"))
+            and r["mode"] == change["runtime"]
+            and r["end"] < change["cutoff"]
+            and r["end"]
+            == max(
+                datetime.fromisoformat(r[k]).timestamp()
+                for k in ("created_at", "calculated_at")
+            )
+        )
     times = r["uploads"]
     return (
         r["ci_passed"] is True
@@ -64,14 +76,95 @@ def membership(repo, a, s):
         for p in sorted(files)
         if re.match(r"^.github/workflows/(tests|python|ci)\.ya?ml$", p)
     ]
-    if not any(
+    if a == "markdown":
+        ci = source(".github/workflows/tox.yml")
+        if (
+            "codecov" not in ci
+            or "tox" not in ci
+            or "unittest discover" not in source("tox.ini")
+            or "TestBasic(LegacyTestCase)" not in source("tests/test_legacy.py")
+        ):
+            return dict(reason="workflow")
+        cases = []
+        for f in sorted(files):
+            if f.startswith("tests/basic/") and f.endswith(".txt"):
+                x = source(f)
+                if 0 < len(x) <= 350 and "<" not in x and f[:-4] + ".html" in files:
+                    cases.append(dict(text=x, want=source(f[:-4] + ".html"), file=f))
+        return dict(blobs=blobs, mode=a, passed=cases)
+    if a == "commonmark-java":
+        ci = source(".github/workflows/ci.yml")
+        if not (
+            "codecov" in ci
+            and "coverage" in ci
+            and "test" in ci
+            and "assertRendering"
+            in source("commonmark/src/test/java/org/commonmark/test/SpecCoreTest.java")
+        ):
+            return dict(reason="runner")
+        cases = specmd(source("commonmark-test-util/src/main/resources/spec.txt"))
+    elif a in COVERALLS:
+        if a in ("markdown-it", "remarkable"):
+            ci = source(".travis.yml")
+            make = source("Makefile")
+            if not (
+                ("test-ci" in ci or "after_success" in ci)
+                and "coveralls" in make
+                and "&&" in make
+                and "mocha" in make
+                and "good.txt" in source("test/commonmark.js")
+            ):
+                return dict(reason="runner")
+            doc = source("test/fixtures/commonmark/good.txt")
+            cases = [
+                dict(example=int(num), markdown=x, html=y)
+                for num, x, y in re.findall(
+                    r"^src line: (\d+)\n+\.\n(.*?)^\.\n(.*?)^\.$", doc, re.M | re.S
+                )
+            ]
+        else:
+            gha = ".github/workflows/python-package.yml"
+            if gha in files:
+                ci = source(gha)
+                if not (
+                    "coverage run" in ci
+                    and "coveralls" in ci
+                    and "-m test.specification" in ci
+                ):
+                    return dict(reason="runner")
+                d = "test/specification/"
+            else:
+                ci = source(".travis.yml")
+                if not (
+                    "after_success" in ci
+                    and "coveralls" in ci
+                    and "-m test.commonmark" in ci.split("after_success")[0]
+                ):
+                    return dict(reason="runner")
+                d = "test/commonmark/"
+            test = source(d + "commonmark.py")
+            if "sys.exit(1)" not in test:
+                return dict(reason="exit")
+            import ast
+
+            cases = json.loads(source(d + "commonmark.json"))
+            for v in ast.parse(test).body:
+                if isinstance(v, ast.Assign) and getattr(v.targets[0], "id", "") in (
+                    "KNOWN",
+                    "SKIPPED_TESTS",
+                ):
+                    exclude_cases = set(ast.literal_eval(v.value))
+                    cases = [x for x in cases if x["example"] not in exclude_cases]
+    elif not any(
         "pytest" in (v := source(p)) and "codecov" in v and "--cov" in v
         for p in workflows
     ):
         return dict(reason="workflow")
     mode = a
     exclude = set()
-    if a == "mistune":
+    if a in COVERALLS or a == "commonmark-java":
+        pass
+    elif a == "mistune":
         test = source("tests/test_commonmark.py")
         if (
             "commonmark.json" not in test
@@ -131,6 +224,23 @@ def membership(repo, a, s):
 def build(work, out, a):
     commits = seq(work, a)
     ledger = []
+    if a in COVERALLS:
+        memo = {}
+        for r in read(out / (a + "-uploads.json")):
+            assert commits[r["index"]] == r["sha"]
+            try:
+                hit = membership(work / a, a, r["sha"])
+            except (sp.CalledProcessError, ValueError):
+                hit = dict(reason="no_fixture")
+            # Only record new revisions of the test definitions once.
+            if hit.get("passed"):
+                signature = tuple(sorted(hit["blobs"].items()))
+                if signature in memo:
+                    hit = dict(mode=a, link=memo[signature])
+                else:
+                    memo[signature] = r["sha"]
+            ledger.append(dict(**r, **hit))
+        return ledger
     for r in read(out / (a + "-uploads.json")):
         assert commits[r["index"]] == r["sha"]
         if "end" not in r or len(r["uploads"]) != r["sessions"]:
@@ -168,7 +278,7 @@ def report(work, a, r, files):
 
 if __name__ == "__main__":
     work, out = map(Path, sys.argv[1:3])
-    for a in APPS:
+    for a in sys.argv[3:] or APPS:
         ledger = build(work, out, a)
         print(
             a,

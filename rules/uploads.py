@@ -6,7 +6,7 @@ import json
 from datetime import datetime
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from core import APPS, seq, save
+from core import APPS, COVERALLS, seq, save
 
 
 def get(a, path):
@@ -89,5 +89,5 @@ def collect(work, out, a):
 
 if __name__ == "__main__":
     work, out = map(Path, sys.argv[1:3])
-    for a in sys.argv[3:] or APPS:
+    for a in sys.argv[3:] or [k for k in APPS if k not in COVERALLS]:
         collect(work, out, a)
