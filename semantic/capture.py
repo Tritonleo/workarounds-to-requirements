@@ -39,12 +39,14 @@ def build(t, render):
     return task, ref, select(task, old.Coverage(task), guards, 1, 0)
 
 
-def collect(work, out, reference, mode):
+def collect(work, out, reference, mode, items=None):
     dev = mode == "dev"
     sub = out / mode
     sub.mkdir(exist_ok=True, parents=True)
     render = cmark(reference)
-    for key, e, t, w, prior in development() if dev else heldout(out):
+    if items is None:
+        items = development() if dev else heldout(out)
+    for key, e, t, w, prior in items:
         task, ref, selected = build(t, render)
         assert normal(ref[t["text"]]) == normal(t["want"])
         docs = list(dict.fromkeys(list(task["rows"]) + [w["text"]]))

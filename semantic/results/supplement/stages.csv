@@ -1,0 +1,9 @@
+group,chain,project,method,total,synthetic,synth_valid,valid,generated,kept_valid,kept,hit,uncapped,uncapped_steps,stage
+supplement,8e5b69af97,mistune,000,793,705,0,1,1,1,1,0,0,0 35 1 520,selection
+supplement,8e5b69af97,mistune,001,793,705,0,1,1,1,1,0,0,0 358 1 106,selection
+supplement,8e5b69af97,mistune,010,793,705,0,1,1,1,1,0,0,0 35 1 520,selection
+supplement,8e5b69af97,mistune,011,793,705,0,1,1,1,1,0,0,0 358 1 106,selection
+supplement,8e5b69af97,mistune,100,844,757,0,1,1,1,1,0,0,0 35 1 520,selection
+supplement,8e5b69af97,mistune,101,844,757,0,1,1,1,1,0,0,0 801 1 796,selection
+supplement,8e5b69af97,mistune,110,844,757,0,1,1,0,0,0,0,0 35 1 520,cap
+supplement,8e5b69af97,mistune,111,844,757,0,1,1,0,0,0,0,0 801 1 796,cap
