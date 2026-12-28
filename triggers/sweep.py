@@ -37,7 +37,7 @@ RT = {
 
 
 def project(g):
-    return g.removeprefix("rt-")
+    return "markdown-it-py" if g == "typographer" else g.removeprefix("rt-")
 
 
 def blocked():
@@ -148,7 +148,10 @@ def run(work, g, s, rt, docs):
         assert vs.pop() == "" and len(vs) == len(docs)
         return vs
     with tempfile.TemporaryDirectory(dir=work) as d:
-        ar = git(work / a, "archive", s, RT[a].split("/")[0])
+        folder = "markdown_it" if g == "typographer" else RT[a].split("/")[0]
+        if folder == "src" and not git(work / a, "ls-tree", s, "src"):
+            folder = a
+        ar = git(work / a, "archive", s, folder)
         with tarfile.open(fileobj=io.BytesIO(ar)) as tf:
             for f in tf:
                 if f.isfile() and f.name.endswith((".py", ".json", ".txt")):

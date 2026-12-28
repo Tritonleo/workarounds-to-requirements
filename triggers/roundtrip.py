@@ -8,7 +8,16 @@ import signal
 
 root = Path.cwd()
 sys.path[:0] = [str(root / "src"), str(root), sys.argv[2]]
-if sys.argv[1] == "marko":
+if sys.argv[1] == "typographer":
+    import markdown_it as impl
+
+    def md(x):
+        return x
+
+    parser = impl.MarkdownIt().enable("replacements")
+    parser.options["typographer"] = True
+    html = parser.render
+elif sys.argv[1] == "marko":
     import marko as impl
     from marko.md_renderer import MarkdownRenderer
 
