@@ -67,3 +67,27 @@ APPS.update(
         ),
     }
 )
+
+COVERALLS = ("mistletoe", "remarkable", "markdown-it")
+APPS.update(
+    {
+        "mistletoe": (
+            "miyuchina/mistletoe",
+            "a9c5c9d24ef0237a3c7beb4555593a0f93c45c53",
+            "09e7d82533449d0df86f3b96876d4262be88709a",
+            ["mistletoe"],
+        ),
+        "remarkable": (
+            "jonschlinkert/remarkable",
+            "f54ea502eec0458f880bf087d8147aad2636c9fb",
+            "1c5b5b76bc7ca0e8ce7046e6ea627617b5293cc6",
+            ["lib"],
+        ),
+        "markdown-it": (
+            "markdown-it/markdown-it",
+            "8470c1cae8341f37af0804e8de46b1525aecf2d0",
+            "7d22cd945ecfc55c22dd5096c7d050cd5a80ccaf",
+            ["lib"],
+        ),
+    }
+)

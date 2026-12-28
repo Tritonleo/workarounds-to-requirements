@@ -9,7 +9,21 @@ from contextlib import redirect_stdout
 root = Path.cwd()
 sys.path[:0] = [str(root / "src"), str(root), sys.argv[2]]
 mode = sys.argv[1]
-if mode == "markdown":
+if mode == "mistletoe":
+    import mistletoe as impl
+
+    import inspect
+
+    cls = getattr(impl, "HtmlRenderer", None) or impl.HTMLRenderer
+    quotes = "html_escape_double_quotes" in inspect.signature(cls).parameters
+
+    def render(x):
+        lines = x.splitlines(keepends=True)
+        if quotes:
+            with cls(html_escape_double_quotes=True) as renderer:
+                return renderer.render(impl.Document(lines))
+        return impl.markdown(lines)
+elif mode == "markdown":
     import importlib.util  # noqa: F401
     import markdown as impl
 

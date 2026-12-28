@@ -36,7 +36,13 @@ def timeline(work, a):
     _, lo, hi, dirs = APPS[a]
     commits = seq(work, a)
     loc = {s: i for i, s in enumerate(commits)}
-    suffix = "java" if a == "commonmark-java" else "py"
+    suffix = (
+        "java"
+        if a == "commonmark-java"
+        else "js"
+        if a in ("remarkable", "markdown-it")
+        else "py"
+    )
     lines = (
         git(
             repo,
@@ -61,6 +67,28 @@ def timeline(work, a):
     h = []
     for line in lines:
         sha, title = line.split(" ", 1)
+        if a == "mistletoe":
+            paths = (
+                git(
+                    repo,
+                    "diff",
+                    "--name-only",
+                    commits[loc[sha] - 1],
+                    sha,
+                    "--",
+                    "mistletoe",
+                )
+                .decode()
+                .splitlines()
+            )
+            if not any(
+                re.search(
+                    r"^mistletoe/(?:__init__|html_renderer|base_renderer|core|token|block[^/]*|span[^/]*|html_token|utils|markdown|inline[^/]*|parse[^/]*)\.py$",
+                    p,
+                )
+                for p in paths
+            ):
+                continue
         i = loc[sha]
         pre = commits[i - 1]
         cut = min(
@@ -94,6 +122,10 @@ def timeline(work, a):
 
 
 def render(work, a, sha, rt, docs):
+    if a in ("remarkable", "markdown-it"):
+        from sources import execute
+
+        return execute(work, a, sha, docs, "node")
     if a == "commonmark-java":
         from builds import build, path
         from screen import run
