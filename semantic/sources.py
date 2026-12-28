@@ -11,6 +11,9 @@ import tempfile
 import subprocess as sp
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from subject_sandbox import run as sandbox_run
+
 REPOS = {
     "markdown": (
         "Python-Markdown/markdown",
@@ -157,7 +160,16 @@ def execute(work, app, sha, xs, runtime):
                 work / "deps",
                 app,
             ]
-        result = sp.run(
+        mounts = [p]
+        if not HERE.resolve().is_relative_to(Path(__file__).resolve().parents[1]):
+            mounts.append(HERE)
+        for name in ("deps", "versions", "node_modules"):
+            candidate = work / name
+            if candidate.exists():
+                target = candidate.resolve()
+                if target not in mounts:
+                    mounts.append(target)
+        result = sandbox_run(
             args,
             cwd=p,
             env={"PATH": os.environ["PATH"], "LANG": "C.UTF-8", "HOME": folder},
@@ -166,6 +178,7 @@ def execute(work, app, sha, xs, runtime):
             stdout=sp.PIPE,
             timeout=12,
             check=True,
+            readable=mounts,
         )
         values = json.loads(result.stdout)
         assert len(values) == len(xs) and all(

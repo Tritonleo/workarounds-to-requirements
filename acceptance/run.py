@@ -9,12 +9,16 @@ import sys
 import tarfile
 import tempfile
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+from subject_sandbox import require_active, run as sandbox_run
+
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from common import ROOT, INVALID, normalize, pack, read, save, sign, tokens
 from policy import Planner
 
 
 def worker(folder, app):
+    require_active()
     import importlib
     sys.path.insert(0,str(folder/'src'))
     sys.path.insert(0,str(folder))
@@ -67,9 +71,10 @@ def run(work, dest, live, versions=None):
 
             def execute(folder, ids):
                 req = [docs[k]['text'] for k in ids]
-                p = subprocess.run([sys.executable,'-I','-B',ROOT/'run.py','--worker',folder,app],
-                                   input=pack(req),capture_output=True,text=True,cwd=folder,timeout=25,
-                                   env={'HOME':str(folder),'TZ':'UTC','PATH':os.defpath})
+                p = sandbox_run([sys.executable,'-I','-B',ROOT/'run.py','--worker',folder,app],
+                                input=pack(req),capture_output=True,text=True,cwd=folder,timeout=25,
+                                readable=[folder],
+                                env={'HOME':str(folder),'TZ':'UTC','PATH':os.defpath})
                 if p.returncode:
                     raise RuntimeError((c,folder.name,p.stderr[-1000:]))
                 vals = json.loads(p.stdout)

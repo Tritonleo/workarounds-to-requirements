@@ -5,6 +5,9 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'counterexamples'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+from subject_sandbox import isolate_current_process
+
 from generate import DOMAINS, space
 from variants import PATHS, session
 from messages import violates
@@ -35,4 +38,8 @@ if __name__ == '__main__':
     parser.add_argument('archive', type=Path)
     parser.add_argument('output', type=Path)
     args = parser.parse_args()
-    args.output.write_text(json.dumps(collect(args.archive.resolve()), indent=2) + '\n')
+    archive, output = args.archive.resolve(), args.output.resolve()
+    isolate_current_process(
+        readable=[archive], writable_files=[output], xvfb=True, argv=[archive, output]
+    )
+    output.write_text(json.dumps(collect(archive), indent=2) + '\n')

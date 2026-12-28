@@ -4,6 +4,9 @@ import subprocess as sp
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from subject_sandbox import run as sandbox_run
+
 from builds import EXTRA, REPOS, cmd, env, history, path, revisions, save
 from common import cmark, normal, provenance
 
@@ -11,15 +14,21 @@ from common import cmark, normal, provenance
 def run(work, app, sha, texts):
     assert all(x and "\0" not in x for x in texts)
     raw = ("\0".join(texts) + "\0").encode()
-    result = sp.run(
+    readable = [path(work, app, sha)]
+    if app in ("showdown", "marked"):
+        readable.extend(
+            location for location in (work / "node_modules", work / "legacy/node_modules")
+            if location.exists()
+        )
+    result = sandbox_run(
         cmd(work, app, sha),
         input=raw,
-        cwd=work,
         env=env(work),
         stdout=sp.PIPE,
         stderr=sp.PIPE,
         timeout=20 if app in ("commonmark-java", "showdown", "markdown2") else 4,
         check=True,
+        readable=readable,
     )
     values = result.stdout.decode().split("\0")
     assert len(values) == len(texts) + 1 and not values[-1], (len(values), len(texts))

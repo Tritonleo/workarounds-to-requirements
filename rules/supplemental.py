@@ -5,6 +5,9 @@ import ast
 import itertools
 import subprocess as sp
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+from subject_sandbox import check_output as sandbox_output
+
 from core import normal, cmark, read, save, git
 from oracle import MD
 import scan_rules as scan
@@ -90,8 +93,9 @@ def panel(work, out, h):
                     if x not in old:
                         additions.setdefault(x, 328 if symbol == "`" else 350)
     raw = (
-        sp.check_output(
-            [work / "bin" / "md4c" / MD], input=("\0".join(additions) + "\0").encode()
+        sandbox_output(
+            [work / "bin" / "md4c" / MD], input=("\0".join(additions) + "\0").encode(),
+            readable=[work / "bin" / "md4c" / MD], timeout=30
         )
         .decode()
         .split("\0")

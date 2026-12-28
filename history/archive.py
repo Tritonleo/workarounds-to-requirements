@@ -13,6 +13,9 @@ from bridge import ROOT, git
 from joblog import ordered, REPOS
 from sources import EXCLUDE
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from subject_sandbox import run as sandbox_run
+
 
 def history(work, a):
     _, lo, hi, scope = REPOS[a]
@@ -139,7 +142,15 @@ def run(work, a, sha, mode, texts):
             LANG="C.UTF-8",
             DART_SUPPRESS_ANALYTICS="true",
         )
-        r = sp.run(
+        readable = [p]
+        if a == "dart":
+            readable.append(Path(args[0]).parents[1])
+            readable.extend(
+                dependency for dependency in
+                (work / "charcode-1.1.3", work / "charcode-1.3.1", work / "meta-1.9.1")
+                if dependency.exists()
+            )
+        r = sandbox_run(
             args,
             input=stdin,
             stdout=sp.PIPE,
@@ -148,6 +159,7 @@ def run(work, a, sha, mode, texts):
             cwd=p,
             env=env,
             check=True,
+            readable=readable,
         )
         ys = json.loads(r.stdout)
         assert len(ys) == len(texts) and all(

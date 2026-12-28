@@ -12,6 +12,10 @@ import tarfile
 import os
 from concurrent.futures import ProcessPoolExecutor
 import multiprocessing as mp
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from subject_sandbox import check_output as sandbox_output, run as sandbox_run
+
 from link import PREV, HERE
 from core import APPS, save, read, git, normal, seq, chains
 from scan_rules import render, prior, changes, snapshots, EXCLUDE
@@ -124,7 +128,7 @@ def run(work, g, s, rt, docs):
         aux = work / "round"
         aux.mkdir(exist_ok=True)
         if not (aux / "Round.class").exists():
-            sp.run(
+            sandbox_run(
                 [
                     "java",
                     "-jar",
@@ -140,10 +144,14 @@ def run(work, g, s, rt, docs):
                     HERE / "Round.java",
                 ],
                 check=True,
+                readable=[p, work / "ecj.jar"],
+                writable=[aux],
+                timeout=120,
             )
         z = cmd(work, a, s)[:-2] + [str(p) + os.pathsep + str(aux), "Round"]
-        raw = sp.check_output(
-            z, input=("\0".join(docs) + "\0").encode(), timeout=60, stderr=sp.PIPE
+        raw = sandbox_output(
+            z, input=("\0".join(docs) + "\0").encode(), timeout=60,
+            stderr=sp.PIPE, readable=[p, aux]
         )
         vs = raw.decode().split("\0")
         assert vs.pop() == "" and len(vs) == len(docs)
@@ -157,7 +165,7 @@ def run(work, g, s, rt, docs):
             for f in tf:
                 if f.isfile() and f.name.endswith((".py", ".json", ".txt")):
                     tf.extract(f, d, filter="data")
-        res = sp.check_output(
+        res = sandbox_output(
             [
                 sys.executable,
                 "-I",
@@ -172,6 +180,7 @@ def run(work, g, s, rt, docs):
             stderr=sp.PIPE,
             cwd=d,
             env=dict(PATH=os.environ["PATH"], HOME=d, LANG="C.UTF-8"),
+            readable=[d, work / "deps"],
         )
         vs = json.loads(res)
         assert len(vs) == len(docs)

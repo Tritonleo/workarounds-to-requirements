@@ -4,6 +4,11 @@ import sys
 import json
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from subject_sandbox import require_active
+
+require_active()
+
 sys.path.insert(0, str(Path.cwd() / "src"))
 import mistune
 

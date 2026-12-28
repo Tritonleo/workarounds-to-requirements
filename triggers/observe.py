@@ -5,6 +5,9 @@ import gzip
 import json
 import sys
 import subprocess as sp
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+from subject_sandbox import check_output as sandbox_output
+
 from link import PREV
 from core import read, normal, cmark
 from admit import source, allowed
@@ -84,8 +87,9 @@ def collect(work, out, groups):
         ys = dict(zip(docs, zip(*values, strict=True), strict=True))
         assert [[ys[x][j] for x in flat] for j in (0, 1)] == live
         alt = (
-            sp.check_output(
-                [work / "bin" / "md4c" / MD], input=("\0".join(docs) + "\0").encode()
+            sandbox_output(
+                [work / "bin" / "md4c" / MD], input=("\0".join(docs) + "\0").encode(),
+                readable=[work / "bin" / "md4c" / MD], timeout=30
             )
             .decode()
             .split("\0")

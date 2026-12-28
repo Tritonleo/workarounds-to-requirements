@@ -6,6 +6,10 @@ import json
 from pathlib import Path
 import time
 import zipfile
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+from subject_sandbox import isolate_current_process
 
 from generate import TOPICS, DOMAINS
 from play import exercise
@@ -114,6 +118,11 @@ if __name__ == '__main__':
     cli.add_argument('dest', type=Path)
     cli.add_argument('domain', choices=DOMAINS)
     args = cli.parse_args()
-    report = evaluate(args.zip.resolve(), args.domain)
-    args.dest.mkdir(parents=True, exist_ok=True)
-    (args.dest / (args.domain+'.json')).write_text(json.dumps(report, separators=(',', ':'))+'\n')
+    source, dest = args.zip.resolve(), args.dest.resolve()
+    isolate_current_process(
+        readable=[source], writable_files=[dest / (args.domain + '.json')], xvfb=True,
+        argv=[source, dest, args.domain]
+    )
+    report = evaluate(source, args.domain)
+    dest.mkdir(parents=True, exist_ok=True)
+    (dest / (args.domain+'.json')).write_text(json.dumps(report, separators=(',', ':'))+'\n')

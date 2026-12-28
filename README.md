@@ -49,6 +49,8 @@ python3 tools/verify.py
 
 可选地传入 [Zenodo 原始存档](https://doi.org/10.5281/zenodo.14292103)，同时复算原始字段统计和剔除重复起始值的结果。实际执行表单和模型请参阅[人事表单](forms/reproduce.md)及[会议和成绩表单](counterexamples/reproduce.md)的复现说明。
 
+从上游源码实际重放时，脚本会强制通过 Linux Bubblewrap 启动历史实现：源码与运行时只读挂载，网络、进程、IPC、用户和挂载命名空间相互隔离，环境变量采用允许列表，并限制系统调用、CPU、内存、进程和文件。宿主机缺少由 root 拥有且不可写的 `bwrap` 时会直接停止，不会退回普通子进程；GUI 重放另需 `/usr/bin/xvfb-run`。下载与克隆仍由各复现脚本在沙箱外按原有固定版本步骤完成。
+
 ```bash
 python3 tools/verify.py --forms /path/to/workarounds-in-software-forms.zip
 ```
