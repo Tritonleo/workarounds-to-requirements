@@ -5,6 +5,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "results"
+COMBOS = HERE.parent / "combinations"
 sys.path.insert(0, str(HERE.parent / "history"))
 from bridge import (  # noqa: E402
     authors as authors,
