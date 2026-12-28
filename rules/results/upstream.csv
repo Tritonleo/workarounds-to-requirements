@@ -1,0 +1,18 @@
+chain,path,text,match,two,same,exact,shape,dual,witness
+mistune-5de41fb8e5,tests/fixtures/fix-commonmark.txt,"""*a***a*\n""",0001,0,0,0,,1,0
+mistune-5de41fb8e5,tests/fixtures/fix-commonmark.txt,"""*foo***bar*\n""",0001,0,0,0,,1,0
+markdown-6f825aa753,tests/test_syntax/inline/test_emphasis.py#L942,"""***a**b*cd*e**f*g*h***""",0001,0,0,0,,1,0
+markdown-6f825aa753,tests/test_syntax/inline/test_emphasis.py#L921,"""***l* * **e**""",0001,0,0,0,,1,0
+markdown-6f825aa753,tests/test_syntax/inline/test_emphasis.py#L913,"""**a*b**: x""",1001,1,1,0,+em -strong,1,0
+markdown-6f825aa753,tests/test_syntax/inline/test_emphasis.py#L926,"""**l* * **e**""",0001,0,0,0,,1,0
+markdown-6f825aa753,tests/test_syntax/inline/test_emphasis.py#L897,"""*test*_\""test\""_""",1111,0,0,0,,1,0
+markdown-6f825aa753,tests/test_syntax/inline/test_emphasis.py#L934,"""__*)a.* *ab_a_ _)_(*""",0001,0,0,0,,1,0
+markdown-6f825aa753,tests/test_syntax/inline/test_emphasis.py#L881,"""_a__\""__\""_: x""",0101,0,0,0,,1,0
+markdown-6f825aa753,tests/test_syntax/inline/test_emphasis.py#L889,"""_a___\""_\""__: x""",0101,0,0,0,,1,0
+markdown-it-b2aee1a978,test/fixtures/commonmark/good.txt,"""-\t\tfoo\n""",1001,1,1,0,text,1,0
+markdown-it-b2aee1a978,test/fixtures/commonmark/good.txt,"""- foo\n\n\t\tbar\n""",1001,1,1,1,text,1,1
+markdown-it-07cfbc9264,test/fixtures/commonmark/good.txt,"""#\tFoo\n""",0001,0,0,0,,1,0
+markdown-it-07cfbc9264,test/fixtures/commonmark/good.txt,"""- Foo\n\n      bar\n\n\n      baz\n""",1001,1,1,1,+code +pre,1,1
+markdown-it-07cfbc9264,test/fixtures/commonmark/good.txt,"""- foo\n\n\n  bar\n""",0001,0,0,0,,1,0
+markdown-it-07cfbc9264,test/fixtures/commonmark/good.txt,"""- foo\n\n- bar\n\n\n- baz\n""",0001,0,0,0,,1,0
+markdown-it-07cfbc9264,test/fixtures/commonmark/good.txt,"""- foo\n  - bar\n    - baz\n\n\n      bim\n""",0001,0,0,0,,1,0

@@ -8,7 +8,7 @@ from collections import defaultdict
 from random import Random
 from core import HERE, APPS, save, read, cmark, normal
 from route import setup, trim, select, old, last, ARMS, STAGES, rank_history
-from sample import evidence, sample, panels, classify, weights
+from sample import fixtures, evidence, sample, panels, classify, weights
 from scan_rules import render
 from measure import grade, put
 
@@ -70,7 +70,7 @@ def documents(sets, choices):
 
 
 def capture(work, out, apps):
-    f = read(out / "panel.json")
+    f = fixtures(out)
     (out / "replay").mkdir(exist_ok=True)
     ref = cmark(work)
     for key, e, past in sample(out, apps):
@@ -81,7 +81,9 @@ def capture(work, out, apps):
         assert trace["event"] == e and trace["source"] == past["sha"]
         if classify(trace, past)[0] == "missing":
             continue
-        sets, _, choices, refs = policies(f[e["t"]], past, trace, ref)
+        sets, _, choices, refs = policies(
+            f[e["t"]], past, {"graph": trace["graph"]}, ref
+        )
         flat = flatten(choices)
 
         def execute(k, docs):
@@ -132,7 +134,10 @@ def examine(out, key, e, past, f, tables):
         audit_record(trace, past, e)
     group, weight = classify(trace, past)
     meta = dict(
-        project=a, chain=key, part="pr" if "pr" in e else "main", evidence=group
+        project=a,
+        chain=key,
+        part="pr" if "pr" in e else e.get("part", "main"),
+        evidence=group,
     )
     tables["cases"].append(
         dict(
@@ -156,7 +161,9 @@ def examine(out, key, e, past, f, tables):
         return
     raw = read(run)
     assert raw["event"] == e
-    sets, caps, choices, refs = policies(target, past, trace, raw["ref"].__getitem__)
+    sets, caps, choices, refs = policies(
+        target, past, {"graph": trace["graph"]}, raw["ref"].__getitem__
+    )
     flat = flatten(choices)
     assert choices == raw["selected"] and refs == raw["ref"]
     assert len(raw["live"]) == 2 and all(
@@ -310,7 +317,7 @@ def summarize(tables):
         if v["evidence"] == "missing":
             continue
         grouped[v["part"] + "-" + v["evidence"]].append(v["chain"])
-        if not v["prior_B"] and not v["prior_F"]:
+        if v["part"] == "main" and not v["prior_B"] and not v["prior_F"]:
             grouped["both-unseen-" + v["evidence"]].append(v["chain"])
     for group, keys in grouped.items():
         for m in (*STAGES, *ARMS[:4], "static", "logged"):
@@ -353,7 +360,7 @@ def summarize(tables):
 
 
 def analyze(out, apps, check):
-    f = read(out / "panel.json")
+    f = fixtures(out)
     outdata = defaultdict(list)
     for s, events in panels(out, apps):
         outdata["screen"].append(s)

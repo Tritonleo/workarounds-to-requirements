@@ -1,6 +1,6 @@
 # 从用户绕行到可验证的软件需求
 
-**Paper 2B · Workarounds to Requirements**　|　目标会议 ICSE / FSE　|　三类表单与八轮开源软件实验
+**Paper 2B · Workarounds to Requirements**　|　目标会议 ICSE / FSE　|　三类表单与九轮开源软件实验
 
 > 用户不得不绕路时，什么证据足以支持新增一个功能？
 
@@ -8,9 +8,9 @@
 
 **研究主线**　固定任务和必要约束，比较现有软件的不同用法、候选修复以及候选新功能。用独立验收测试排除不能解决问题的建议。若多个目标都能解释同一行为，记录缺失的证据，必要时只追问一次。
 
-[论文主线](docs/research-plan.md) · [历史通过记录](history/README.md) · [需求语义边界](semantic/README.md) · [必要条件组合](combinations/README.md) · [必要条件与全局规则](impact/README.md) · [保护要求与反例生成](preserve/README.md) · [修改采纳决策](acceptance/README.md) · [验证修复与发现回归](paired-search/README.md) · [组合覆盖与反馈搜索](adaptive/README.md) · [人事表单](forms/README.md) · [会议注册与成绩录入](counterexamples/README.md) · [实验协议](docs/protocol.md) · [预实验逐题记录](pilot/evaluation/cases.md) · [文献笔记](literature/reading-notes.md)
+[论文主线](docs/research-plan.md) · [修改规则依赖](rules/README.md) · [历史通过记录](history/README.md) · [需求语义边界](semantic/README.md) · [必要条件组合](combinations/README.md) · [必要条件与全局规则](impact/README.md) · [保护要求与反例生成](preserve/README.md) · [修改采纳决策](acceptance/README.md) · [验证修复与发现回归](paired-search/README.md) · [组合覆盖与反馈搜索](adaptive/README.md) · [人事表单](forms/README.md) · [会议注册与成绩录入](counterexamples/README.md) · [实验协议](docs/protocol.md) · [预实验逐题记录](pilot/evaluation/cases.md) · [文献笔记](literature/reading-notes.md)
 
-**最新结果**　[历史通过能帮助发现回归吗？](history/Paper2B-history.pdf) 在 4 条新修复链上，新方法选了 8 个修改前确实正确的保护输入，上一轮为 3 个。但新方法、人工用例、静态组合和上轮方法都没有在四次测试内发现回归。3 个历史见证都排在检索窗口之外。
+**最新结果**　[修改规则依赖能帮助选出反例吗？](rules/Paper2B-rules.pdf) 八个项目的 995 次可比较变更中，只有 Mistune 一条链同时有合格的早期通过和行覆盖。它和另行补查的 Python-Markdown 链均未在四次测试内检出回归。仅有套件覆盖汇总的 markdown-it 四条链中，固定手选命中一条，新方法为零。
 
 ## 目前有什么证据
 
@@ -28,6 +28,7 @@
 | [必要条件组合](combinations/README.md) | 组合编辑让有效例从 13 个增至 37 个，新增全部来自同一条链。新截断规则在相同完整池上将平均二元覆盖从 36.49% 提到 69.94%，仍保有反例的链从 1 条减到 0 条 | 完整池缺 3 条链。截断后选择器无有效例可选。取消截断后两种选择器也都漏掉 7 条可达链。按统一排版契约判断兼容性，未核实维护者意图 |
 | [需求语义边界](semantic/README.md) | 最小翻转增加 24 个有效保护输入，覆盖的链数仍为 6/8。新旧截断各保住 4 条链，同一新池中旧选择器命中 3 条，新选择器 1 条 | 唯一命中在恢复时失去目标改善。先过滤旧版不通过的候选可命中 3 条，每链额外需要 22 次旧版执行 |
 | [历史通过与跨上下文选择](history/README.md) | 有效例从 5 个增至 8 个，可达链仍为 3/4。截断保住 1 条，四次命中 0 条 | 历史证据来自项目测试。4 条链来自同一项目，时间区间重叠 |
+| [修改规则与分阶段检验](rules/README.md) | 在一条列表链上，能生成见证的历史起点从第 5 升至第 2，精确见证仍被截断删去 | 有历史行覆盖的两条链分属主分析与事后补查。未达到稳定性判据 |
 
 **表单开发集**　[会议注册与成绩录入](counterexamples/README.md)各有 9 条路径，每条路径最多给 4 个测试。程序断言固定时，自动选例检出 11/14 条问题路径，人工选例检出 13/14 条，双方均保留 4 条合格路径。自动选例更早找到一些问题，最终漏掉两个需要特定组合或精确上限才能触发的故障，另有一个故障双方都漏掉。详见[报告](counterexamples/Paper2B-counterexamples.pdf)与[预算曲线](counterexamples/results/budget.svg)。
 
@@ -35,7 +36,7 @@
 
 ## 下一步先做什么
 
-检验哪些历史成功行为会受到本次修改影响。在相同预算和历史资格下，比较文本相似与共享被修改规则两种选例依据。继续隔离新链，加入独立测试者编写的套件和没有已知回归的修改。见[研究计划](docs/research-plan.md)。
+检验哪些局部条件让同一条规则产生不同结果。把只差一个相关条件的历史例和变体一起留到选择阶段，观察能否减少截断损失。继续隔离新链，加入独立测试者编写的套件和没有已知回归的修改。见[研究计划](docs/research-plan.md)。
 
 ## 复核现有结果
 
@@ -53,6 +54,7 @@ python3 tools/verify.py --forms /path/to/workarounds-in-software-forms.zip
 
 | 目录 | 阅读入口 |
 | --- | --- |
+| [rules](rules/) | [逐链证据](rules/cases.md)、[四页报告](rules/Paper2B-rules.pdf)、[四阶段互换](rules/results/stages.csv)、[历史起点](rules/results/reach.csv)、[复现说明](rules/reproduce.md) |
 | [history](history/) | [四条修复链](history/cases.md)、[四页报告](history/Paper2B-history.pdf)、[历史证据审计](history/results/audit.csv)、[复现说明](history/reproduce.md) |
 | [semantic](semantic/) | [八条新链](semantic/cases.md)、[四页报告](semantic/Paper2B-semantic.pdf)、[分阶段对比](semantic/results/stages.csv)、[旧版通过情况](semantic/results/eligibility.csv)、[复现说明](semantic/reproduce.md) |
 | [combinations](combinations/) | [独立证据](combinations/cases.md)、[四页报告](combinations/Paper2B-combinations.pdf)、[三阶段消融](combinations/results/stages.csv)、[正式版本复核](combinations/results/releases/summary.csv)、[复现说明](combinations/reproduce.md) |

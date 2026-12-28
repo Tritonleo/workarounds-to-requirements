@@ -21,6 +21,10 @@ def bank(out, a):
     return entries
 
 
+def fixtures(out):
+    return read(out / "panel.json") + read(out / "inline/add.json")["rows"]
+
+
 def panels(out, apps, include_drafts=True):
     f = read(out / "panel.json")
     for a in apps:
@@ -28,6 +32,19 @@ def panels(out, apps, include_drafts=True):
         log = read(p)
         events, stat = identify(a, log, f)
         yield dict(part="main", **stat), chains(events)
+        path = out / "tags" / (a + ".json")
+        if path.exists():
+            entry = read(path)
+            for k, v in entry["reuse"].items():
+                assert entry["values"][k] == log["values"][v]
+            tags, stats = identify(a, entry, f)
+            assert not tags, "A separate release group needs scoring"
+            yield dict(part="tags", **stats), []
+        if a == "markdown" and (out / "inline/log.json").exists():
+            rows, stats = identify(a, read(out / "inline/log.json"), fixtures(out))
+            for item in rows:
+                item["part"] = "inline"
+            yield dict(part="inline", **stats), chains(rows)
         branch = out / (a + "-branch.json")
         if not include_drafts or not branch.exists():
             continue

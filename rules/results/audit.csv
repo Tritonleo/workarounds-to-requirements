@@ -1,0 +1,7 @@
+chain,available,eligible,source_ok,before_ok,loss,valid,novel,returned,confirmed,witness_asserted,valid_union,dual,parent_in_history,parent_rank0,best_rank0,top0,parent_rank1,best_rank1,top1,changed
+mistune-5de41fb8e5,489,489,445,444,0,0,2,0,0,0,0,0,1,380,,0,372,,0,19
+markdown-6f825aa753,10,5,5,5,0,0,8,1,1,0,0,0,0,,,0,,,0,0
+markdown-it-8cb29935a3,400,400,400,400,0,0,0,0,0,0,0,0,0,,,0,,,0,12
+markdown-it-b2aee1a978,462,462,462,462,0,0,2,2,2,1,35,35,0,,,0,,,0,12
+markdown-it-07cfbc9264,486,486,486,486,0,0,5,1,1,1,2,2,0,,,0,,,0,7
+markdown-it-18dd8e3a71,487,487,487,487,0,0,0,0,0,0,0,0,0,,,0,,,0,10
