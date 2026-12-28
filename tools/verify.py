@@ -78,9 +78,9 @@ def verify_sources():
     queries = load_table(LIT / "queries.csv")
     require(len(queries) == 121 and [r["批次编号"] for r in queries if not r["实际返回"]] == ["OP3"],
             "Search record changed")
-    for page in [ROOT / "README.md", *[f for d in ("docs", "literature", "pilot", "forms", "counterexamples", "adaptive", "paired-search", "acceptance", "preserve", "impact")
+    for page in [ROOT / "README.md", *[f for d in ("docs", "literature", "pilot", "forms", "counterexamples", "adaptive", "paired-search", "acceptance", "preserve", "impact", "combinations")
                                       for f in (ROOT / d).rglob("*.md")]]:
-        prose = re.sub(r"```.*?```", "", page.read_text(encoding="utf-8"), flags=re.DOTALL)
+        prose = re.sub(r"(?m)^ {0,3}(```+)[^\n]*\n.*?^ {0,3}\1`*[ \t]*$", "", page.read_text(encoding="utf-8"), flags=re.DOTALL)
         for link in re.findall(r"\]\(([^)]+)\)", prose):
             if link.startswith(("http:", "https:", "#")):
                 continue
@@ -128,6 +128,7 @@ if __name__ == "__main__":
     for script in ("evaluate.py", "test_impact.py"):
         flags = [] if script == "test_impact.py" else ["--check"]
         subprocess.run([sys.executable, "-E", "-B", ROOT / "impact" / script, *flags], check=True)
+    subprocess.run([sys.executable, "-E", "-B", ROOT / "combinations" / "check.py"], check=True)
     if args.forms:
         verify_forms(args.forms)
     else:

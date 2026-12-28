@@ -40,9 +40,25 @@ REPOS = {
     ),
 }
 EXTRA = {
-    'showdown':('showdownjs/showdown','612c8ce661a3cbf8322cde608342f5d9ed8e837a','d1a8d16344b855ea2f37677ee8a9e0cc2c597ea4',['dist/showdown.js']),
-    'marked':('markedjs/marked','df8640cd366e67525ffb45b5552f50d8078d909c','9e8d83a58c75d7ad1fa471ca65e2746bbf0c4842',['lib/marked.js','src/*.js']),
-    'markdown2':('trentm/python-markdown2','b70c40bb944f64b48a713926b91dc0b40c215c6c','34964e3b9fab721cea90b6748ca85ba137db1583',['lib/markdown2.py'])}
+    "showdown": (
+        "showdownjs/showdown",
+        "612c8ce661a3cbf8322cde608342f5d9ed8e837a",
+        "d1a8d16344b855ea2f37677ee8a9e0cc2c597ea4",
+        ["dist/showdown.js"],
+    ),
+    "marked": (
+        "markedjs/marked",
+        "df8640cd366e67525ffb45b5552f50d8078d909c",
+        "9e8d83a58c75d7ad1fa471ca65e2746bbf0c4842",
+        ["lib/marked.js", "src/*.js"],
+    ),
+    "markdown2": (
+        "trentm/python-markdown2",
+        "b70c40bb944f64b48a713926b91dc0b40c215c6c",
+        "34964e3b9fab721cea90b6748ca85ba137db1583",
+        ["lib/markdown2.py"],
+    ),
+}
 REPOS.update(EXTRA)
 GO = [
     "*.go",
@@ -118,13 +134,37 @@ def path(work, app, sha):
 
 def cmd(work, app, sha):
     out = path(work, app, sha)
-    if app=='markdown2':
-        return [sys.executable,'-B','-I',ROOT/'extended.py',out/'markdown2.py']
+    if app == "markdown2":
+        return [sys.executable, "-B", "-I", ROOT / "extended.py", out / "markdown2.py"]
     if app in EXTRA:
-        entry=out/('showdown.js' if app=='showdown' else 'marked.js')
-        return ['node','--permission','--allow-fs-read='+str(out),'--allow-fs-read='+str(ROOT/'extended.cjs'),ROOT/'extended.cjs',entry,app]
+        entry = out / ("showdown.js" if app == "showdown" else "marked.js")
+        extra = []
+        if app == "showdown":
+            old = b"jsdom').jsdom" in entry.read_bytes()
+            modules = (work / "legacy" if old else work) / "node_modules"
+            if old and not (out / "node_modules").is_symlink():
+                (out / "node_modules").symlink_to(modules)
+            extra = ["--allow-fs-read=" + str(modules)]
+        return [
+            "node",
+            "--permission",
+            *extra,
+            "--allow-fs-read=" + str(out),
+            "--allow-fs-read=" + str(ROOT / "extended.cjs"),
+            ROOT / "extended.cjs",
+            entry,
+            app,
+        ]
     if app == "commonmark-java":
-        return ["java", "-XX:ActiveProcessorCount=1", "-XX:TieredStopAtLevel=1", "-Xmx160m", "-cp", out, "Render"]
+        return [
+            "java",
+            "-XX:ActiveProcessorCount=1",
+            "-XX:TieredStopAtLevel=1",
+            "-Xmx160m",
+            "-cp",
+            out,
+            "Render",
+        ]
     return [out]
 
 
@@ -148,16 +188,22 @@ def build(work, app, sha):
         return True
     out.parent.mkdir(exist_ok=True, parents=True)
     if app in EXTRA:
-        repo=work/app
-        src=git(repo,'ls-tree','--name-only','-r',sha).decode().splitlines()
-        if app=='marked':
-            files=[x for x in src if x.startswith('src/') and x.endswith('.js')] if 'src/marked.js' in src else ['lib/marked.js']
-        else:files=REPOS[app][3]
-        if any(x not in src for x in files):return False
+        repo = work / app
+        src = git(repo, "ls-tree", "--name-only", "-r", sha).decode().splitlines()
+        if app == "marked":
+            files = (
+                [x for x in src if x.startswith("src/") and x.endswith(".js")]
+                if "src/marked.js" in src
+                else ["lib/marked.js"]
+            )
+        else:
+            files = REPOS[app][3]
+        if any(x not in src for x in files):
+            return False
         out.mkdir()
         for x in files:
-            dest=out/Path(x).name
-            dest.write_bytes(git(repo,'show',sha+':'+x))
+            dest = out / Path(x).name
+            dest.write_bytes(git(repo, "show", sha + ":" + x))
         return True
     with tempfile.TemporaryDirectory(dir=work) as tmp:
         d = Path(tmp)
@@ -228,6 +274,30 @@ def build(work, app, sha):
             (d / "go.mod").write_text(
                 "module github.com/" + REPOS[app][0] + "\n\ngo 1.23\n"
             )
+            if (
+                app == "gomarkdown"
+                and (d / "parser/commonmark.go").exists()
+                and b"github.com/yuin/goldmark"
+                in (d / "parser/commonmark.go").read_bytes()
+            ):
+                assert b"github.com/yuin/goldmark v1.8.6" in git(
+                    work / app, "show", sha + ":go.mod"
+                )
+                upstream = git(
+                    work / "goldmark",
+                    "archive",
+                    "e3e8a533aa19da2f296fcdb97b7674ae7d1d93a4",
+                )
+                with tarfile.open(fileobj=io.BytesIO(upstream)) as files:
+                    for f in files:
+                        if f.isfile() and (
+                            f.name.endswith(".go") or f.name == "go.mod"
+                        ):
+                            files.extract(f, d / "gmlib", filter="data")
+                with (d / "go.mod").open("a") as mod:
+                    mod.write(
+                        "require github.com/yuin/goldmark v1.8.6\nreplace github.com/yuin/goldmark => ./gmlib\n"
+                    )
             (d / "probe").mkdir()
             worker = (ROOT / "worker.go").read_text()
             if app == "gomarkdown":

@@ -1,0 +1,7 @@
+project,changes,omitted,snapshots,unbuilt,short,missing,tested,improved,both,events,chains,direct
+md4c,24,0,25,0,0,0,24,4,0,0,0,0
+goldmark,99,0,100,0,0,0,99,1,0,0,0,0
+commonmark-java,40,0,41,0,0,0,40,5,0,0,0,0
+showdown,35,0,36,0,0,0,35,12,6,2,2,2
+marked,39,0,40,0,0,0,39,21,9,7,5,5
+markdown2,28,0,29,0,0,0,28,8,1,1,1,1

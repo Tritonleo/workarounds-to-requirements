@@ -1,6 +1,6 @@
 # 从用户绕行到可验证的软件需求
 
-**Paper 2B · Workarounds to Requirements**　|　目标会议 ICSE / FSE　|　三类表单与五轮开源软件实验
+**Paper 2B · Workarounds to Requirements**　|　目标会议 ICSE / FSE　|　三类表单与六轮开源软件实验
 
 > 用户不得不绕路时，什么证据足以支持新增一个功能？
 
@@ -8,9 +8,9 @@
 
 **研究主线**　固定任务和必要约束，比较现有软件的不同用法、候选修复以及候选新功能。用独立验收测试排除不能解决问题的建议。若多个目标都能解释同一行为，记录缺失的证据，必要时只追问一次。
 
-[论文主线](docs/research-plan.md) · [必要条件与全局规则](impact/README.md) · [保护要求与反例生成](preserve/README.md) · [修改采纳决策](acceptance/README.md) · [验证修复与发现回归](paired-search/README.md) · [组合覆盖与反馈搜索](adaptive/README.md) · [人事表单](forms/README.md) · [会议注册与成绩录入](counterexamples/README.md) · [实验协议](docs/protocol.md) · [预实验逐题记录](pilot/evaluation/cases.md) · [文献笔记](literature/reading-notes.md)
+[论文主线](docs/research-plan.md) · [必要条件组合](combinations/README.md) · [必要条件与全局规则](impact/README.md) · [保护要求与反例生成](preserve/README.md) · [修改采纳决策](acceptance/README.md) · [验证修复与发现回归](paired-search/README.md) · [组合覆盖与反馈搜索](adaptive/README.md) · [人事表单](forms/README.md) · [会议注册与成绩录入](counterexamples/README.md) · [实验协议](docs/protocol.md) · [预实验逐题记录](pilot/evaluation/cases.md) · [文献笔记](literature/reading-notes.md)
 
-**最新结果**　[两次保护检查该怎样分工？](impact/Paper2B-impact.pdf) 九项改动均有外部回归见证。每项只测四次，局部必要条件与跨模式检查各一次，命中 2 项，上轮方法 1 项，预选手写例和静态组合均为 0 项。两次命中在同一条修复链上。换 32 批候选，新方法对上轮 5 胜、23 平、4 负。[九项证据](impact/cases.md) · [复现步骤](impact/reproduce.md)
+**最新结果**　[覆盖更多条件组合，四次测试能找到更多回归吗？](combinations/Paper2B-combinations.pdf) 10 条有独立规范证据的新修复链上，所有方法均确认了目标改善，均未同时检出对应回归。新方法在完整池覆盖 7 条链，截断到每链 24 个保护候选后全部丢失。另查 8 条正式版本链，新方法、两套手写例和同池上轮选择器各命中 1 条。[逐链证据](combinations/cases.md) · [复现步骤](combinations/reproduce.md)
 
 ## 目前有什么证据
 
@@ -25,6 +25,7 @@
 | [修改采纳决策](acceptance/README.md) | 43 项中，动态方案正确接受 29 项、正确拒绝 7 项、误接受 4 项、暂缓 3 项。32 个种子下与固定配额自动方案的最终判断完全相同 | 3 个项目都处理 TOML。35 项正式版本复查仅对应 14 个版本对。手写对照使用既有输入，未招募独立测试人员 |
 | [保护要求与反例生成](preserve/README.md) | 上轮 4 项 TOML 漏检均生成同类失败，其中 3 项有保护回归。新软件中，日期多一个点和小数删除全部数字的反例在保护排序中排第 8 和第 12，均落在两个名额之外 | 已知漏检仅作开发诊断。新实验依赖结构化目标和领域规则。仅看额外验收发现回归的两项，生成器与等量背景池各命中 1 项 |
 | [必要条件与全局规则](impact/README.md) | 9 项中，完整候选有 7 项能揭示回归，截断后剩 2 项，新方法两项均选中。去掉截断仍只选中这 2 项 | 两条都是与上游见证同方向且共同恢复的变体。若要求逐字一致，全部方法零命中。5 项直接证据中命中 1 项，未招募独立测试者 |
+| [必要条件组合](combinations/README.md) | 组合编辑让有效例从 13 个增至 37 个，新增全部来自同一条链。新截断规则在相同完整池上将平均二元覆盖从 36.49% 提到 69.94%，仍保有反例的链从 1 条减到 0 条 | 完整池缺 3 条链。截断后选择器无有效例可选。取消截断后两种选择器也都漏掉 7 条可达链。按统一排版契约判断兼容性，未核实维护者意图 |
 
 **表单开发集**　[会议注册与成绩录入](counterexamples/README.md)各有 9 条路径，每条路径最多给 4 个测试。程序断言固定时，自动选例检出 11/14 条问题路径，人工选例检出 13/14 条，双方均保留 4 条合格路径。自动选例更早找到一些问题，最终漏掉两个需要特定组合或精确上限才能触发的故障，另有一个故障双方都漏掉。详见[报告](counterexamples/Paper2B-counterexamples.pdf)与[预算曲线](counterexamples/results/budget.svg)。
 
@@ -32,7 +33,7 @@
 
 ## 下一步先做什么
 
-按修复链隔离新案例，先检验把必要条件组合用于截断和选例能否减少两处漏检。设计者和挑选手写用例的人不应看到后来的回归见证。下一批对照应加入独立测试人员在同一事前信息下编写的套件。需要新增能力的主张还要结合原版替代路径和真实用户是否接受相应成本。见[研究计划](docs/research-plan.md)。
+先检查相同条件组合下是否混入语义不同的输入，例如空地址与非空地址。把本轮修复链转作开发集，冻结新的语义字段后再换链验证。在相同候选数和测试预算下，优先比较有效反例保留率与联合命中率。新对照还应加入独立测试者按同样信息编写的套件，以及无已知回归的修改。见[研究计划](docs/research-plan.md)。
 
 ## 复核现有结果
 
@@ -50,6 +51,7 @@ python3 tools/verify.py --forms /path/to/workarounds-in-software-forms.zip
 
 | 目录 | 阅读入口 |
 | --- | --- |
+| [combinations](combinations/) | [独立证据](combinations/cases.md)、[四页报告](combinations/Paper2B-combinations.pdf)、[三阶段消融](combinations/results/stages.csv)、[正式版本复核](combinations/results/releases/summary.csv)、[复现说明](combinations/reproduce.md) |
 | [impact](impact/) | [九项外部证据](impact/cases.md)、[四页报告](impact/Paper2B-impact.pdf)、[三阶段分析](impact/results/stages.csv)、[平局敏感性](impact/results/stability.csv)、[复现说明](impact/reproduce.md) |
 | [preserve](preserve/) | [65 项改动](preserve/cases.md)、[四页报告](preserve/Paper2B-preserve.pdf)、[生成对比](preserve/results/generation.csv)、[选例对比](preserve/results/selection.csv)、[复现说明](preserve/reproduce.md) |
 | [acceptance](acceptance/) | [43 项逐一复查](acceptance/cases.md)、[四页报告](acceptance/Paper2B-acceptance.pdf)、[等预算比较](acceptance/results/summary.csv)、[反例可见性](acceptance/results/exposure.csv)、[复现说明](acceptance/reproduce.md) |
