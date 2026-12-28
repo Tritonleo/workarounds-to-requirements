@@ -1,0 +1,49 @@
+"""Pinned source trees and the previous round's unchanged policies."""
+
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+DATA = HERE / "results"
+sys.path.insert(0, str(HERE.parent / "history"))
+from bridge import (  # noqa: E402
+    authors as authors,
+    normal as normal,
+    save as save,
+    read as read,
+    git as git,
+    cmark as cmark,
+    chains as chains,
+)
+
+APPS = {
+    "mistune": (
+        "lepture/mistune",
+        "7a6c3c29b6c8301dcb28f1076e54cdba7282e577",
+        "f7ec702edfc1ad5579a76f881238841af266d93c",
+        ["mistune", "src/mistune"],
+    ),
+    "marko": (
+        "frostming/marko",
+        "f7dfd20d1106bef06e2b7513b15be70ef8786f0a",
+        "5be5c04afc30c795d509c27c4cfb68f8eed7dcc9",
+        ["marko"],
+    ),
+    "markdown-it-py": (
+        "executablebooks/markdown-it-py",
+        "9f642d0a542894115180da09820caa044b879f56",
+        "08b742a244a729969f627d749039567b9f5789ed",
+        ["markdown_it"],
+    ),
+}
+
+
+def seq(work, a):
+    _, lo, hi, _ = APPS[a]
+    z = (
+        git(work / a, "rev-list", "--first-parent", "--reverse", lo + ".." + hi)
+        .decode()
+        .splitlines()
+    )
+    assert git(work / a, "rev-parse", z[0] + "^1").decode().strip() == lo
+    return [lo] + z

@@ -1,0 +1,42 @@
+"""Render plain Markdown from one historical checkout, with no feedback to the policy."""
+
+from pathlib import Path
+import json
+import sys
+from contextlib import redirect_stdout
+
+root = Path.cwd()
+sys.path[:0] = [str(root / "src"), str(root), sys.argv[2]]
+mode = sys.argv[1]
+if mode == "marko":
+    import marko as impl
+
+    md = impl.Markdown()
+    render = md.convert
+elif mode == "markdown-it-py":
+    import markdown_it as impl
+
+    render = impl.MarkdownIt("commonmark").render
+else:
+    import mistune as impl
+
+    if mode == "mistune-core":
+        render = impl.create_markdown(
+            renderer=impl.HTMLRenderer(escape=False, allow_harmful_protocols=True)
+        )
+    else:
+        render = impl.html
+assert root in Path(impl.__file__).resolve().parents
+
+
+def attempt(x):
+    try:
+        y = render(x)
+        return y if isinstance(y, str) else None
+    except Exception:
+        return None
+
+
+with redirect_stdout(sys.stderr):
+    results = [attempt(x) for x in json.load(sys.stdin)]
+print(json.dumps(results))
