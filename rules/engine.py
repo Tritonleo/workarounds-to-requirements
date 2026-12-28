@@ -6,6 +6,10 @@ import signal
 import sys
 from contextlib import redirect_stdout
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from subject_sandbox import require_active
+
+require_active()
 root = Path.cwd()
 sys.path[:0] = [str(root / "src"), str(root), sys.argv[2]]
 mode = sys.argv[1]

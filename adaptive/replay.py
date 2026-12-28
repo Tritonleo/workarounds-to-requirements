@@ -11,6 +11,9 @@ import sys
 import tarfile
 import tempfile
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+from subject_sandbox import run as sandbox_run
+
 from corpus import examples
 from markup import normal
 from screen import history
@@ -52,9 +55,13 @@ def render(root, name, sha, documents):
         work = Path(d)
         env = {'PATH': os.environ['PATH'], 'HOME': d, 'LC_ALL': 'C.UTF-8', 'TZ': 'UTC'}
 
-        def call(*cmd, payload=''):
-            return subprocess.run(cmd, env=env, cwd=work, check=True, input=payload,
-                                  capture_output=True, encoding='utf8', timeout=25).stdout
+        def call(*cmd, payload='', subject=False, writable=False):
+            runner = sandbox_run if subject else subprocess.run
+            mounts = [work] + ([root / 'node_modules'] if (root / 'node_modules').exists() else [])
+            extra = dict(readable=mounts,
+                         writable=[work] if writable else []) if subject else {}
+            return runner(cmd, env=env, cwd=work, check=True, input=payload,
+                          capture_output=True, encoding='utf8', timeout=25, **extra).stdout
 
         paths = ['src'] if name == 'marked' else ['src/mistune', 'mistune']
         found = call('git', '-C', root/name, 'ls-tree', '--name-only', '-d', sha, '--', *paths).splitlines()
@@ -66,12 +73,13 @@ def render(root, name, sha, documents):
                 if f.isfile() and f.name.endswith(('.js', '.ts', '.py')):
                     bundle.extract(f, work, filter='data')
         if name == 'mistune':
-            text = call(sys.executable, '-IB', '-c', PYTHON, payload=documents)
+            text = call(sys.executable, '-IB', '-c', PYTHON, payload=documents, subject=True)
         else:
             entry = 'src/marked.ts' if (work/'src/marked.ts').is_file() else 'src/marked.js'
             call(root/'node_modules/.bin/esbuild', entry, '--bundle', '--platform=node',
-                 '--format=cjs', '--outfile=app.cjs')
-            text = call('node', '--permission', '--allow-fs-read='+d, '-e', NODE, payload=documents)
+                 '--format=cjs', '--outfile=app.cjs', subject=True, writable=True)
+            text = call('node', '--permission', '--allow-fs-read='+d, '-e', NODE,
+                        payload=documents, subject=True)
         values = json.loads(text)
         if not all(v is None or isinstance(v, str) for v in values) or not values:
             raise ValueError('no usable result')

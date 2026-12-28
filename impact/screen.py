@@ -6,6 +6,9 @@ from pathlib import Path
 import re, sys, json, ast, subprocess, collections
 from versions import build, invoke
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+from subject_sandbox import check_output as sandbox_output
+
 
 def git(app, *args):
     return read_git(work / app, "--no-replace-objects", *args)
@@ -71,9 +74,10 @@ def mini():
     return [
         r
         for r in json.loads(
-            subprocess.check_output(
+            sandbox_output(
                 ["node", "--permission", "--allow-fs-read=" + str(base), "-e", program],
                 cwd=base,
+                readable=[base], timeout=15,
             )
         )
         if len(r[0]) <= 32
@@ -92,7 +96,7 @@ def sem():
         (base / "p.cjs").write_text(src)
         for i, r in enumerate(
             json.loads(
-                subprocess.check_output(
+                sandbox_output(
                     [
                         "node",
                         "--permission",
@@ -101,6 +105,7 @@ def sem():
                         "console.log(JSON.stringify(require('./p.cjs')))",
                     ],
                     cwd=base,
+                    readable=[base], timeout=15,
                 )
             )
         ):

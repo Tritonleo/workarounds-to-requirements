@@ -10,6 +10,9 @@ import sys
 import tarfile
 import tempfile
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+from subject_sandbox import run as sandbox_run
+
 from generate import ROOT, load, save
 from selectors_new import Comparison
 
@@ -42,8 +45,9 @@ def snapshot(work,tmp,t,key):
         shutil.copy(folder/src,folder/'bundle.cjs')
     if app=='validator.js':
         js = src+'/'+t['operation']+'.js'
-        subprocess.run([work/'node_modules/.bin/esbuild',js,'--bundle','--platform=node',
-                        '--format=cjs','--log-level=error','--outfile=bundle.cjs'],cwd=folder,check=True)
+        sandbox_run([work/'node_modules/.bin/esbuild',js,'--bundle','--platform=node',
+                     '--format=cjs','--log-level=error','--outfile=bundle.cjs'],cwd=folder,
+                    check=True,readable=[work/'node_modules'],writable=[folder],timeout=60)
     shutil.copy(ROOT/'node.cjs',folder)
     return folder
 
@@ -59,9 +63,10 @@ def invoke(folder,t,probes):
 
 
 def process(folder,cmd,data,count):
-    result = subprocess.run(cmd,cwd=folder,input=json.dumps(data),capture_output=True,
-                            text=True,timeout=20,env={'PATH':os.defpath+':'+os.path.dirname(shutil.which('node')),
-                                                     'HOME':str(folder),'TZ':'UTC'})
+    result = sandbox_run(cmd,cwd=folder,input=json.dumps(data),capture_output=True,
+                         text=True,timeout=20,readable=[folder],
+                         env={'PATH':os.defpath+':'+os.path.dirname(shutil.which('node')),
+                              'HOME':str(folder),'TZ':'UTC'})
     if result.returncode:
         raise RuntimeError(result.stderr[-1100:])
     values = json.loads(result.stdout)
