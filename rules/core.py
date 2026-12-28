@@ -48,3 +48,22 @@ def seq(work, a):
     )
     assert git(work / a, "rev-parse", z[0] + "^1").decode().strip() == lo
     return [lo] + z
+
+
+PILOT = tuple(APPS)
+APPS.update(
+    {
+        "commonmark-java": (
+            "commonmark/commonmark-java",
+            "f64be6ee6fab6b6b0363cbe92135d8b3b3f80924",
+            "5f0760f6c85f8c5e80245d66069cdb4bed5df7ce",
+            ["commonmark/src/main/java"],
+        ),
+        "markdown": (
+            "Python-Markdown/markdown",
+            "e97ffebc9d22f6dc84087caaf11978d4548c617c",
+            "ff92750af29fb1f07666cb3ab46a842a45286933",
+            ["markdown"],
+        ),
+    }
+)

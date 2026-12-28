@@ -2,13 +2,19 @@
 
 from pathlib import Path
 import json
+import signal
 import sys
 from contextlib import redirect_stdout
 
 root = Path.cwd()
 sys.path[:0] = [str(root / "src"), str(root), sys.argv[2]]
 mode = sys.argv[1]
-if mode == "marko":
+if mode == "markdown":
+    import importlib.util  # noqa: F401
+    import markdown as impl
+
+    render = impl.markdown
+elif mode == "marko":
     import marko as impl
 
     md = impl.Markdown()
@@ -29,12 +35,24 @@ else:
 assert root in Path(impl.__file__).resolve().parents
 
 
+def expired(signum, frame):
+    raise TimeoutError()
+
+
+signal.signal(signal.SIGPROF, expired)
+
+
 def attempt(x):
     try:
+        if mode == "marko":
+            signal.setitimer(signal.ITIMER_PROF, 0.10)
         y = render(x)
         return y if isinstance(y, str) else None
     except Exception:
         return None
+    finally:
+        if mode == "marko":
+            signal.setitimer(signal.ITIMER_PROF, 0)
 
 
 with redirect_stdout(sys.stderr):

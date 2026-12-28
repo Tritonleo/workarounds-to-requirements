@@ -12,7 +12,7 @@ import tempfile
 import tarfile
 from pathlib import Path
 from core import APPS, HERE, seq, git, save, read, normal, chains
-from screening import snapshots, changes
+from screening import snapshots
 from sources import EXCLUDE
 
 
@@ -36,6 +36,7 @@ def timeline(work, a):
     _, lo, hi, dirs = APPS[a]
     commits = seq(work, a)
     loc = {s: i for i, s in enumerate(commits)}
+    suffix = "java" if a == "commonmark-java" else "py"
     lines = (
         git(
             repo,
@@ -45,12 +46,13 @@ def timeline(work, a):
             "--reverse",
             lo + ".." + hi,
             "--",
-            *[d + "/*.py" for d in dirs],
+            *[d + "/*." + suffix for d in dirs],
             ":!*/plugins/*",
             ":!*/directives/*",
             ":!*/renderers/markdown.py",
             ":!*/renderers/rst.py",
             ":!*/ext/*",
+            ":!*/extensions/*",
             ":!*/cli/*",
         )
         .decode()
@@ -65,6 +67,7 @@ def timeline(work, a):
             int(t)
             for t in git(repo, "log", "--format=%at %ct", pre + ".." + sha).split()
         )
+        title = git(repo, "log", "--format=%s", pre + ".." + sha).decode()
         mode = a
         if a == "mistune" and b"self.markdown(text)" in git(
             repo, "show", sha + ":tests/test_commonmark.py"
@@ -91,6 +94,13 @@ def timeline(work, a):
 
 
 def render(work, a, sha, rt, docs):
+    if a == "commonmark-java":
+        from builds import build, path
+        from screen import run
+
+        if not path(work, a, sha).exists():
+            build(work, a, sha)
+        return run(work, a, sha, docs)
     with tempfile.TemporaryDirectory(dir=work) as d:
         p = Path(d)
         paths = set(git(work / a, "ls-tree", "--name-only", sha).decode().splitlines())
@@ -139,6 +149,39 @@ def observe(key):
             "x",
         ),
     )
+
+
+def changes(history, values, n):
+    # Iterate only the changed bits. Identical to semantic/screening.py.
+    def bits(z):
+        ids = []
+        while z:
+            one = z & -z
+            ids.append(one.bit_length() - 1)
+            z -= one
+        return ids
+
+    rows = []
+    for x in history:
+        r = dict(x)
+        rows.append(r)
+        if x["omit"]:
+            continue
+        a, b = (values[x["runtime"] + "/" + x[k]] for k in ("o", "b"))
+        if "error" in a or "error" in b:
+            continue
+        valid = int(a["valid"], 16) & int(b["valid"], 16)
+        u, v = int(a["passed"], 16), int(b["passed"], 16)
+        assert (
+            valid.bit_length() <= n
+            and u & ~int(a["valid"], 16) == 0
+            and v & ~int(b["valid"], 16) == 0
+        )
+        r["compared"] = valid.bit_count()
+        if valid:
+            r["up"] = bits(valid & v & ~u)
+            r["down"] = bits(valid & u & ~v)
+    return rows
 
 
 def identify(a, log, f):
@@ -212,11 +255,26 @@ def collect(work, out, apps):
         print(APP, len(keys), flush=True)
         import multiprocessing as mp
 
+        # Cache only existing observations of identical (runtime, SHA) pairs.
+        cache = {}
+        if (out / (APP + "-log.json")).exists():
+            cache = {
+                k: v
+                for k, v in read(out / (APP + "-log.json"))["values"].items()
+                if "error" not in v
+            }
+        keys = [key for key in keys if "/".join(key) not in cache]
+
         with ProcessPoolExecutor(4, mp_context=mp.get_context("fork")) as pool:
             vs = {
                 rt + "/" + sha: v
                 for (rt, sha), v in zip(keys, pool.map(observe, keys), strict=True)
             }
+        vs = {
+            k: v
+            for k, v in (cache | vs).items()
+            if k in {"/".join(x) for x in snapshots(h)}
+        }
         log = dict(history=changes(h, vs, len(f)), values=vs)
         save(out / (APP + "-log.json"), log)
 
