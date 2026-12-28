@@ -3,7 +3,8 @@
 import sys
 from contextlib import redirect_stdout
 from pathlib import Path
-import json, signal
+import json
+import signal
 
 root = Path.cwd()
 sys.path[:0] = [str(root / "src"), str(root), sys.argv[2]]
