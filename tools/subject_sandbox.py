@@ -12,6 +12,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import pwd
 import resource
 import shutil
 import signal
@@ -51,6 +52,41 @@ _SYSTEM_PATHS = (
     "/etc/ld.so.conf",
     "/etc/ld.so.conf.d",
     "/etc/localtime",
+)
+_SYSTEM_RUNTIME_ROOTS = tuple(
+    Path(item) for item in ("/usr", "/bin", "/sbin", "/usr/local")
+)
+_BROAD_RUNTIME_ROOTS = tuple(
+    Path(item)
+    for item in (
+        "/",
+        "/dev",
+        "/home",
+        "/media",
+        "/mnt",
+        "/opt",
+        "/proc",
+        "/root",
+        "/run",
+        "/srv",
+        "/sys",
+        "/tmp",
+        "/var",
+        "/var/tmp",
+    )
+) + (REPOSITORY.parent,)
+_HOME_CONTAINERS = (Path("/home"), Path("/Users"))
+_CREDENTIAL_DIRECTORIES = (
+    (".ssh",),
+    (".aws",),
+    (".azure",),
+    (".config", "gcloud"),
+    (".docker",),
+    (".gnupg",),
+    (".kube",),
+)
+_CREDENTIAL_DIRECTORY_NAMES = frozenset(
+    parts[0] for parts in _CREDENTIAL_DIRECTORIES
 )
 
 # Syscalls that are unnecessary for the replay adapters and disproportionately
@@ -188,6 +224,53 @@ def _environment(extra: Mapping[str, str] | None) -> dict[str, str]:
     return clean
 
 
+def _host_homes() -> tuple[Path, ...]:
+    raw_homes = [os.environ.get("HOME")]
+    try:
+        raw_homes.append(pwd.getpwuid(os.getuid()).pw_dir)
+    except KeyError:
+        pass
+    homes = []
+    for raw in raw_homes:
+        if not raw:
+            continue
+        home = Path(raw).resolve()
+        if home not in homes:
+            homes.append(home)
+    return tuple(homes)
+
+
+def _runtime_mount(path: os.PathLike[str] | str, source: str) -> Path | None:
+    root = Path(path).resolve(strict=True)
+    if any(
+        root == system or root.is_relative_to(system)
+        for system in _SYSTEM_RUNTIME_ROOTS
+    ):
+        return None
+
+    unsafe = (
+        root in _BROAD_RUNTIME_ROOTS
+        or root.parent in _HOME_CONTAINERS
+        or any(part in _CREDENTIAL_DIRECTORY_NAMES for part in root.parts)
+    )
+    for home in _host_homes():
+        unsafe = unsafe or root == home or home.is_relative_to(root)
+        for parts in _CREDENTIAL_DIRECTORIES:
+            credential = home.joinpath(*parts)
+            unsafe = unsafe or any(
+                (
+                    root == credential,
+                    root.is_relative_to(credential),
+                    credential.is_relative_to(root),
+                )
+            )
+    if unsafe:
+        raise SandboxUnavailable(
+            f"{source} would expose a broad or credential-bearing host path: {root}"
+        )
+    return root
+
+
 def _prepare_command(
     command: Sequence[os.PathLike[str] | str], env: Mapping[str, str] | None
 ) -> tuple[list[str], list[Path]]:
@@ -201,11 +284,11 @@ def _prepare_command(
         raise SandboxUnavailable(f"subject runtime executable not found: {prepared[0]}")
     executable = Path(found).resolve(strict=True)
     prepared[0] = str(executable)
-    system = tuple(Path(item) for item in ("/usr", "/bin", "/sbin", "/usr/local"))
-    if any(executable.is_relative_to(root) for root in system):
+    if any(executable.is_relative_to(root) for root in _SYSTEM_RUNTIME_ROOTS):
         return prepared, []
     root = executable.parent.parent if executable.parent.name == "bin" else executable.parent
-    return prepared, [root]
+    mount = _runtime_mount(root, f"runtime for {command[0]!r}")
+    return prepared, [mount] if mount is not None else []
 
 
 def _sandbox_command(
@@ -218,7 +301,10 @@ def _sandbox_command(
     seccomp_fd: int,
     timeout: float | None = None,
 ) -> list[str]:
-    reads = _resolved((REPOSITORY, sys.prefix, *readable))
+    python_runtime = _runtime_mount(sys.prefix, "Python runtime")
+    reads = _resolved(
+        (REPOSITORY, *((python_runtime,) if python_runtime is not None else ()), *readable)
+    )
     writes = _resolved(writable)
     location = Path(cwd).resolve(strict=True) if cwd is not None else Path("/tmp")
     if location != Path("/tmp") and not any(
