@@ -42,8 +42,9 @@ def project(g):
 
 def blocked():
     skip = prior()
-    for x in csv.DictReader((PREV / "results/cases.csv").open()):
-        skip.update([x["b"][:8], x["f"][:8]])
+    with (PREV / "results/cases.csv").open() as fp:
+        for x in csv.DictReader(fp):
+            skip.update([x["b"][:8], x["f"][:8]])
     skip.add(
         "a198bb39"
     )  # overlapping inline event collapsed into the old Markdown case
@@ -157,7 +158,15 @@ def run(work, g, s, rt, docs):
                 if f.isfile() and f.name.endswith((".py", ".json", ".txt")):
                     tf.extract(f, d, filter="data")
         res = sp.check_output(
-            [sys.executable, "-I", "-B", "-S", HERE / "roundtrip.py", a, work / "deps"],
+            [
+                sys.executable,
+                "-I",
+                "-B",
+                "-S",
+                HERE / "roundtrip.py",
+                g if g == "typographer" else a,
+                work / "deps",
+            ],
             input=json.dumps(docs).encode(),
             timeout=65,
             stderr=sp.PIPE,

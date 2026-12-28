@@ -81,7 +81,8 @@
 - [x] 将上一轮全部链划入开发集，固定[语义边界与最小翻转策略](../semantic/design.md)。在[新链](../semantic/cases.md)上比较生成、截断、选择及等量抽样，另报[旧版通过情况](../semantic/results/eligibility.csv)和文本复用。
 - [x] 在[四条新修复链](../history/cases.md)中，以修改前已有的通过记录推断保护要求，检查[来源快照和修改前的一致性](../history/results/audit.csv)。跨上下文选择改善了旧版正确数，未改善四例检出。
 - [x] 使用修改前的通过及覆盖记录，按[修改规则依赖](../rules/README.md)检索和生成，核查[历史起点](../rules/results/reach.csv)、[截断和选择](../rules/results/stages.csv)及[额外重放成本](../rules/results/costs.csv)。按行证据、套件汇总和事后补充分开报告。
-- [ ] 在新链上比较局部触发条件与规则数量。固定生成数量及参考查询上限，检验成对保留一个历史例和一次局部翻转能否减少截断损失。
+- [x] 在[三条新链](../triggers/cases.md)上比较局部触发条件与规则依赖。统一历史派生和参考查询上限，按[四阶段互换](../triggers/results/factorial.csv)比较截断前后有效输入与完整对的去向。实际派生数量并非每条链都相同。
+- [ ] 冻结何时使用整对的判定规则。将行级覆盖、整篇相对断言和逐例轨迹分层，比较始终成对、始终分开以及保留独立用例名额三种分配。
 - [ ] 在更多应用上冻结独立的任务描述与验收测试。由不知故障标签的测试者按相同预算挑选用例，登记章节来源，避免根据已修复用例推定任务范围。
 - [ ] 用 [P02](https://github.com/OpenRefine/OpenRefine/issues/7167)、[P03](https://github.com/microsoft/vscode/issues/285391)、[P12](https://github.com/microsoft/vscode/issues/285500) 检查协议是否能处理故障、歧义和设置副作用。
 - [ ] 收集新的跨应用留出集。用小样本估计配对差异，再定正式样本量和可接受的召回损失。

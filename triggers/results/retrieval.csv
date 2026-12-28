@@ -1,0 +1,23 @@
+part,project,chain,e,logged,target_context,other_context,retrieved,seeds,seed_ids,old_ok,change,useful,witness
+dev,mistune,dev-mistune-5de41fb8e5,0,489,23,466,24,4,797 747 1307 1198,21,0,0,0
+dev,mistune,dev-mistune-5de41fb8e5,1,489,23,466,24,4,849 658 1437 405,18,16,0,0
+dev,markdown,dev-markdown-6f825aa753,0,5,0,5,5,2,869 455,5,0,0,0
+dev,markdown,dev-markdown-6f825aa753,1,5,0,5,5,2,869 455,5,0,0,0
+dev,markdown-it,dev-markdown-it-8cb29935a3,0,400,0,400,12,2,991 1096,12,0,0,0
+dev,markdown-it,dev-markdown-it-8cb29935a3,1,400,0,400,12,2,322 401,12,12,0,0
+dev,markdown-it,dev-markdown-it-b2aee1a978,0,462,0,462,12,2,902 790,12,0,0,0
+dev,markdown-it,dev-markdown-it-b2aee1a978,1,462,0,462,12,2,131 604,12,9,0,0
+dev,markdown-it,dev-markdown-it-07cfbc9264,0,486,6,480,18,4,380 454 430 310,18,0,0,0
+dev,markdown-it,dev-markdown-it-07cfbc9264,1,486,6,480,18,4,380 454 310 578,18,6,0,0
+dev,markdown-it,dev-markdown-it-18dd8e3a71,0,487,2,485,14,4,211 340 477 561,14,0,0,0
+dev,markdown-it,dev-markdown-it-18dd8e3a71,1,487,2,485,14,4,211 340 146 56,14,8,0,0
+test,mistune,rt-mistune-bf54ef6739,0,21,1,20,13,3,898 517 922,13,0,0,0
+test,mistune,rt-mistune-bf54ef6739,1,21,1,20,13,3,898 517 922,13,0,0,0
+test,marko,rt-marko-2ecf876d8b,0,1,0,1,1,1,786,1,0,0,0
+test,marko,rt-marko-2ecf876d8b,1,1,0,1,1,1,786,1,0,0,0
+test,marko,rt-marko-a61dcf6c9d,0,1,0,1,1,1,809,1,0,0,0
+test,marko,rt-marko-a61dcf6c9d,1,1,0,1,1,1,809,1,0,0,0
+extra,markdown-it-py,typographer-ba96f34dc1,0,1,0,1,1,1,148,1,0,0,0
+extra,markdown-it-py,typographer-ba96f34dc1,1,1,0,1,1,1,148,1,0,0,0
+extra,markdown,revert-07dfa4eb43,0,5,0,5,5,2,623 1157,5,0,0,0
+extra,markdown,revert-07dfa4eb43,1,5,0,5,5,2,1157 623,5,0,0,0

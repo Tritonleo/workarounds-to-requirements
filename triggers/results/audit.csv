@@ -1,0 +1,6 @@
+chain,eligible,source_ok,before_ok,lost,returned,raw_operations,exact_edits,upstream,native,agreed
+rt-mistune-bf54ef6739,21,21,21,0,0,0,0,5,4,4
+rt-marko-2ecf876d8b,1,1,1,0,0,302,0,4,2,2
+rt-marko-a61dcf6c9d,1,1,1,0,0,814,0,5,4,4
+typographer-ba96f34dc1,1,1,1,0,0,8,0,3,2,2
+revert-07dfa4eb43,5,5,5,0,0,247,0,0,0,0
