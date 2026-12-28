@@ -1,6 +1,8 @@
 """One isolated historical source tree per interpreter. No installers or extensions."""
 
 import sys
+import importlib.util  # noqa: F401 (needed by historical Python-Markdown under -S)
+from contextlib import redirect_stdout
 from pathlib import Path
 from importlib import import_module
 import json
@@ -40,4 +42,6 @@ def run(x):
         return None
 
 
-print(json.dumps([run(x) for x in json.load(sys.stdin)]))
+with redirect_stdout(sys.stderr):
+    outputs = [run(x) for x in json.load(sys.stdin)]
+print(json.dumps(outputs))
