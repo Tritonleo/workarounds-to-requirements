@@ -11,6 +11,7 @@ import predicates
 import mapping
 import reference
 from discovery import reports, used
+from supplement_scope import additions
 from sweep import bank, eligible, RT
 from dependence import files, graph, weights
 from records import report
@@ -33,11 +34,16 @@ def cases(out, dev=True, new=True):
     if not new:
         return
     f = read(out / "panel.json")
-    for e in events(out):
+    records = [(e, f[e["t"]]) for e in events(out)]
+    used_here = used()
+    for e, goal in records + list(additions(out)):
+        endpoints = {e["b"][:8], e["f"][:8]}
+        assert not endpoints & used_here
+        used_here.update(endpoints)
         p = next(
             x for x in reversed(bank(RULES / "results", e["project"])) if eligible(x, e)
         )
-        yield e["group"] + "-" + e["b"][:10], e["part"], e, f[e["t"]], f[e["w"]], p
+        yield e["group"] + "-" + e["b"][:10], e["part"], e, goal, f[e["w"]], p
 
 
 def allowed(out, k, part, e, p):

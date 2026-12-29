@@ -52,7 +52,7 @@ def goals(g, i):
             "</",
             "</>",
         ]:
-            for l, r in [
+            for left, right in [
                 ("a ", " b"),
                 ("`", "`"),
                 ("a `", "` b"),
@@ -71,7 +71,7 @@ def goals(g, i):
                     token + "\n\nz",
                     token + " <!-- x -->",
                 ):
-                    yield 328 if "`" in l else 219, l + t + r + "\n"
+                    yield 328 if "`" in left else 219, left + t + right + "\n"
     else:
         for delim, body, x in product(
             ["*", "**", "_", "__", "***", "___"],
