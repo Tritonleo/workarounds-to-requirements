@@ -3,7 +3,8 @@
 from bridge_local import PRE, RULES
 import itertools as it
 import subprocess as sp
-import sys, csv
+import sys
+import csv
 from pathlib import Path
 from core import read, save, normal, cmark, authors, chains
 from sweep import project, blocked, changes, run, bank, eligible, snapshots
@@ -215,8 +216,8 @@ def texts():
                 s + "\n" + body + "\n" + s,
                 s + body + "\nx\n" + s,
             ]:
-                for l, r in [("", ""), ("- ", ""), ("![", "](/u)"), ("a\\", "")]:
-                    yield 328, l + line + r + "\n"
+                for left, r in [("", ""), ("- ", ""), ("![", "](/u)"), ("a\\", "")]:
+                    yield 328, left + line + r + "\n"
     for lab in [
         "x",
         "x\\]y",
