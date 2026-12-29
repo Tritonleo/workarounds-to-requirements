@@ -3,8 +3,12 @@ from contextlib import contextmanager, chdir
 import csv
 import hashlib
 from pathlib import Path
+import sys
 import tempfile
 import zipfile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+from subject_sandbox import require_active
 
 SHA256 = '4d6712ab1479cee6fb26a924ee5e931dcc3a17bb8d485b65445c20a61157b4f8'
 PATHS = {
@@ -60,6 +64,7 @@ def write_quoted(app):
 
 
 def prepare(z, domain, path):
+    require_active()
     version = 'reg' if domain == 'REG' else {'slider':'ta2', 'spin':'ta3', 'expanded':'ta3'}.get(path, 'ta1')
     code = z.read(f'code/{version}.py').decode().replace('\r\n', '\n')
 
@@ -104,6 +109,7 @@ def set_text(entry, value):
 
 @contextmanager
 def session(source, domain, path):
+    require_active()
     check_archive(source)
     with tempfile.TemporaryDirectory() as tmp, chdir(tmp), zipfile.ZipFile(source) as z:
         for name in z.namelist():

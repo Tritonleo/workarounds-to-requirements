@@ -6,6 +6,10 @@ from pathlib import Path
 import json
 import signal
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from subject_sandbox import require_active
+
+require_active()
 root = Path.cwd()
 sys.path[:0] = [str(root / "src"), str(root), sys.argv[2]]
 if sys.argv[1] == "typographer":

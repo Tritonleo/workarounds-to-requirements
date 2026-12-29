@@ -6,14 +6,31 @@ from pathlib import Path
 import re, sys, json, ast, subprocess, collections
 from versions import build, invoke
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+from subject_sandbox import check_output as sandbox_output
+
 
 def git(app, *args):
-    return read_git(work / app, *args)
+    return read_git(work / app, "--no-replace-objects", *args)
 
 
 P = "picomatch"
 M = "minimatch"
 S = "node-semver"
+EXECUTABLE_FIXTURE_COMMITS = {
+    M: "7ed71cdc1fbb656f1a423f9586596ba2aa862fef",
+    S: "9c8692ae05416e9dbe88d95ffe2b80e6964550fe",
+}
+
+
+def verified_fixture_commit(app):
+    expected = EXECUTABLE_FIXTURE_COMMITS[app]
+    if not re.fullmatch(r"[0-9a-f]{40}", expected):
+        raise ValueError(f"{app} fixture commit must be a full object ID")
+    actual = git(app, "rev-parse", "--verify", expected + "^{commit}")
+    if actual != expected:
+        raise RuntimeError(f"{app} fixture commit resolved to an unexpected object")
+    return actual
 
 
 def pico(sha):
@@ -45,7 +62,8 @@ def pico(sha):
     return result
 
 
-def mini(sha):
+def mini():
+    sha = verified_fixture_commit(M)
     source = git(M, "show", sha + ":test/patterns.js")
     if "export default patterns" in source:
         source = source[source.index("var files =") :].replace(
@@ -56,9 +74,10 @@ def mini(sha):
     return [
         r
         for r in json.loads(
-            subprocess.check_output(
+            sandbox_output(
                 ["node", "--permission", "--allow-fs-read=" + str(base), "-e", program],
                 cwd=base,
+                readable=[base], timeout=15,
             )
         )
         if len(r[0]) <= 32
@@ -69,14 +88,15 @@ def mini(sha):
     ]
 
 
-def sem(sha):
+def sem():
+    sha = verified_fixture_commit(S)
     res = []
     for g in ["include", "exclude"]:
         src = git(S, "show", sha + ":test/fixtures/range-" + g + ".js")
         (base / "p.cjs").write_text(src)
         for i, r in enumerate(
             json.loads(
-                subprocess.check_output(
+                sandbox_output(
                     [
                         "node",
                         "--permission",
@@ -85,6 +105,7 @@ def sem(sha):
                         "console.log(JSON.stringify(require('./p.cjs')))",
                     ],
                     cwd=base,
+                    readable=[base], timeout=15,
                 )
             )
         ):
@@ -157,13 +178,13 @@ def screen(app, start, tip, rows):
 
 
 def main():
-    m = mini("7ed71cd")
+    m = mini()
     p = pico("2677de2")
-    s = sem("9c8692a")
+    s = sem()
     return {
         P: screen(P, "2dcf16f", "2677de2", p + [r for r in m if not r[2]]),
-        M: screen(M, "20b4b56", "7ed71cd", m + p),
-        S: screen(S, "ce969d1", "9c8692a", s),
+        M: screen(M, "20b4b56", EXECUTABLE_FIXTURE_COMMITS[M], m + p),
+        S: screen(S, "ce969d1", EXECUTABLE_FIXTURE_COMMITS[S], s),
     }
 
 

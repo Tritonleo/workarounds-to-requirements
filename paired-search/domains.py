@@ -1,5 +1,4 @@
 """Requirement-specific generators. No tested project is imported."""
-import ctypes
 from functools import lru_cache
 import json
 from pathlib import Path
@@ -10,6 +9,9 @@ from itertools import product
 
 from cards import CARDS
 from history import history
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+from subject_sandbox import check_output as sandbox_output
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT/'results'
@@ -38,23 +40,17 @@ def load(name):
 
 
 def cmark(work):
-    lib = ctypes.CDLL(str(work/'build/src/libcmark.so'))
-    convert = lib.cmark_markdown_to_html
-    convert.argtypes = [ctypes.c_char_p,ctypes.c_size_t,ctypes.c_int]
-    convert.restype = ctypes.c_void_p
-    free = ctypes.CDLL(None).free
-    free.argtypes = [ctypes.c_void_p]
-    free.restype = None
+    executable = work / 'build/src/cmark'
+    if not executable.is_file():
+        raise ValueError('missing cmark reference executable')
+
     @lru_cache(None)
     def render(text):
-        b = text.encode()
-        ptr = convert(b,len(b),1 << 17)  # pass through raw HTML in the spec, never display it
-        if not ptr:
-            raise ValueError('no reference result')
-        try:
-            return ctypes.string_at(ptr).decode()
-        finally:
-            free(ptr)
+        return sandbox_output(
+            [executable, '--unsafe'], input=text.encode(), timeout=10,
+            readable=[executable]
+        ).decode()
+
     return render
 
 
@@ -141,7 +137,9 @@ def generate(work, out):
     diff = [k for k,v in base.items() if normal(render(v['markdown'])) != normal(v['html'])]
     print('Human spec vs independent renderer, differences',diff)
     source = subprocess.check_output(['git','-C',work/'PapaParse','show','4fb911d9:tests/test-cases.js'])
-    upstream = json.loads(subprocess.check_output(['node','--permission',ROOT/'fixtures.js'],input=source))
+    upstream = json.loads(sandbox_output(
+        ['node','--permission',ROOT/'fixtures.js'],input=source,timeout=15
+    ))
     inputs, topics, anchors = {}, {}, {}
 
     def insert(key, text, config, expected, parent, edit):

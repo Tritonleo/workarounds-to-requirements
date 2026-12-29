@@ -3,6 +3,9 @@
 from pathlib import Path
 import subprocess as sp
 import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+from subject_sandbox import check_output as sandbox_output
+
 from core import cmark, COMBOS, read, save, normal
 
 MD = "f9e5eb232b95b737373ae706648cb75bd259ed1a"
@@ -51,8 +54,9 @@ def panel(work):
                     ),
                 )
     docs = list(bank)
-    raw = sp.check_output(
-        [work / "bin" / "md4c" / MD], input=("\0".join(docs) + "\0").encode()
+    raw = sandbox_output(
+        [work / "bin" / "md4c" / MD], input=("\0".join(docs) + "\0").encode(),
+        readable=[work / "bin" / "md4c" / MD], timeout=30
     )
     compare = raw.decode().split("\0")
     assert compare.pop() == ""

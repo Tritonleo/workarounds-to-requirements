@@ -3,6 +3,9 @@
 from pathlib import Path
 import sys
 import subprocess as sp
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+from subject_sandbox import check_output as sandbox_output
+
 from link import OUT
 from core import read, save, cmark, normal
 from oracle import MD
@@ -57,8 +60,9 @@ def follow(out, work, label):
     docs = list(dict.fromkeys(docs))
     ref = cmark(work)
     raw = (
-        sp.check_output(
-            [work / "bin" / "md4c" / MD], input=("\0".join(docs) + "\0").encode()
+        sandbox_output(
+            [work / "bin" / "md4c" / MD], input=("\0".join(docs) + "\0").encode(),
+            readable=[work / "bin" / "md4c" / MD], timeout=30
         )
         .decode()
         .split("\0")

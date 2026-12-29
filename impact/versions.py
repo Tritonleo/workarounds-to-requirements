@@ -7,6 +7,10 @@ from pathlib import Path
 import shutil
 import subprocess
 import tarfile
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+from subject_sandbox import check_output as sandbox_output, run as sandbox_run
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "results"
@@ -54,7 +58,7 @@ def build(work, base, app, rev):
         )
     else:
         entry = "semver.js" if (folder / "semver.js").exists() else "index.js"
-    subprocess.run(
+    sandbox_run(
         [
             work / "node_modules/.bin/esbuild",
             entry,
@@ -66,6 +70,9 @@ def build(work, base, app, rev):
         ],
         cwd=folder,
         check=True,
+        readable=[work / "node_modules"],
+        writable=[folder],
+        timeout=60,
     )
     shutil.copy(ROOT / "worker.cjs", folder)
     return folder
@@ -73,11 +80,12 @@ def build(work, base, app, rev):
 
 def invoke(folder, app, rows):
     return json.loads(
-        subprocess.check_output(
+        sandbox_output(
             ["node", "--permission", "--allow-fs-read=" + str(folder), "worker.cjs"],
             cwd=folder,
             input=json.dumps([app, rows]).encode(),
             timeout=15,
             env={"PATH": os.environ["PATH"], "TZ": "UTC", "HOME": str(folder)},
+            readable=[folder],
         )
     )

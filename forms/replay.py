@@ -10,8 +10,12 @@ from pathlib import Path
 import re
 import tempfile
 import time
+import sys
 from unittest.mock import patch
 import zipfile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+from subject_sandbox import isolate_current_process, require_active
 
 import slots
 from tasks import PATHS
@@ -63,6 +67,7 @@ def variant(archive, path):
 
 
 def open_form(source, path):
+    require_active()
     with zipfile.ZipFile(source) as archive:
         for f in archive.namelist():
             if f.startswith('code/themes/') and not f.endswith('/'):
@@ -219,6 +224,7 @@ def trip(app, path, text):
 
 @contextmanager
 def session(source, path):
+    require_active()
     with tempfile.TemporaryDirectory() as folder, chdir(folder):
         app = open_form(source, path)
         try:
@@ -260,4 +266,9 @@ if __name__ == '__main__':
     cli.add_argument('dest', type=Path)
     cli.add_argument('mode', choices=['smoke', 'probe', 'replay'])
     args = cli.parse_args()
-    replay(args.zip.resolve(), args.dest.resolve(), args.mode)
+    source, dest = args.zip.resolve(), args.dest.resolve()
+    isolate_current_process(
+        readable=[source], writable_files=[dest / (args.mode + '.json')], xvfb=True,
+        argv=[source, dest, args.mode]
+    )
+    replay(source, dest, args.mode)

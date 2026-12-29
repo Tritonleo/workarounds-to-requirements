@@ -2,6 +2,10 @@
 import argparse
 from pathlib import Path
 import json
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+from subject_sandbox import isolate_current_process
 from analyze import fetch_tests
 from messages import violates
 from play import exercise, project
@@ -36,4 +40,8 @@ if __name__ == '__main__':
     p.add_argument('zip', type=Path)
     p.add_argument('folder', type=Path)
     args = p.parse_args()
-    validate(args.zip.resolve(), args.folder.resolve())
+    source, folder = args.zip.resolve(), args.folder.resolve()
+    isolate_current_process(
+        readable=[source, folder], xvfb=True, argv=[source, folder]
+    )
+    validate(source, folder)

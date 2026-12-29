@@ -11,6 +11,9 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from subject_sandbox import run as sandbox_run
+
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "results"
 REPOS = {
@@ -323,8 +326,11 @@ def build(work, app, sha):
                 "built",
                 "./probe",
             ]
-        result = sp.run(
-            args, cwd=d, env=env(work), stderr=sp.STDOUT, stdout=sp.PIPE, timeout=120
+        build_env = dict(env(work), GOPATH="/tmp/gopath", GOCACHE="/tmp/go-cache")
+        readable = [work / "ecj.jar"] if app == "commonmark-java" else []
+        result = sandbox_run(
+            args, cwd=d, env=build_env, stderr=sp.STDOUT, stdout=sp.PIPE, timeout=120,
+            readable=readable, writable=[d]
         )
         if result.returncode:
             (out.parent / (sha + ".err")).write_bytes(result.stdout)

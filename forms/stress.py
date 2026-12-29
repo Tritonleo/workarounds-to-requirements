@@ -2,6 +2,10 @@
 import argparse
 import json
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+from subject_sandbox import isolate_current_process
 
 from replay import PROBE, REPLACEMENT, dataset, numbers, query, session, trip
 
@@ -52,7 +56,12 @@ if __name__ == '__main__':
     parser.add_argument('archive', type=Path)
     parser.add_argument('dest', type=Path)
     args = parser.parse_args()
-    result = exercise(args.archive.resolve())
-    args.dest.mkdir(parents=True, exist_ok=True)
-    (args.dest / 'stress.json').write_text(json.dumps(result, indent=2) + '\n')
+    archive, dest = args.archive.resolve(), args.dest.resolve()
+    isolate_current_process(
+        readable=[archive], writable_files=[dest / 'stress.json'], xvfb=True,
+        argv=[archive, dest]
+    )
+    result = exercise(archive)
+    dest.mkdir(parents=True, exist_ok=True)
+    (dest / 'stress.json').write_text(json.dumps(result, indent=2) + '\n')
     print(result)

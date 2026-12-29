@@ -11,6 +11,10 @@ import io
 import tempfile
 import tarfile
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from subject_sandbox import run as sandbox_run
+
 from core import APPS, HERE, seq, git, save, read, normal, chains
 from screening import snapshots
 from sources import EXCLUDE
@@ -143,7 +147,7 @@ def render(work, a, sha, rt, docs):
             for f in tf:
                 if f.isfile() and f.name.endswith((".py", ".json", ".txt")):
                     tf.extract(f, p, filter="data")
-        v = sp.run(
+        v = sandbox_run(
             [sys.executable, "-I", "-B", "-S", HERE / "engine.py", rt, work / "deps"],
             cwd=p,
             env=dict(PATH=os.environ["PATH"], HOME=d, LANG="C.UTF-8"),
@@ -152,6 +156,7 @@ def render(work, a, sha, rt, docs):
             stderr=sp.PIPE,
             timeout=50,
             check=True,
+            readable=[p, work / "deps"],
         )
         ys = json.loads(v.stdout)
         assert len(ys) == len(docs)

@@ -3,6 +3,10 @@ import argparse
 from pathlib import Path
 import json
 from random import Random
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+from subject_sandbox import isolate_current_process
 
 from generate import DOMAINS, SEEDS, greedy, space
 from variants import PATHS, session
@@ -34,4 +38,9 @@ if __name__ == '__main__':
     cli.add_argument('zip', type=Path)
     cli.add_argument('dest', type=Path)
     args = cli.parse_args()
-    run(args.zip.resolve(), args.dest.resolve())
+    source, dest = args.zip.resolve(), args.dest.resolve()
+    isolate_current_process(
+        readable=[source], writable_files=[dest / 'ties.json'], xvfb=True,
+        argv=[source, dest]
+    )
+    run(source, dest)

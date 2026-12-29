@@ -1,10 +1,13 @@
 """Integrity, information boundaries, requirement labels and attribution checks."""
 
 from collections import Counter
+from pathlib import Path
 import unittest
+from unittest.mock import patch
 from domain import contract, caret
 from evaluate import eligible, stage, sample, classify
 from policy import priorities, CAP
+from screen import EXECUTABLE_FIXTURE_COMMITS, M, S, git, verified_fixture_commit
 from selectors_four import METHODS, Trial, visible
 from versions import load
 
@@ -34,6 +37,37 @@ class Impact(unittest.TestCase):
             )
             self.assertEqual(self.obs[c][t["anchor"]], h["t"])
             self.assertNotEqual(h["target"][:2], h["witness"][:2])
+
+    def test_executable_fixture_pins(self):
+        for app in (M, S):
+            expected = EXECUTABLE_FIXTURE_COMMITS[app]
+            self.assertRegex(expected, r"^[0-9a-f]{40}$")
+            with patch("screen.git", return_value=expected) as read:
+                self.assertEqual(verified_fixture_commit(app), expected)
+                read.assert_called_once_with(
+                    app, "rev-parse", "--verify", expected + "^{commit}"
+                )
+
+    def test_git_ignores_replacement_objects(self):
+        with patch("screen.work", Path("/work"), create=True):
+            with patch("screen.read_git") as read:
+                git(M, "show", "fixture:test/patterns.js")
+                read.assert_called_once_with(
+                    Path("/work/minimatch"),
+                    "--no-replace-objects",
+                    "show",
+                    "fixture:test/patterns.js",
+                )
+
+    def test_executable_fixture_pin_rejection(self):
+        with patch.dict(EXECUTABLE_FIXTURE_COMMITS, {M: "7ed71cd"}):
+            with patch("screen.git") as read:
+                with self.assertRaises(ValueError):
+                    verified_fixture_commit(M)
+                read.assert_not_called()
+        with patch("screen.git", return_value="0" * 40):
+            with self.assertRaises(RuntimeError):
+                verified_fixture_commit(S)
 
     def test_direction_and_recovery(self):
         h = self.hist["044c54c"]

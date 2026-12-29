@@ -7,6 +7,11 @@ from pathlib import Path
 from importlib import import_module
 import json
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from subject_sandbox import require_active
+
+require_active()
+
 folder, deps, app = sys.argv[1:]
 sys.path[:] = [folder, deps] + sys.path
 name = {

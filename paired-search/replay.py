@@ -8,6 +8,10 @@ import shutil
 import subprocess
 import tarfile
 import tempfile
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+from subject_sandbox import run as sandbox_run
 
 from domains import ROOT, load, packed, prepare, save, canon, attributes
 from search import Search
@@ -46,18 +50,22 @@ def build(work, t, sha, base):
             if item.isfile() and item.name.endswith(('.js','.mjs','.json')):
                 tf.extract(item,folder,filter='data')
     entry = 'papaparse.js' if app=='PapaParse' else 'lib/index.js'
-    env = {'PATH':os.environ['PATH'],'HOME':str(folder),'NODE_PATH':str(work/manifest(work,t,sha)/'node_modules')}
-    subprocess.run([work/'d1/node_modules/.bin/esbuild', entry, '--platform=node','--bundle',
-                    '--format=cjs','--outfile=bundle.cjs','--log-level=error'],cwd=folder,env=env,check=True)
+    dependencies = work/manifest(work,t,sha)/'node_modules'
+    env = {'PATH':os.environ['PATH'],'HOME':str(folder),'NODE_PATH':str(dependencies)}
+    sandbox_run([work/'d1/node_modules/.bin/esbuild', entry, '--platform=node','--bundle',
+                 '--format=cjs','--outfile=bundle.cjs','--log-level=error'],cwd=folder,env=env,
+                check=True,readable=[work/'d1/node_modules',dependencies],
+                writable=[folder],timeout=60)
     shutil.copy(ROOT/'run.cjs',folder)
     return folder
 
 
 def observe(folder, app, docs):
     req = [[x['text'],x['config']] for x in docs]
-    proc = subprocess.run(['node','--permission','--allow-fs-read='+str(folder),'run.cjs',app],
-                          cwd=folder,env={'PATH':os.environ['PATH'],'HOME':str(folder),'TZ':'UTC'},
-                          input=packed(req),text=True,capture_output=True,timeout=35)
+    proc = sandbox_run(['node','--permission','--allow-fs-read='+str(folder),'run.cjs',app],
+                       cwd=folder,env={'PATH':os.environ['PATH'],'HOME':str(folder),'TZ':'UTC'},
+                       input=packed(req),text=True,capture_output=True,timeout=35,
+                       readable=[folder])
     if proc.returncode:
         raise RuntimeError(proc.stderr[-800:])
     answer = json.loads(proc.stdout)
