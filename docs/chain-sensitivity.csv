@@ -1,0 +1,9 @@
+unit,occurrence,n,pool,cut,select,hit
+BF,first,51,27,16,7,1
+BF,last,51,21,13,9,8
+OBF0F,first,53,27,18,7,1
+OBF0F,last,53,21,15,9,8
+B,first,50,26,16,7,1
+B,last,50,20,13,9,8
+F,first,50,26,16,7,1
+F,last,50,21,13,8,8

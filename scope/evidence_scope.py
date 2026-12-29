@@ -12,6 +12,7 @@ import mapping
 import reference
 from discovery import reports, used
 from supplement_scope import additions
+from release_scope import release, TAGS
 from sweep import bank, eligible, RT
 from dependence import files, graph, weights
 from records import report
@@ -36,7 +37,7 @@ def cases(out, dev=True, new=True):
     f = read(out / "panel.json")
     records = [(e, f[e["t"]]) for e in events(out)]
     used_here = used()
-    for e, goal in records + list(additions(out)):
+    for e, goal in records + list(additions(out)) + list(release(out)):
         endpoints = {e["b"][:8], e["f"][:8]}
         assert not endpoints & used_here
         used_here.update(endpoints)
@@ -71,8 +72,22 @@ def prepare(work, out, online, mode):
             subprocess.run(
                 ["git", "-C", repo, "merge-base", "--is-ancestor", lo, hi], check=True
             )
-        assert git(repo, "rev-parse", e["b"] + "^1").decode().strip() == e["o"]
-        assert git(repo, "rev-parse", e["f"] + "^1").decode().strip() == e["f0"]
+        if part == "release":
+            assert [e[q] for q in ("o", "b", "f0", "f")] == [
+                git(repo, "rev-parse", tag + "^{commit}").decode().strip()
+                for tag in TAGS
+            ]
+            assert e["cutoff"] == min(
+                map(
+                    int,
+                    git(
+                        repo, "log", "--format=%at %ct", e["o"] + ".." + e["b"]
+                    ).split(),
+                )
+            )
+        else:
+            assert git(repo, "rev-parse", e["b"] + "^1").decode().strip() == e["o"]
+            assert git(repo, "rev-parse", e["f"] + "^1").decode().strip() == e["f0"]
         if part == "dev":
             tr = cohort.allowed(PREV / "results", k, "test", e, p)
         else:

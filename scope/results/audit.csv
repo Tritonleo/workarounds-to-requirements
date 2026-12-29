@@ -1,0 +1,7 @@
+part,project,chain,sufficient,history,source_ok,old_ok,history_hits,prior_hits,local_hits,cross_author,cross_hits,retrieved_hits,composed_hits,goal,witness,dual,all_inputs,extra_audit,missing
+dev,marko,rt-marko-3f1dd3091c,0,1,1,1,0,0,0,543,0,0,14,0111,1001,1,1692,520,0
+dev,mistune,rt-mistune-95923f1fec,0,21,21,21,0,0,0,553,1,1,24,0111,1001,1,1520,540,0
+dev,markdown,markdown-0cc9aa4faa,0,5,5,5,0,0,0,561,0,0,15,0111,1001,1,1295,543,0
+main,marko,rt-marko-2124192950,0,1,1,1,0,0,0,470,0,0,0,0111,1001,1,1558,456,0
+focused,markdown,markdown-f9253495f5,0,5,5,5,0,0,0,561,0,0,0,0111,1001,1,1302,543,0
+release,mistune,rt-mistune-067f908610,0,21,21,21,0,0,0,546,0,0,0,0111,1001,1,1618,532,0
