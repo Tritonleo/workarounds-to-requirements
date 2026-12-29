@@ -1,0 +1,10 @@
+chain,part,kind,n,qualified,dual,witness,missing,added_union,reference_union
+rt-marko-3f1dd3091c,test,parents,1,0,0,0,0,599,570
+rt-marko-3f1dd3091c,test,edits,238,0,0,0,0,599,570
+rt-marko-3f1dd3091c,test,author,568,0,0,0,0,599,570
+rt-mistune-95923f1fec,proposal,parents,21,0,0,0,0,784,780
+rt-mistune-95923f1fec,proposal,edits,410,0,0,0,0,784,780
+rt-mistune-95923f1fec,proposal,author,568,1,1,1,0,784,780
+markdown-0cc9aa4faa,focused,parents,5,0,0,0,0,1576,1939
+markdown-0cc9aa4faa,focused,edits,1143,0,0,0,0,1576,1939
+markdown-0cc9aa4faa,focused,author,569,0,0,0,0,1576,1939

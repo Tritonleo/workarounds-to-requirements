@@ -7,7 +7,7 @@ import multiprocessing as mp
 import sys
 import challenge as ch
 from bridge_local import RULES
-from core import read, save, git, seq, normal, chains
+from core import read, save, git, seq, normal
 from sweep import project, snapshots, eligible, bank
 from reference import call
 from oracle import MD
@@ -16,7 +16,7 @@ from subject_sandbox import check_output
 
 def extra():
     for outer, inner in it.product(["*", "_", "**", "__"], repeat=2):
-        for l, r in [
+        for left, r in [
             ("", ""),
             ("a", "b"),
             ("a ", " b"),
@@ -28,9 +28,9 @@ def extra():
         ]:
             for z in ["x", " y ", "a*b", "*b*", "_b_", "a\\*b"]:
                 for x in [
-                    outer + l + inner + z + inner + r + outer,
-                    outer + l + inner + z + outer + r + inner,
-                    outer + l + "\\" + inner + z + "\\" + inner + r + outer,
+                    outer + left + inner + z + inner + r + outer,
+                    outer + left + inner + z + outer + r + inner,
+                    outer + left + "\\" + inner + z + "\\" + inner + r + outer,
                 ]:
                     yield 350, x + "\n"
         for delim in ["", " ", "!", "x", "\n", "\\", "  \n", " and "]:

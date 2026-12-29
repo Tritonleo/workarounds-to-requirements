@@ -78,7 +78,7 @@ def verify_sources():
     queries = load_table(LIT / "queries.csv")
     require(len(queries) == 121 and [r["批次编号"] for r in queries if not r["实际返回"]] == ["OP3"],
             "Search record changed")
-    for page in [ROOT / "README.md", *[f for d in ("docs", "literature", "pilot", "forms", "counterexamples", "adaptive", "paired-search", "acceptance", "preserve", "impact", "combinations", "semantic", "history", "rules", "triggers")
+    for page in [ROOT / "README.md", *[f for d in ("docs", "literature", "pilot", "forms", "counterexamples", "adaptive", "paired-search", "acceptance", "preserve", "impact", "combinations", "semantic", "history", "rules", "triggers", "placement")
                                       for f in (ROOT / d).rglob("*.md")]]:
         prose = re.sub(r"(?m)^ {0,3}(```+)[^\n]*\n.*?^ {0,3}\1`*[ \t]*$", "", page.read_text(encoding="utf-8"), flags=re.DOTALL)
         # Literal Markdown samples in inline code are data, not repository links.
@@ -135,6 +135,8 @@ if __name__ == "__main__":
     subprocess.run([sys.executable, "-E", "-B", ROOT / "history" / "check.py"], check=True)
     subprocess.run([sys.executable, "-E", "-B", ROOT / "rules" / "check.py"], check=True)
     subprocess.run([sys.executable, "-E", "-B", ROOT / "triggers" / "check.py"], check=True)
+    subprocess.run([sys.executable, "-E", "-B", ROOT / "placement" / "check.py"], check=True)
+    subprocess.run([sys.executable, "-E", "-B", ROOT / "tools" / "test_subject_sandbox.py"], check=True)
     if args.forms:
         verify_forms(args.forms)
     else:

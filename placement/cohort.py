@@ -34,6 +34,41 @@ def cases(out, dev=True, new=True):
                 )
                 yield g + "-" + e["b"][:10], "test", e, f[e["t"]], f[e["w"]], p
 
+        import follow
+
+        f += read(out / "supplement.json")
+        for stats, events in follow.reports(out):
+            for e in events:
+                if {e["b"], e["f"]} & used:
+                    continue
+                used.update([e["b"], e["f"]])
+                p = next(
+                    x
+                    for x in reversed(bank(RULES / "results", e["project"]))
+                    if eligible(x, e)
+                )
+                yield (
+                    e["group"] + "-" + e["b"][:10],
+                    e["kind"],
+                    e,
+                    f[e["t"]],
+                    f[e["w"]],
+                    p,
+                )
+
+        import focused
+
+        diagnostic = focused.choose(out)
+        if diagnostic:
+            e, t, w, _, _ = diagnostic
+            if not {e["b"], e["f"]} & used:
+                p = next(
+                    x
+                    for x in reversed(bank(RULES / "results", e["project"]))
+                    if eligible(x, e)
+                )
+                yield e["group"] + "-" + e["b"][:10], "focused", e, t, w, p
+
 
 def allowed(out, k, part, e, p):
     tr = read(out / "history" / (k + ".json"))
@@ -77,7 +112,11 @@ def prepare(work, out, online):
             paths = files(repo, a, e)
             if e["group"].startswith("rt-") and RT[a].endswith(".py"):
                 paths = sorted(set(paths) | {RT[a]})
-            lines = report(work, a, p, paths) if online else read(path)["lines"]
+            lines = (
+                report(work, a, p, paths)
+                if online and not path.exists()
+                else read(path)["lines"]
+            )
             d = graph(repo, e, p, lines, paths)
             hist, blobs = admit.examples(work, e, p, oracle)
             label = "relative" if e["group"] == "rt-marko" else "line"

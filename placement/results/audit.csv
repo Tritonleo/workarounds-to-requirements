@@ -1,0 +1,11 @@
+chain,file,line,dual,match,native,literal
+rt-marko-3f1dd3091c,independent,0,1,1001,1001,0000
+rt-marko-3f1dd3091c,tests/test_basic.py,335,1,1001,1001,0000
+rt-marko-3f1dd3091c,tests/test_basic.py,336,1,0001,0001,0001
+rt-mistune-95923f1fec,independent,0,1,1001,1001,1001
+rt-mistune-95923f1fec,tests/test_renderers.py,62,1,0001,0001,0001
+rt-mistune-95923f1fec,tests/test_renderers.py,63,1,0001,0001,0001
+rt-mistune-95923f1fec,tests/test_renderers.py,64,1,0001,0001,0001
+rt-mistune-95923f1fec,tests/test_renderers.py,65,1,0001,0001,0001
+rt-mistune-95923f1fec,tests/test_renderers.py,66,1,0001,0001,0001
+markdown-0cc9aa4faa,independent,0,1,1001,,1001
