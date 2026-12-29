@@ -32,15 +32,22 @@ ZIP="$WORK/forms.zip"
 curl -fL 'https://zenodo.org/api/records/14292103/files/workarounds-in-software-forms.zip/content' -o "$ZIP"
 python3 -m venv "$WORK/venv"
 PY="$WORK/venv/bin/python"
-"$PY" -m pip install -r forms/requirements.txt
+python3 -E -S tools/dependency_sandbox.py install --python "$PY" --requirement forms/requirements.txt
+mkdir "$WORK/out"
 for mode in smoke probe replay; do
-  HOME="$WORK" xvfb-run -a "$PY" forms/replay.py "$ZIP" "$WORK/out" "$mode"
+  python3 -E -S tools/dependency_sandbox.py run --readable "$WORK/venv" --readable "$ZIP" \
+    --writable "$WORK/out" --xvfb -- \
+    "$PY" forms/replay.py "$ZIP" "$WORK/out" "$mode"
 done
-HOME="$WORK" xvfb-run -a "$PY" forms/stress.py "$ZIP" "$WORK/out"
+python3 -E -S tools/dependency_sandbox.py run --readable "$WORK/venv" --readable "$ZIP" \
+  --writable "$WORK/out" --xvfb -- \
+  "$PY" forms/stress.py "$ZIP" "$WORK/out"
 for name in probe replay stress; do
   cmp "forms/results/$name.json" "$WORK/out/$name.json"
 done
 ```
+
+依赖工具只在沙箱外下载二进制 wheel，不安装或导入；安装断网完成，首次启动虚拟环境也在同一强制沙箱内。缺少受信任的 Bubblewrap 时命令直接停止。
 
 [replay.py](replay.py) 只使用固定版本的 code/hr.py、主题资源和 data/HR 输入。源文件路径按字典序排列，各文件内保持行序，合并后从 1 开始编号。公开仓库不含电话号码或参与者级填写内容。
 

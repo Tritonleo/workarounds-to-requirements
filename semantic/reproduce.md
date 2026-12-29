@@ -15,7 +15,7 @@ python3 -B check.py
 
 ## 从上游源码重建新链
 
-在 Linux x86-64 的无凭据隔离环境中运行。需要 Git、Bash、Make、GCC、CMake、Python 和 pip、uv、Node、npm。实验使用 Python 3.12.14、CMake 3.31.6、Node 24.22.3 和 npm 11.19.1。用 uv 将 Python 3.8.20 放进临时目录。两组 npm 依赖锁定版本，禁用安装脚本。Python 依赖见 [requirements.txt](requirements.txt)。运行旧软件存在环境差异，HTML 一律只做字符串处理。
+在 Linux x86-64 的无凭据隔离环境中运行。需要 Git、Bash、Make、GCC、CMake、Python 和 pip、uv、Node、npm。实验使用 Python 3.12.14、CMake 3.31.6、Node 24.22.3 和 npm 11.19.1。用 uv 将 Python 3.8.20 放进临时目录。两组 npm 依赖锁定版本，禁用安装脚本。Python 依赖见 [requirements.txt](requirements.txt)；重建脚本只在宿主侧下载 wheel，再在断网的强制沙箱内安装，后续导入仍经过同一沙箱。运行旧软件存在环境差异，HTML 一律只做字符串处理。
 
 ```bash
 cd semantic

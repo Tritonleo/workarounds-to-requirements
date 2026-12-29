@@ -58,9 +58,14 @@ git clone -q --depth 1 -b 0.30.2 https://github.com/commonmark/cmark.git "$WORK/
 test "$(git -C "$WORK/cmark" rev-parse HEAD)" = a8da5a2f252b96eca60ae8bada1a9ba059a38401
 
 python3 -m venv "$WORK/env"
-"$WORK/env/bin/python" -m pip install cmake==3.31.6
-"$WORK/env/bin/cmake" -S "$WORK/cmark" -B "$WORK/build" -DCMARK_TESTS=OFF -DCMAKE_BUILD_TYPE=Release
-"$WORK/env/bin/cmake" --build "$WORK/build" --parallel 3
+python3 -E -S tools/dependency_sandbox.py install --python "$WORK/env/bin/python" --no-deps cmake==3.31.6
+mkdir "$WORK/build"
+python3 -E -S tools/dependency_sandbox.py run --readable "$WORK/env" --readable "$WORK/cmark" \
+  --writable "$WORK/build" -- \
+  "$WORK/env/bin/cmake" -S "$WORK/cmark" -B "$WORK/build" -DCMARK_TESTS=OFF -DCMAKE_BUILD_TYPE=Release
+python3 -E -S tools/dependency_sandbox.py run --readable "$WORK/env" --readable "$WORK/cmark" \
+  --writable "$WORK/build" -- \
+  "$WORK/env/bin/cmake" --build "$WORK/build" --parallel 3
 
 cd paired-search
 bash deps.sh "$WORK"
@@ -77,6 +82,8 @@ cmp "$OUT/tags.json" results/tags.json
 python3 -B stable.py --run "$WORK" --out "$OUT/stable.json"
 cmp "$OUT/stable.json" results/stable.json
 ```
+
+`cmake` wheel 只在宿主侧下载，不安装或执行；安装和两个可执行文件入口均在断网、无凭证的强制沙箱内运行。后续使用生成的 cmark 可执行文件时，[domains.py](domains.py) 继续通过同一沙箱边界调用。
 
 每一步读取仓库内已归档的前置材料，因此先逐字节核对上一步再继续。重新运行时六项 `cmp` 均通过。复核固定的样本无需重新决定哪些标题应纳入。`history.py` 固定第一父链范围和排除模式，`cards.py` 另列说明及所选样本。选择包含研究判断，无法由标题筛选程序单独复原。
 

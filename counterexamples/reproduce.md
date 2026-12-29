@@ -26,20 +26,29 @@ OUT="$WORK/replay"
 curl -fL 'https://zenodo.org/api/records/14292103/files/workarounds-in-software-forms.zip/content' -o "$ZIP"
 python3 -m venv "$WORK/venv"
 PY="$WORK/venv/bin/python"
-"$PY" -m pip install -r forms/requirements.txt
+python3 -E -S tools/dependency_sandbox.py install --python "$PY" --requirement forms/requirements.txt
+mkdir "$OUT"
 for task in probe sensitivity; do
-  HOME="$WORK" xvfb-run -a "$PY" "counterexamples/$task.py" "$ZIP" "$OUT"
+  python3 -E -S tools/dependency_sandbox.py run --readable "$WORK/venv" --readable "$ZIP" \
+    --writable "$OUT" --xvfb -- \
+    "$PY" "counterexamples/$task.py" "$ZIP" "$OUT"
 done
 for domain in REG TA; do
-  HOME="$WORK" xvfb-run -a "$PY" counterexamples/reference.py "$ZIP" "$OUT" "$domain"
+  python3 -E -S tools/dependency_sandbox.py run --readable "$WORK/venv" --readable "$ZIP" \
+    --writable "$OUT" --xvfb -- \
+    "$PY" counterexamples/reference.py "$ZIP" "$OUT" "$domain"
 done
-HOME="$WORK" xvfb-run -a "$PY" counterexamples/validate.py "$ZIP" "$OUT"
+python3 -E -S tools/dependency_sandbox.py run --readable "$WORK/venv" --readable "$ZIP" \
+  --writable "$OUT" --xvfb -- \
+  "$PY" counterexamples/validate.py "$ZIP" "$OUT"
 python3 counterexamples/analyze.py "$OUT" --archive "$ZIP" --gui-only
 python3 counterexamples/hindsight.py "$OUT"
 for file in REG.json TA.json probes.json ties.json reference.csv disjoint.csv curves.csv order.csv witnesses.csv hindsight.json; do
   cmp "$OUT/$file" "counterexamples/results/$file"
 done
 ```
+
+依赖仅以 wheel 下载，随后在断网沙箱中安装；所有会加载虚拟环境 site-packages 的 GUI 进程也由同一沙箱启动。缺少受信任的 Bubblewrap 时不会退回宿主进程。
 
 [variants.py](variants.py) 从校验后的存档读取 code/reg.py、ta1.py、ta2.py、ta3.py 和 common/CTkSpinbox.py。统一跳过 Linux Tk 不支持的 SVG 窗口图标，改由重放器驱动事件循环，并从固定存档加载控件类。每条路径启动独立 Tk 实例，每个测试重置记录。通过控件写入、按钮 invoke 和列表选取调用真实回调。未模拟逐键输入、人的操作时间、最终提交或重启后的导入。界面重选直接读内存，另以 CSV 读取原程序写盘的输出，要求两者都正确。
 

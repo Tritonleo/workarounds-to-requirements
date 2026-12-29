@@ -53,10 +53,12 @@ git clone -q --no-checkout https://github.com/hukkin/tomli.git "$WORK/tomli"
 git clone -q --no-checkout https://github.com/python-poetry/tomlkit.git "$WORK/tomlkit"
 git -C "$WORK/toml-test" archive 369cc3ae275fd76b6e21780ebf87609e5b2a951a tests COPYING | tar -xf - -C "$WORK"
 python3 -m venv "$WORK/ref"
-"$WORK/ref/bin/python" -m pip install --only-binary=:all: rtoml==0.12.0
+python3 -E -S tools/dependency_sandbox.py install --python "$WORK/ref/bin/python" --no-deps rtoml==0.12.0
+mkdir "$OUT"
 
 cd acceptance
-"$WORK/ref/bin/python" -B prepare.py "$WORK" "$OUT"
+python3 -E -S ../tools/dependency_sandbox.py run --readable "$WORK" --writable "$OUT" -- \
+  "$WORK/ref/bin/python" -B prepare.py "$WORK" "$OUT"
 for f in tasks inputs oracle_check; do cmp "$OUT/$f.json" "results/$f.json"; done
 
 python3 -B run.py "$WORK" "$OUT/pairs.json"
@@ -69,6 +71,8 @@ python3 -B evaluate.py --check
 python3 -B diagnostics.py --check
 python3 -B test_adoption.py
 ```
+
+`rtoml` 仅以 wheel 下载，在断网沙箱内安装；导入原生模块的 `prepare.py` 也整体在该沙箱运行。宿主仓库只读，环境变量采用允许列表，缺少受信任的 Bubblewrap 时直接停止。
 
 执行脚本会读取已存档的任务与输入，因此先比较上一步的三个文件再运行。全套过程用另一个输出目录重跑过，两次生成的七份 JSON 均逐字节一致。标签复查依赖上游 Git 标签，实际使用的完整 SHA 也已存档。抽样需要阅读上游材料，自动化复现从固定任务卡开始。
 

@@ -35,7 +35,8 @@ from oracle import MD
 from builds import build
 assert build(Path(sys.argv[1]),"md4c",MD)
 PY
-python3 -m pip install --no-deps --target "$work/deps" -r ../semantic/requirements.txt
+python3 -E -S ../tools/dependency_sandbox.py install --python python3 \
+  --target "$work/deps" --requirement ../semantic/requirements.txt --no-deps
 cp ../semantic/package*.json "$work/"
 (
     cd "$work"

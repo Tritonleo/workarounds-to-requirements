@@ -41,29 +41,31 @@ WORK=$(mktemp -d)
 OUT="$WORK/replayed"
 python3 -m venv "$WORK/env"
 PY="$WORK/env/bin/python"
-"$PY" -m pip install typing_extensions==4.16.0
+python3 -E -S tools/dependency_sandbox.py install --python "$PY" --no-deps typing_extensions==4.16.0
 git clone --no-checkout https://github.com/markedjs/marked.git "$WORK/marked"
 git clone --no-checkout https://github.com/lepture/mistune.git "$WORK/mistune"
 curl -fsSL https://spec.commonmark.org/0.30/spec.json -o "$WORK/spec.json"
 npm install --prefix "$WORK" --cache "$WORK/cache" --no-audit --no-fund --ignore-scripts --save-exact esbuild@0.25.12
 cd adaptive
-"$PY" - "$WORK/spec.json" <<'PY'
+"$PY" -E -S - "$WORK/spec.json" <<'PY'
 from corpus import examples
 from cases import examples_by_id
 import sys
 assert examples(sys.argv[1]) == examples_by_id()
 PY
-"$PY" replay.py "$WORK" "$OUT"
+"$PY" -E -S replay.py "$WORK" "$OUT"
 cmp "$OUT/screen.csv" results/screen.csv
 cmp "$OUT/deltas.json" results/deltas.json
-"$PY" releases.py "$WORK" "$OUT/releases.json"
+"$PY" -E -S releases.py "$WORK" "$OUT/releases.json"
 cmp "$OUT/releases.json" results/releases.json
-"$PY" online.py "$WORK" "$OUT/online.json"
+"$PY" -E -S online.py "$WORK" "$OUT/online.json"
 cmp "$OUT/online.json" results/online.json
-"$PY" analyze.py --check
-"$PY" diagnostics.py --check
-"$PY" test_study.py
+"$PY" -E -S analyze.py --check
+"$PY" -E -S diagnostics.py --check
+"$PY" -E -S test_study.py
 ```
+
+安装器只在沙箱外下载 wheel，安装在断网沙箱中完成。控制脚本以 `-S` 启动，依赖只会由已有的历史源码沙箱加载，因此 wheel 中的启动钩子不能先在宿主进程运行。
 
 - [screen.py](screen.py) 固定两个项目的提交上界，按第一父链、提交者日期、源码路径和标题正则筛选。标题筛选会漏掉描述不明确的修复。264 条记录中 105 条未匹配、22 条按排除词略过、137 条实际运行。历史源码和标签身份在 [screen.csv](results/screen.csv) 与 [releases.json](results/releases.json) 可查。若远端标签发生变化，使用归档的标签 SHA 核对。
 - [replay.py](replay.py) 临时提取程序源码。Marked 直接打包 src/marked 的 JS 或 TS 入口，关闭 GFM、标题 ID 和邮箱混淆。Mistune 每份样例新建无插件渲染器、escape 为 False。旧版调试打印与结果分流。逐文档抛异常时用 JSON null 表示，框架、构建和批量失败单独处理。最终没有无法运行的提交对。未在浏览器展示或执行 HTML。
@@ -77,8 +79,10 @@ cmp "$OUT/online.json" results/online.json
 
 ```bash
 curl -fL 'https://zenodo.org/api/records/14292103/files/workarounds-in-software-forms.zip/content' -o "$WORK/forms.zip"
-"$PY" -m pip install -r ../forms/requirements.txt
-HOME="$WORK" xvfb-run -a "$PY" forms_collect.py "$WORK/forms.zip" "$OUT/forms.json"
+python3 -E -S ../tools/dependency_sandbox.py install --python "$PY" --requirement ../forms/requirements.txt
+python3 -E -S ../tools/dependency_sandbox.py run --readable "$WORK/env" \
+  --readable "$WORK/forms.zip" --writable "$OUT" --xvfb -- \
+  "$PY" forms_collect.py "$WORK/forms.zip" "$OUT/forms.json"
 cmp "$OUT/forms.json" results/forms.json
 ```
 

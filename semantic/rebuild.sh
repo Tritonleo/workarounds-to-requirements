@@ -17,7 +17,8 @@ git -C "$work/cmark" checkout -q --detach a8da5a2f252b96eca60ae8bada1a9ba059a384
 cmake -S "$work/cmark" -B "$work/build" -DCMARK_TESTS=OFF -DCMAKE_BUILD_TYPE=Release
 cmake --build "$work/build" --parallel 3
 UV_CACHE_DIR="$work/uvcache" UV_PYTHON_INSTALL_DIR="$work/versions" uv python install --no-bin 3.8.20
-python3 -m pip install --no-deps --no-cache-dir --target "$work/deps" -r requirements.txt
+python3 -E -S ../tools/dependency_sandbox.py install --python python3 \
+  --target "$work/deps" --requirement requirements.txt --no-deps
 cp package*.json "$work"
 (cd "$work" && npm ci --cache "$work/cache" --ignore-scripts --no-audit --no-fund)
 python3 -B screening.py "$work" "$work/out"
