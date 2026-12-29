@@ -8,7 +8,9 @@ import multiprocessing as mp
 from concurrent.futures import ProcessPoolExecutor
 from paths_scope import PREV, RULES
 import challenge as ch
-import reference, execute
+from runtime_scope import run
+import reference
+import execute
 from core import authors, read, save, normal, git, seq
 from sweep import snapshots, project, bank, eligible, changes
 
@@ -519,6 +521,7 @@ def collect(work, out):
         save(dest, panel(work))
     docs = read(dest)
     ch.WORK = work
+    ch.run = run
     ch.DOCS = [x["text"] for x in docs]
     ch.GOLD = [normal(x["want"]) for x in docs]
     for g in INDEX:
