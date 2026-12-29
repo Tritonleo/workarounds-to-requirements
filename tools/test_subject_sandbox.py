@@ -38,8 +38,16 @@ class SandboxCommandTests(unittest.TestCase):
         self.assertIn("--seccomp 9", joined)
         self.assertIn("--cap-drop ALL", joined)
         self.assertIn("--clearenv", command)
-        self.assertIn("--rlimit", command)
+        self.assertIn("--sandbox-child 10", joined)
         self.assertNotIn("AWS_SECRET_ACCESS_KEY", joined)
+
+    def test_limits_apply_before_execution(self):
+        import resource
+        with patch.object(resource, "getrlimit", return_value=(-1, -1)), patch.object(resource, "setrlimit") as set_limit:
+            sandbox._apply_limits(10)
+        for key, cap in [(resource.RLIMIT_CPU, 11), (resource.RLIMIT_CORE, 0), (resource.RLIMIT_AS, 2**31),
+                         (resource.RLIMIT_FSIZE, 2**28), (resource.RLIMIT_NOFILE, 256), (resource.RLIMIT_NPROC, 128)]:
+            set_limit.assert_any_call(key, (cap, cap))
 
     def test_uncontained_call_fails_closed(self):
         with patch.dict("os.environ", {}, clear=True):

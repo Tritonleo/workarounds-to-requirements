@@ -12,6 +12,7 @@ from history import history
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from subject_sandbox import check_output as sandbox_output
+sys.path.pop(0)  # Preserve the caller's import path stack.
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT/'results'

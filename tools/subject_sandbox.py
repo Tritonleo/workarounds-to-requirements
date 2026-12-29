@@ -336,17 +336,6 @@ def _sandbox_command(
         "1777",
         "/tmp",
     ]
-    limits = (
-        (resource.RLIMIT_CORE, 0),
-        (resource.RLIMIT_FSIZE, 256 * 1024 * 1024),
-        (resource.RLIMIT_NOFILE, 256),
-        (resource.RLIMIT_NPROC, 128),
-        (resource.RLIMIT_AS, 2 * 1024 * 1024 * 1024),
-    )
-    if timeout is not None:
-        limits += ((resource.RLIMIT_CPU, max(2, int(timeout) + 1)),)
-    for limit, value in limits:
-        args.extend(("--rlimit", str(limit), str(value)))
     for parent in _parents(mounted):
         args.extend(("--dir", str(parent)))
     for path in mounted[: len([p for p in _SYSTEM_PATHS if Path(p).exists()])]:
@@ -376,6 +365,7 @@ def _sandbox_command(
             sys.executable,
             str(Path(__file__).resolve()),
             "--sandbox-child",
+            str(int(timeout or 0)),
             json.dumps([os.fspath(part) for part in command]),
         )
     )
@@ -520,7 +510,25 @@ def isolate_current_process(
     raise SystemExit(result.returncode)
 
 
-def _child(encoded: str) -> None:
+def _apply_limits(timeout: int) -> None:
+    """Impose hard limits in the trusted launcher before exec, including on older bwrap."""
+    limits = (
+        (resource.RLIMIT_CORE, 0),
+        (resource.RLIMIT_FSIZE, 256 * 1024 * 1024),
+        (resource.RLIMIT_NOFILE, 256),
+        (resource.RLIMIT_NPROC, 128),
+        (resource.RLIMIT_AS, 2 * 1024 * 1024 * 1024),
+    )
+    if timeout is not None:
+        limits += ((resource.RLIMIT_CPU, max(2, int(timeout) + 1)),)
+    for limit, value in limits:
+        soft, hard = resource.getrlimit(limit)
+        cap = min([value] + [v for v in (soft, hard) if v != resource.RLIM_INFINITY])
+        resource.setrlimit(limit, (cap, cap))
+
+
+def _child(encoded: str, timeout: int) -> None:
+    _apply_limits(timeout)
     Path("/tmp/home").mkdir(mode=0o700, exist_ok=True)
     require_active()
     command = json.loads(encoded)
@@ -532,6 +540,6 @@ def _child(encoded: str) -> None:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 3 and sys.argv[1] == "--sandbox-child":
-        _child(sys.argv[2])
+    if len(sys.argv) == 4 and sys.argv[1] == "--sandbox-child":
+        _child(sys.argv[3], int(sys.argv[2]))
     raise SystemExit("subject_sandbox.py is an internal launcher")

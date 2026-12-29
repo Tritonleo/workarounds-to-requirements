@@ -10,7 +10,7 @@ from sweep import project, blocked, changes, run, bank, eligible, snapshots
 from oracle import MD
 from concurrent.futures import ProcessPoolExecutor
 import multiprocessing as mp
-import re
+from subject_sandbox import check_output as sandbox_output
 
 GROUPS = [
     "rt-mistune",
@@ -275,8 +275,11 @@ def panel(work):
         docs.setdefault(x, topic)
     ref = cmark(work)
     alt = (
-        sp.check_output(
-            [work / "bin" / "md4c" / MD], input=("\0".join(docs) + "\0").encode()
+        sandbox_output(
+            [work / "bin" / "md4c" / MD],
+            readable=[work / "bin" / "md4c" / MD],
+            timeout=30,
+            input=("\0".join(docs) + "\0").encode(),
         )
         .decode()
         .split("\0")
