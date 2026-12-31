@@ -1,0 +1,44 @@
+case,project,hidden,union,strict_union,A,all_P_losses,visible_P_losses,hidden_P_losses,A_P_hits,M_losses,source_groups,visible_groups,groups,known_loss_ids
+0a2cd0e,toml,reject,reject,reject,reject,0,0,0,0,0,0,0,,
+0a6f804,toml,accept,accept,accept,accept,0,0,0,0,0,0,0,,
+11dc421,toml,accept,accept,accept,accept,0,0,0,0,0,0,0,,
+1d591c9,tomli,accept,accept,accept,accept,0,0,0,0,0,0,0,,
+1f14df1,toml,accept,accept,accept,accept,0,0,0,0,0,0,0,,
+22834cf,tomli,accept,accept,accept,accept,0,0,0,0,0,0,0,,
+230f0c9,toml,accept,accept,accept,accept,0,0,0,0,0,0,0,,
+2b5aafb,tomlkit,accept,accept,accept,accept,0,0,0,0,0,0,0,,
+30267db,toml,accept,accept,accept,accept,0,0,0,0,0,0,0,,
+349ab70,toml,accept,accept,accept,accept,0,0,0,0,0,0,0,,
+3bff550,tomlkit,accept,accept,accept,accept,0,0,0,0,0,0,0,,
+4d09672,toml,reject,reject,reject,accept,4,2,2,0,0,1,1,invalid/float,s102 s106 s114 s118
+55e97ee,tomli,accept,accept,accept,accept,0,0,0,0,0,0,0,,
+5a9d3a4,tomlkit,reject,reject,reject,accept,1,0,1,0,0,1,0,invalid/table,s355
+60274fa,tomli,accept,accept,accept,accept,0,0,0,0,0,0,0,,
+60536f8,tomlkit,defer,defer,defer,defer,0,0,0,0,0,0,0,,
+653a1ef,tomli,accept,accept,accept,accept,0,0,0,0,0,0,0,,
+65bab75,toml,accept,accept,accept,accept,0,0,0,0,0,0,0,,
+6d51c0a,toml,accept,accept,accept,accept,0,0,0,0,0,0,0,,
+7094082,tomli,accept,accept,accept,accept,0,0,0,0,0,0,0,,
+776c960,tomlkit,defer,defer,defer,defer,0,0,0,0,0,0,0,,
+77756e8,toml,accept,accept,accept,accept,0,0,0,0,0,0,0,,
+783cc8a,tomlkit,accept,accept,accept,accept,0,0,0,0,0,0,0,,
+7b02849,tomlkit,accept,accept,accept,accept,0,0,0,0,0,0,0,,
+7bafb6e,toml,accept,accept,accept,accept,0,0,0,0,0,0,0,,
+7c2a103,tomlkit,accept,accept,accept,accept,0,0,0,0,0,0,0,,
+87b5e22,toml,reject,reject,reject,reject,3,2,1,0,0,1,1,invalid/integer,s190 s191 s192
+8d34a60,tomli,accept,accept,accept,accept,0,0,0,0,0,0,0,,
+91df038,tomli,accept,accept,accept,accept,0,0,0,0,0,0,0,,
+948211d,tomli,accept,reject,reject,accept,2,2,0,0,0,2,2,invalid/array invalid/table,s2 s323
+9633573,toml,reject,reject,reject,reject,0,0,0,0,0,0,0,,
+ab5cf76,toml,accept,accept,accept,accept,0,0,0,0,0,0,0,,
+ac29c55,toml,reject,reject,reject,reject,6,2,4,0,0,4,2,invalid/spec invalid/table valid/key valid/spec,s263 s324 s325 s330 s444 s474
+b49a3e4,tomlkit,accept,accept,accept,accept,0,0,0,0,0,0,0,,
+c0d1fcc,toml,accept,accept,accept,accept,0,0,0,0,0,0,0,,
+cc89aca,tomlkit,reject,reject,reject,accept,1,0,1,0,0,1,0,invalid/table,s347
+ddd39c2,toml,defer,defer,defer,defer,0,0,0,0,0,0,0,,
+de23e48,tomlkit,accept,accept,accept,accept,0,0,0,0,0,0,0,,
+e4f44e3,tomli,accept,accept,accept,accept,0,0,0,0,0,0,0,,
+f2fe1ce,toml,reject,reject,reject,reject,0,0,0,0,0,0,0,,
+f4f0b84,toml,reject,reject,reject,reject,0,0,0,0,0,0,0,,
+f9d9332,toml,reject,reject,reject,reject,104,28,76,0,5,17,16,invalid/array invalid/bool invalid/datetime invalid/float invalid/inline-table invalid/key invalid/local-date invalid/local-datetime invalid/local-time invalid/table valid valid/array valid/inline-table valid/integer valid/key valid/spec valid/table,s102 s103 s104 s105 s106 s114 s115 s116 s117 s118 s129 s130 s142 s17 s212 s222 s232 s233 s234 s235 s236 s237 s238 s239 s240 s241 s242 s243 s244 s245 s246 s247 s248 s249 s251 s253 s254 s256 s26 s262 s27 s28 s29 s32 s33 s336 s348 s351 s359 s360 s363 s371 s372 s379 s397 s405 s406 s407 s408 s409 s411 s413 s424 s425 s427 s428 s430 s439 s440 s443 s444 s448 s449 s450 s453 s454 s456 s457 s459 s469 s470 s494 s5 s522 s531 s533 s537 s539 s540 s541 s542 s72 s73 s74 s75 s76 s77 s78 s79 s80 s84 s87 s88 s89
+fefb29f,tomlkit,reject,reject,reject,accept,0,0,0,0,0,0,0,,

@@ -1,5 +1,7 @@
 # 从用户绕行到可验证的软件需求
 
+**FM 研究分支**　[需求晚确认时，哪些兼容性测试必须留下？](fm/README.md) · [四段上游记录](fm/CASES.md) · [程序语义与证明](fm/PROOFS.md) · [回到主线展望](https://github.com/Tritonleo/workarounds-to-requirements/blob/main/docs/outlook.md)
+
 **Paper 2B · Workarounds to Requirements**　|　目标会议 ICSE / FSE　|　三类表单与十二轮开源软件实验
 
 > 用户不得不绕路时，什么证据足以支持新增一个功能？

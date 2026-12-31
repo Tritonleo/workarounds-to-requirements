@@ -1,0 +1,21 @@
+{
+  "tasks": 43,
+  "A_accepted_but_hidden_not": 4,
+  "hidden_vs_union": 1,
+  "union_vs_strict": 0,
+  "with_M_loss": 1,
+  "with_P_loss": 7,
+  "reachable": 5,
+  "A_found": 0,
+  "total_groups": 27,
+  "visible_groups": 22,
+  "all_groups_visible": 3,
+  "affected_at_most_two": 5,
+  "hashes": {
+    "primary.csv": "fe0f490035625859b29497aff4138abb924d8cc88987bc6a199471a3c98e7767",
+    "inputs.json": "89b9c28d9d4cfdf861beb26936ab3000bc7c5c02c501576eb52f719e08f42146",
+    "cases.csv": "a8d159c3d8252f695e7f40320b5725a000465f39db39407798f31d49d5d3cbf1",
+    "pairs.json": "256f283d50edbf4299d842fb7547fc8cb95895f0f86e574a165fd7a2b747f973",
+    "tasks.json": "3f8435969c7d51cd20fdf192264d76f43f10a5a00d03cbddd89f5fd668be7028"
+  }
+}
