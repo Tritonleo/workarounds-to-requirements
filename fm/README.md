@@ -1,5 +1,9 @@
 # FM 2027　需求晚确认时，哪些兼容性测试必须留下？
 
+**第二轮**　[多维偏序、需求变化与测试共享成本](multidim/README.md) · [多条件定理与证明](multidim/THEORY.md) · [三个新项目](multidim/CASES.md)
+
+以下为第一轮单链结果。
+
 **可行性验证 · 2026-12-31**　[逐案依据](CASES.md) · [语义对应和证明](PROOFS.md) · [结果表](results/summary.csv) · [36 篇文献与上轮模型](theory/FM2027-review.md) · [其他课题](https://github.com/Tritonleo/workarounds-to-requirements/blob/main/docs/outlook.md)
 
 **建议继续做理论，把应用结论收窄。** 三个项目、四段修改史中，Moby 的可配置 API 门槛能严格实现上轮模型。按同样六个下游版本只看历史默认值，两项优势都会消失。最有研究价值的增量是量化暂定要求后来变化时，早问还能保证什么。现有证据不支持宣称为真实发布节省了测试费。

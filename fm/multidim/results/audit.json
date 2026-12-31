@@ -1,0 +1,63 @@
+{
+  "corpus": {
+    "files": 127,
+    "old_pass_all": 58,
+    "loss_files": 7,
+    "ideal_violation": 5,
+    "relative_violation": 0,
+    "vetoes": 22,
+    "old_eligible": 1875,
+    "point_losses": 11,
+    "missed_by_corner": 11,
+    "empty": 0,
+    "nontrivial_frontier": 123,
+    "wrong_on_minima": 0,
+    "old_signatures": 13,
+    "unique_losses": 7,
+    "worst_per_old_signature": 1,
+    "without_old_signature": 3,
+    "full_grid_worst": 4
+  },
+  "timing": {
+    "eslint9/cell": [
+      359.795,
+      486.312,
+      701.984,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "eslint9/row": [
+      83.02,
+      134.131,
+      191.376,
+      2.045,
+      3.94,
+      5.088
+    ],
+    "eslint9/scores": [
+      18.386,
+      27.039,
+      42.181,
+      8.876,
+      20.131,
+      22.972
+    ],
+    "pixel7/cell": [
+      41.497,
+      43.735,
+      50.187,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "pixel7/row": [
+      9.988,
+      11.496,
+      13.384,
+      3.23,
+      3.824,
+      4.387
+    ]
+  }
+}

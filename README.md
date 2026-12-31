@@ -1,5 +1,7 @@
 # 从用户绕行到可验证的软件需求
 
+**FM 第二轮**　[多维偏序、需求变化与测试共享成本](fm/multidim/README.md) · [严格推广与反例](fm/multidim/THEORY.md) · [ESLint、Pixelmatch 与 Stylelint](fm/multidim/CASES.md)
+
 **FM 研究分支**　[需求晚确认时，哪些兼容性测试必须留下？](fm/README.md) · [四段上游记录](fm/CASES.md) · [程序语义与证明](fm/PROOFS.md) · [回到主线展望](https://github.com/Tritonleo/workarounds-to-requirements/blob/main/docs/outlook.md)
 
 **Paper 2B · Workarounds to Requirements**　|　目标会议 ICSE / FSE　|　三类表单与十二轮开源软件实验

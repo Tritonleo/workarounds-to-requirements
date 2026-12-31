@@ -1,0 +1,16 @@
+{
+  "name": "fm-multidimensional-replay",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "eslint8": "npm:eslint@8.57.0",
+    "eslint9": "npm:eslint@9.0.0",
+    "pixel-new": "npm:pixelmatch@7.0.0",
+    "pixel-old": "npm:pixelmatch@6.0.0",
+    "pixel-switch": "npm:pixelmatch@7.2.0",
+    "pngjs": "7.0.0",
+    "style-new": "npm:stylelint@16.11.0",
+    "style-old": "npm:stylelint@16.10.0"
+  }
+}
