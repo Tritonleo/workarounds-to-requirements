@@ -1,0 +1,37 @@
+{
+  "levels": {
+    "instances": 60,
+    "strict": 22
+  },
+  "clip": 288,
+  "scan": {
+    "instances": 762,
+    "values": 1524,
+    "replayed": 67560,
+    "hits": [
+      [
+        3,
+        [
+          12,
+          4,
+          4,
+          12,
+          4,
+          4,
+          12
+        ],
+        9,
+        8
+      ]
+    ],
+    "phase": 410,
+    "strict": 35
+  },
+  "comparison": {
+    "instances": 1800,
+    "common": 1260,
+    "replayed": 378072,
+    "read_gain": 8,
+    "interleave_gain": 0
+  }
+}

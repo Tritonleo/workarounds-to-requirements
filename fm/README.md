@@ -1,5 +1,7 @@
 # FM 2027　需求晚确认时，哪些兼容性测试必须留下？
 
+**FM 第四轮**　[允许付费补测后，什么时候值得提前验证？](recourse/README.md) · [临界条件与最优策略](recourse/THEORY.md) · [七行反例的 Lean 证明](recourse/proof/Bridge.lean) · [创新性与适用范围](recourse/PRIOR.md)
+
 **FM 第三轮**　[支持范围变更与真实重测成本](field/README.md) · [案例](field/CASES.md) · [文献查重](field/PRIOR.md) · [Lean 机械化证明](field/PROOFS.md)
 
 **第二轮**　[多维偏序、需求变化与测试共享成本](multidim/README.md) · [多条件定理与证明](multidim/THEORY.md) · [三个新项目](multidim/CASES.md)

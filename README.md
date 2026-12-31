@@ -1,5 +1,7 @@
 # 从用户绕行到可验证的软件需求
 
+**FM 第四轮**　[允许付费补测后，什么时候值得提前验证？](fm/recourse/README.md) · [临界条件与最优策略](fm/recourse/THEORY.md) · [七行反例的 Lean 证明](fm/recourse/proof/Bridge.lean) · [创新性与适用范围](fm/recourse/PRIOR.md)
+
 **FM 第三轮**　[支持范围变更与真实重测成本](fm/field/README.md) · [案例](fm/field/CASES.md) · [文献查重](fm/field/PRIOR.md) · [Lean 机械化证明](fm/field/PROOFS.md)
 
 **FM 第二轮**　[多维偏序、需求变化与测试共享成本](fm/multidim/README.md) · [严格推广与反例](fm/multidim/THEORY.md) · [ESLint、Pixelmatch 与 Stylelint](fm/multidim/CASES.md)

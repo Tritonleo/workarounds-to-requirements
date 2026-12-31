@@ -1,0 +1,11 @@
+name,fixed,first,mix,paths_per_mode
+mixed,10,10,10,60
+inversion,10,10,10,60
+keep_only,8,8,8,120
+seven_hard,20,16,16,56
+seven_paid,18,16,15,56
+seven_cap6,30,30,30,56
+seven_uniform,11,11,11,56
+three_chain,9,7,7,12
+five_hard,13,10,10,30
+five_paid,9,9,7,30
