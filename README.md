@@ -1,5 +1,7 @@
 # 从用户绕行到可验证的软件需求
 
+**研究展望**　[后续课题、已有基础与继续条件](docs/outlook.md) · [FM 独立研究分支](https://github.com/Tritonleo/workarounds-to-requirements/tree/fm-late-compatibility/fm)
+
 **Paper 2B · Workarounds to Requirements**　|　目标会议 ICSE / FSE　|　三类表单与十二轮开源软件实验
 
 > 用户不得不绕路时，什么证据足以支持新增一个功能？
