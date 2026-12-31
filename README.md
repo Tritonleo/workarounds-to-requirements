@@ -1,5 +1,7 @@
 # 从用户绕行到可验证的软件需求
 
+**FM 第三轮**　[支持范围变更与真实重测成本](fm/field/README.md) · [案例](fm/field/CASES.md) · [文献查重](fm/field/PRIOR.md) · [Lean 机械化证明](fm/field/PROOFS.md)
+
 **FM 第二轮**　[多维偏序、需求变化与测试共享成本](fm/multidim/README.md) · [严格推广与反例](fm/multidim/THEORY.md) · [ESLint、Pixelmatch 与 Stylelint](fm/multidim/CASES.md)
 
 **FM 研究分支**　[需求晚确认时，哪些兼容性测试必须留下？](fm/README.md) · [四段上游记录](fm/CASES.md) · [程序语义与证明](fm/PROOFS.md) · [回到主线展望](https://github.com/Tritonleo/workarounds-to-requirements/blob/main/docs/outlook.md)

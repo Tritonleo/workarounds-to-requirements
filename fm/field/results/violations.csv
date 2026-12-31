@@ -1,0 +1,14 @@
+pr,revision,property,left,right,gap_s
+20223,head,submodularity,AB,BC,0.165534
+38483,base,monotonicity,A,AB,0.023463
+38483,base,monotonicity,B,AB,0.134086
+38483,base,submodularity,AB,BC,0.121856
+38483,base,monotonicity,AC,ABC,0.239724
+38483,base,monotonicity,BC,ABC,0.01223
+38483,head,monotonicity,A,AB,0.545692
+38483,head,submodularity,AB,AC,0.633379
+72320,base,monotonicity,B,AB,0.194589
+72320,base,monotonicity,C,AC,0.018195
+72320,base,submodularity,AB,BC,0.123323
+72320,base,monotonicity,BC,ABC,0.071266
+72320,head,monotonicity,BC,ABC,0.30823

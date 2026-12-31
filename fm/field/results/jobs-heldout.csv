@@ -1,0 +1,102 @@
+pr,label,actual_s,median_prior_s
+72320,Clang (ASAN/LSAN),2023,1438
+72320,Clang (ASAN/UBSAN),1481,1351
+72320,Downstream Compat,384,288
+72320,Freethreading,571,587
+72320,Future configs legacy values,1675,1702
+72320,Future configs upcoming values,1723,1731
+72320,Linux-32-bit,1273,912
+72320,Linux-Musl,1027,693
+72320,Locale: it_IT,1138,1211
+72320,Locale: zh_CN,1296,1182
+72320,Minimum Versions,1173,1054
+72320,Numpy Nightly,1325,945
+72320,Pyarrow Nightly,1314,941
+72320,Pyodide build,1847,804
+72320,Windows-MinGW,422,411
+72320,Without PyArrow,960,968
+72320,macos-15 py312,2356,1996
+72320,macos-15 py313,2133,1695
+72320,macos-15 py314,1912,1916
+72320,macos-15 py315,1678,
+72320,macos-15-intel py312,3078,4509
+72320,macos-15-intel py313,2522,2937
+72320,macos-15-intel py314,1699,1684
+72320,macos-15-intel py315,1933,
+72320,ubuntu-24.04 py312,1639,1917
+72320,ubuntu-24.04 py313,1693,2286
+72320,ubuntu-24.04 py314,1241,1266
+72320,ubuntu-24.04 py315,1218,
+72320,ubuntu-24.04-arm py312,1904,1961
+72320,ubuntu-24.04-arm py313,1789,1774
+72320,ubuntu-24.04-arm py314,1247,1233
+72320,ubuntu-24.04-arm py315,1194,
+72320,windows-2025 py312,1658,1488
+72320,windows-2025 py313,2459,2469
+72320,windows-2025 py314,1006,1304
+72320,windows-2025 py315,1012,
+20223,Check environment lowest resolution against reference,35,29
+20223,Mandatory checks before CI,4,4
+20223,Python 3.12 (build only) with limited API (macos-latest),102,
+20223,Python 3.12 (build only) with limited API (ubuntu-latest),101,
+20223,Python 3.12 (build only) with limited API (windows-latest),121,
+20223,allowed_failures / (Allowed Failure) Python 3.14 with remote data and dev version of key dependencies,510,512
+20223,allowed_failures / Load tox environments,8,8
+20223,stub_tests / Load tox environments,10,8
+20223,stub_tests / Stubs for unit definition modules,113,113
+20223,test_wheel_building / Build cp312-manylinux_x86_64 wheels,467,
+20223,test_wheel_building / Build source distribution,306,424
+20223,test_wheel_building / Load build targets,8,8
+20223,tests / Load tox environments,9,9
+20223,tests / Python 3.12 with minimal dependencies and full coverage,342,419
+20223,tests / Python 3.12 with oldest supported version of all dependencies,1062,
+20223,"tests / Python 3.13 aarch64, Run tests twice",323,329
+20223,tests / Python 3.14 in Parallel with all optional dependencies,525,
+20223,tests / Python 3.14 with all optional dependencies (MacOS X),607,
+20223,tests / Python 3.14 with all optional dependencies (Windows),683,
+38483,"Build / linux arm64, py3.14, x64=1, bzlmod=0, build_jax=true, build_jaxlib=true",137,261
+38483,"Build / windows x86, py3.14, x64=1, bzlmod=0, build_jax=true, build_jaxlib=true",451,539
+38483,"Build jax artifact / jax, linux x86, py 3.12, clone main XLA=0",100,115
+38483,"Build wheel / jaxlib, linux arm64, py 3.14, clone main XLA=0",148,251
+38483,"Build wheel / jaxlib, linux x86, py 3.14, clone main XLA=0",129,239
+38483,"Build wheel / jaxlib, windows x86, py 3.14, clone main XLA=0",371,561
+38483,"Test / linux x86, py3.12, x64=0, bzlmod=0, build_jax=true, build_jaxlib=true",268,
+38483,"Test / linux x86, py3.12, x64=0, bzlmod=1, build_jax=true, build_jaxlib=true",278,
+38483,"Test / linux x86, py3.14, x64=1, bzlmod=0, build_jax=true, build_jaxlib=true",305,390
+68435,Downstream Compat,418,
+68435,Freethreading,695,
+68435,Linux-32-bit,1197,
+68435,Linux-Musl,877,
+68435,Locale: it_IT,1755,
+68435,Locale: zh_CN,1115,
+68435,Minimum Versions,1566,
+68435,Numpy Dev,1086,
+68435,PANDAS_FUTURE_INFER_STRING=0,2765,
+68435,PANDAS_FUTURE_PYTHON_SCALARS=1,2373,
+68435,Pyarrow Nightly,1354,
+68435,Pyodide build,1366,
+68435,Without PyArrow,1428,
+68435,macos-15 actions-311.yaml,1776,
+68435,macos-15 actions-312.yaml,2137,
+68435,macos-15 actions-313.yaml,980,
+68435,macos-15 actions-314.yaml,1893,
+68435,macos-15-intel actions-311.yaml,1894,
+68435,macos-15-intel actions-312.yaml,1943,
+68435,macos-15-intel actions-313.yaml,3227,
+68435,macos-15-intel actions-314.yaml,2316,
+68435,python-dev (macos-15),993,
+68435,python-dev (macos-15-intel),1526,
+68435,python-dev (ubuntu-24.04),565,
+68435,python-dev (windows-2025),733,
+68435,ubuntu-24.04 actions-311.yaml,2444,
+68435,ubuntu-24.04 actions-312.yaml,2717,
+68435,ubuntu-24.04 actions-313.yaml,2703,
+68435,ubuntu-24.04 actions-314.yaml,1653,
+68435,ubuntu-24.04-arm actions-311.yaml,1874,
+68435,ubuntu-24.04-arm actions-312.yaml,1902,
+68435,ubuntu-24.04-arm actions-313.yaml,1885,
+68435,ubuntu-24.04-arm actions-314.yaml,1325,
+68435,windows-2025 actions-311.yaml,2433,
+68435,windows-2025 actions-312.yaml,2420,
+68435,windows-2025 actions-313.yaml,2336,
+68435,windows-2025 actions-314.yaml,1504,

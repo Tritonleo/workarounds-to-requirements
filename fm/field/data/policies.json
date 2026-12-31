@@ -1,0 +1,291 @@
+{
+  "20223": {
+    "base": {
+      "classifiers": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "file": "pyproject.toml",
+      "file_hash": "211769d269be0f1d07ffbca0146a83947816a85776490332a1a9f0ff66fc22d6",
+      "numpy": [
+        "numpy>=2.0"
+      ],
+      "requires": ">=3.11",
+      "workflow_hash": "a1aa23b1a2669b82bbb58df4f1934537f35305477a3cd74c6dc678681c574e43",
+      "workflow_lines": [
+        [
+          111,
+          "linux: py311-test-oldestdeps-alldeps-cov-clocale"
+        ]
+      ]
+    },
+    "head": {
+      "classifiers": [
+        12,
+        13,
+        14
+      ],
+      "file": "pyproject.toml",
+      "file_hash": "f4197690ce335de327f029111790de68d579a7673a8fb492da408cd36cfdd719",
+      "numpy": [
+        "numpy>=2.0"
+      ],
+      "requires": ">=3.12",
+      "workflow_hash": "6a4a4cc65aa08478ca22aa593fe126e06da1a1e802eeecb4cb04be40b27c8791",
+      "workflow_lines": [
+        [
+          111,
+          "linux: py312-test-oldestdeps-alldeps-cov-clocale"
+        ]
+      ]
+    },
+    "merge": {
+      "classifiers": [
+        12,
+        13,
+        14
+      ],
+      "file": "pyproject.toml",
+      "file_hash": "f4197690ce335de327f029111790de68d579a7673a8fb492da408cd36cfdd719",
+      "numpy": [
+        "numpy>=2.0"
+      ],
+      "requires": ">=3.12",
+      "workflow_hash": "6a4a4cc65aa08478ca22aa593fe126e06da1a1e802eeecb4cb04be40b27c8791",
+      "workflow_lines": [
+        [
+          111,
+          "linux: py312-test-oldestdeps-alldeps-cov-clocale"
+        ]
+      ]
+    }
+  },
+  "38483": {
+    "base": {
+      "classifiers": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "file": "setup.py",
+      "file_hash": "60bc0999cba1260a6ad09a8742c1f54676984d835a783535373d5b14f306080a",
+      "numpy": [
+        "numpy>=2.0"
+      ],
+      "requires": ">=3.11",
+      "workflow_hash": "aa3079d88022cae30bcd1591c5f1026e3a9373a8cc3244d47b303cb1e895e134",
+      "workflow_lines": [
+        [
+          66,
+          "python: [\"3.11\", \"3.14\"]"
+        ]
+      ]
+    },
+    "head": {
+      "classifiers": [
+        12,
+        13,
+        14
+      ],
+      "file": "setup.py",
+      "file_hash": "e7b72057c1b0fbc50dda14151989170e40cb779fa14086a43726a19f2ac65335",
+      "numpy": [
+        "numpy>=2.0"
+      ],
+      "requires": ">=3.12",
+      "workflow_hash": "901d4224f7d555156ef1a53e9b8a267fc0af857799ee02675199454517dd2b41",
+      "workflow_lines": [
+        [
+          66,
+          "python: [\"3.12\", \"3.14\"]"
+        ]
+      ]
+    },
+    "merge": {
+      "classifiers": [
+        12,
+        13,
+        14
+      ],
+      "file": "setup.py",
+      "file_hash": "e7b72057c1b0fbc50dda14151989170e40cb779fa14086a43726a19f2ac65335",
+      "numpy": [
+        "numpy>=2.0"
+      ],
+      "requires": ">=3.12",
+      "workflow_hash": "901d4224f7d555156ef1a53e9b8a267fc0af857799ee02675199454517dd2b41",
+      "workflow_lines": [
+        [
+          66,
+          "python: [\"3.12\", \"3.14\"]"
+        ]
+      ]
+    }
+  },
+  "68435": {
+    "base": {
+      "classifiers": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "file": "pyproject.toml",
+      "file_hash": "bffae20a3f1cb167d3878f071ccd609738800c757d614e15d6a89fce524d7dd8",
+      "numpy": [
+        "numpy>=1.26.0; python_version < '3.14'",
+        "numpy>=2.3.3; python_version >= '3.14'"
+      ],
+      "requires": ">=3.11",
+      "workflow_hash": "f1b1fac288d7abf56e3612b58082aab80ff2d8e0ced639d9ec192d3125167bd7",
+      "workflow_lines": [
+        [
+          328,
+          "if: false"
+        ],
+        [
+          361,
+          "python-version: '3.15-dev'"
+        ]
+      ]
+    },
+    "head": {
+      "classifiers": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "file": "pyproject.toml",
+      "file_hash": "1082aa877fa2e0902249287086041d95bd814fd678347625a3d04f9f411bce5e",
+      "numpy": [
+        "numpy>=1.26.0; python_version < '3.14'",
+        "numpy>=2.3.3; python_version >= '3.14'"
+      ],
+      "requires": ">=3.11",
+      "workflow_hash": "db19ec3a3b4b993e50fd26201b86e44754cddcaaee886dcb9fa3b29cc46df164",
+      "workflow_lines": [
+        [
+          328,
+          "# if: false"
+        ],
+        [
+          361,
+          "python-version: '3.15-dev'"
+        ]
+      ]
+    },
+    "merge": {
+      "classifiers": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "file": "pyproject.toml",
+      "file_hash": "1082aa877fa2e0902249287086041d95bd814fd678347625a3d04f9f411bce5e",
+      "numpy": [
+        "numpy>=1.26.0; python_version < '3.14'",
+        "numpy>=2.3.3; python_version >= '3.14'"
+      ],
+      "requires": ">=3.11",
+      "workflow_hash": "db19ec3a3b4b993e50fd26201b86e44754cddcaaee886dcb9fa3b29cc46df164",
+      "workflow_lines": [
+        [
+          328,
+          "# if: false"
+        ],
+        [
+          361,
+          "python-version: '3.15-dev'"
+        ]
+      ]
+    }
+  },
+  "72320": {
+    "base": {
+      "classifiers": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "file": "pyproject.toml",
+      "file_hash": "45155dc752140810ebb4ac153373efc32a9e457f6a7ab51f3b2d03cf33cf78a7",
+      "numpy": [
+        "numpy>=2.0.2; python_version < '3.14'",
+        "numpy>=2.3.3; python_version >= '3.14'"
+      ],
+      "requires": ">=3.11",
+      "workflow_hash": "84085e8f4e6c323ba1dc64866599cb8afd98d7f0665052425a2873014ef24603",
+      "workflow_lines": [
+        [
+          35,
+          "environment: [py311, py312, py313, py314, py315]"
+        ],
+        [
+          218,
+          "environment: [py311, py312, py313, py314, py315]"
+        ]
+      ]
+    },
+    "head": {
+      "classifiers": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "file": "pyproject.toml",
+      "file_hash": "3cf0e0cf66a9ca56cf6bb3e3a37d4e8e3e9005e525723ec7f917693afefda300",
+      "numpy": [
+        "numpy>=2.0.2; python_version < '3.14'",
+        "numpy>=2.3.3; python_version >= '3.14'"
+      ],
+      "requires": ">=3.12",
+      "workflow_hash": "f8a822244300a6e9eb28e9cb6152841eb37ac32aed90e978743cc364feaebccb",
+      "workflow_lines": [
+        [
+          35,
+          "environment: [py312, py313, py314, py315]"
+        ],
+        [
+          218,
+          "environment: [py312, py313, py314, py315]"
+        ]
+      ]
+    },
+    "merge": {
+      "classifiers": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "file": "pyproject.toml",
+      "file_hash": "3cf0e0cf66a9ca56cf6bb3e3a37d4e8e3e9005e525723ec7f917693afefda300",
+      "numpy": [
+        "numpy>=2.0.2; python_version < '3.14'",
+        "numpy>=2.3.3; python_version >= '3.14'"
+      ],
+      "requires": ">=3.12",
+      "workflow_hash": "f8a822244300a6e9eb28e9cb6152841eb37ac32aed90e978743cc364feaebccb",
+      "workflow_lines": [
+        [
+          35,
+          "environment: [py312, py313, py314, py315]"
+        ],
+        [
+          218,
+          "environment: [py312, py313, py314, py315]"
+        ]
+      ]
+    }
+  }
+}
