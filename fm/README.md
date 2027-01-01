@@ -1,5 +1,7 @@
 # FM 2027　需求晚确认时，哪些兼容性测试必须留下？
 
+**FM 第九轮**　[多问用户一次，够不够？](slack/README.md) · [两个门槛与近似保证](slack/THEORY.md) · [Lean 证明](slack/proof/Audit.lean) · [创新性与查重](slack/PRIOR.md)
+
 **FM 第八轮**　[为了少问用户，究竟要多测多少？](info-bound/README.md) · [联合下界与任意成本曲线](info-bound/THEORY.md) · [Lean 证明](info-bound/proof/Audit.lean) · [查重与定位](info-bound/PRIOR.md)
 
 **FM 第七轮**　[什么时候先测试，什么时候问用户？](replay-lab/README.md) · [七个真实 PR](replay-lab/CASES.md) · [算法与适用范围](replay-lab/DESIGN.md) · [逐步回放](replay-lab/results/paths.csv)

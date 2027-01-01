@@ -1,0 +1,202 @@
+case,price,stage,tail,slack,result,asks,tests,fee,extra_t,extra_q,path
+1663,unit,base,0,0,0,0,2,2,1,0,T:found=1 T:single=0
+1663,unit,early,0,0,0,0,2,2,1,0,T:found=1 T:single=0
+1663,unit,final,0,0,1,1,3,3,0,0,T:found=1 T:single=1 T:multiple=1 Q:message_instead_of_attribute=1
+1663,unit,base,1,0,0,0,2,2,1,0,T:found=1 T:single=0
+1663,unit,early,1,0,0,0,2,2,1,0,T:found=1 T:single=0
+1663,unit,final,1,0,1,1,3,3,0,0,T:found=1 T:single=1 T:multiple=1 Q:message_instead_of_attribute=1
+1663,unit,base,2,0,0,0,2,2,1,0,T:found=1 T:single=0
+1663,unit,early,2,0,0,0,2,2,1,0,T:found=1 T:single=0
+1663,unit,final,2,0,1,1,3,3,0,0,T:found=1 T:single=1 T:multiple=1 Q:message_instead_of_attribute=1
+1663,unit,base,3,0,0,0,2,2,1,0,T:found=1 T:single=0
+1663,unit,early,3,0,0,0,2,2,1,0,T:found=1 T:single=0
+1663,unit,final,3,0,1,1,3,3,0,0,T:found=1 T:single=1 T:multiple=1 Q:message_instead_of_attribute=1
+1663,early_ns,base,0,0,0,0,1,3995,0,0,T:single=0
+1663,early_ns,early,0,0,0,0,1,3995,0,0,T:single=0
+1663,early_ns,final,0,0,1,1,3,26841,0,0,T:single=1 T:multiple=1 T:found=1 Q:message_instead_of_attribute=1
+1663,early_ns,base,1,0,0,0,1,3995,0,0,T:single=0
+1663,early_ns,early,1,0,0,0,1,3995,0,0,T:single=0
+1663,early_ns,final,1,0,1,1,3,26841,0,0,T:single=1 T:multiple=1 T:found=1 Q:message_instead_of_attribute=1
+1663,early_ns,base,2,0,0,0,1,3995,0,0,T:single=0
+1663,early_ns,early,2,0,0,0,1,3995,0,0,T:single=0
+1663,early_ns,final,2,0,1,1,3,26841,0,0,T:single=1 T:multiple=1 T:found=1 Q:message_instead_of_attribute=1
+1663,early_ns,base,3,0,0,0,1,3995,0,0,T:single=0
+1663,early_ns,early,3,0,0,0,1,3995,0,0,T:single=0
+1663,early_ns,final,3,0,1,1,3,26841,0,0,T:single=1 T:multiple=1 T:found=1 Q:message_instead_of_attribute=1
+1105,unit,base,0,0,0,0,1,1,0,0,T:write_space=0
+1105,unit,early,0,0,0,0,2,2,1,0,T:write_space=1 T:write_tab=0
+1105,unit,final,0,0,0,0,2,2,1,0,T:write_space=1 T:write_tab=0
+1105,unit,base,1,0,0,0,1,1,0,0,T:write_space=0
+1105,unit,early,1,0,0,0,2,2,1,0,T:write_space=1 T:write_tab=0
+1105,unit,final,1,0,0,0,2,2,1,0,T:write_space=1 T:write_tab=0
+1105,unit,base,2,0,0,0,1,1,0,0,T:write_space=0
+1105,unit,early,2,0,0,0,2,2,1,0,T:write_space=1 T:write_tab=0
+1105,unit,final,2,0,0,0,2,2,1,0,T:write_space=1 T:write_tab=0
+1105,unit,base,3,0,0,0,1,1,0,0,T:write_space=0
+1105,unit,early,3,0,0,0,2,2,1,0,T:write_space=1 T:write_tab=0
+1105,unit,final,3,0,0,0,2,2,1,0,T:write_space=1 T:write_tab=0
+1105,unit,base,4,0,0,0,1,1,0,0,T:write_space=0
+1105,unit,early,4,0,0,0,2,2,1,0,T:write_space=1 T:write_tab=0
+1105,unit,final,4,0,0,0,2,2,1,0,T:write_space=1 T:write_tab=0
+1105,early_ns,base,0,0,0,0,3,48471,37856,0,T:read_tab=0 T:read_space=0 T:write_space=0
+1105,early_ns,early,0,0,0,0,4,81038,70423,0,T:read_tab=0 T:read_space=0 T:write_space=1 T:write_tab=0
+1105,early_ns,final,0,0,0,0,4,81038,48471,0,T:read_tab=1 T:read_space=1 T:write_space=1 T:write_tab=0
+1105,early_ns,base,1,0,0,0,3,48471,37856,0,T:read_tab=0 T:read_space=0 T:write_space=0
+1105,early_ns,early,1,0,0,0,4,81038,70423,0,T:read_tab=0 T:read_space=0 T:write_space=1 T:write_tab=0
+1105,early_ns,final,1,0,0,0,4,81038,48471,0,T:read_tab=1 T:read_space=1 T:write_space=1 T:write_tab=0
+1105,early_ns,base,2,0,0,0,3,48471,37856,0,T:read_tab=0 T:read_space=0 T:write_space=0
+1105,early_ns,early,2,0,0,0,4,81038,70423,0,T:read_tab=0 T:read_space=0 T:write_space=1 T:write_tab=0
+1105,early_ns,final,2,0,0,0,4,81038,48471,0,T:read_tab=1 T:read_space=1 T:write_space=1 T:write_tab=0
+1105,early_ns,base,4,0,0,0,1,26863,16248,0,T:write_space=0
+1105,early_ns,early,4,0,0,0,2,59430,48815,0,T:write_space=1 T:write_tab=0
+1105,early_ns,final,4,0,0,0,2,59430,26863,0,T:write_space=1 T:write_tab=0
+1173,unit,base,0,1,0,0,1,1,0,0,T:ordered=0
+1173,unit,early,0,1,0,1,4,4,3,0,T:ordered=1 T:fallback=1 T:empty=0 T:null=0 Q:skip_empty=1
+1173,unit,final,0,1,1,0,4,4,0,0,T:ordered=1 T:fallback=1 T:empty=1 T:null=1
+1173,unit,base,1,1,0,0,1,1,0,0,T:ordered=0
+1173,unit,early,1,1,0,1,3,3,2,0,T:ordered=1 T:fallback=1 T:empty=0 Q:skip_empty=1
+1173,unit,final,1,1,1,1,4,4,0,1,T:ordered=1 T:fallback=1 T:empty=1 Q:skip_none=1 T:null=1
+1173,unit,base,2,1,0,0,1,1,0,0,T:ordered=0
+1173,unit,early,2,1,0,1,3,3,2,0,T:ordered=1 T:fallback=1 Q:skip_empty=1 T:empty=0
+1173,unit,final,2,1,1,1,4,4,0,1,T:ordered=1 T:fallback=1 Q:skip_empty=1 T:empty=1 T:null=1
+1173,unit,base,3,1,0,0,1,1,0,0,T:ordered=0
+1173,unit,early,3,1,0,1,3,3,2,0,T:ordered=1 T:fallback=1 Q:skip_empty=1 T:empty=0
+1173,unit,final,3,1,1,1,4,4,0,1,T:ordered=1 T:fallback=1 Q:skip_empty=1 T:empty=1 T:null=1
+1173,unit,base,4,1,0,0,1,1,0,0,T:ordered=0
+1173,unit,early,4,1,0,1,3,3,2,0,T:ordered=1 T:fallback=1 Q:skip_empty=1 T:empty=0
+1173,unit,final,4,1,1,1,4,4,0,1,T:ordered=1 T:fallback=1 Q:skip_empty=1 T:empty=1 T:null=1
+1173,early_ns,base,0,1,0,0,1,20527,0,0,T:ordered=0
+1173,early_ns,early,0,1,0,1,4,85412,64111,0,T:ordered=1 T:empty=0 T:fallback=1 T:null=0 Q:skip_empty=1
+1173,early_ns,final,0,1,1,0,4,85412,0,0,T:ordered=1 T:empty=1 T:fallback=1 T:null=1
+1173,early_ns,base,1,1,0,0,1,20527,0,0,T:ordered=0
+1173,early_ns,early,1,1,0,1,3,63198,41897,0,T:ordered=1 T:empty=0 T:fallback=1 Q:skip_empty=1
+1173,early_ns,final,1,1,1,1,4,85412,0,1,T:ordered=1 T:empty=1 T:fallback=1 Q:skip_none=1 T:null=1
+1173,early_ns,base,2,1,0,0,1,20527,0,0,T:ordered=0
+1173,early_ns,early,2,1,0,1,2,41828,20527,0,T:ordered=1 T:empty=0 Q:skip_empty=1
+1173,early_ns,final,2,1,1,1,4,85412,0,1,T:ordered=1 T:empty=1 T:fallback=1 Q:skip_none=1 T:null=1
+1173,early_ns,base,3,1,0,0,1,20527,0,0,T:ordered=0
+1173,early_ns,early,3,1,0,1,2,41828,20527,0,T:ordered=1 Q:skip_empty=1 T:empty=0
+1173,early_ns,final,3,1,1,1,4,85412,0,1,T:ordered=1 Q:skip_empty=1 T:empty=1 T:fallback=1 T:null=1
+1173,early_ns,base,4,1,0,0,1,20527,0,0,T:ordered=0
+1173,early_ns,early,4,1,0,1,2,41828,20527,0,T:ordered=1 Q:skip_empty=1 T:empty=0
+1173,early_ns,final,4,1,1,1,4,85412,0,1,T:ordered=1 Q:skip_empty=1 T:empty=1 T:fallback=1 T:null=1
+855,unit,base,0,0,0,1,4,4,3,0,T:negative=1 T:short=1 T:strict=0 T:weighted=0 Q:require_strict=1
+855,unit,early,0,0,0,1,4,4,3,0,T:negative=1 T:short=1 T:strict=0 T:weighted=0 Q:require_strict=1
+855,unit,final,0,0,1,0,4,4,0,0,T:negative=1 T:short=1 T:strict=1 T:weighted=1
+855,unit,base,1,0,0,1,3,3,2,0,T:negative=1 T:short=1 T:strict=0 Q:require_strict=1
+855,unit,early,1,0,0,1,3,3,2,0,T:negative=1 T:short=1 T:strict=0 Q:require_strict=1
+855,unit,final,1,0,1,0,4,4,0,0,T:negative=1 T:short=1 T:strict=1 T:weighted=1
+855,unit,base,2,0,0,1,3,3,2,0,T:negative=1 T:short=1 T:strict=0 Q:require_strict=1
+855,unit,early,2,0,0,1,3,3,2,0,T:negative=1 T:short=1 T:strict=0 Q:require_strict=1
+855,unit,final,2,0,1,0,4,4,0,0,T:negative=1 T:short=1 T:strict=1 T:weighted=1
+855,unit,base,3,0,0,1,3,3,2,0,T:negative=1 T:short=1 T:strict=0 Q:require_strict=1
+855,unit,early,3,0,0,1,3,3,2,0,T:negative=1 T:short=1 T:strict=0 Q:require_strict=1
+855,unit,final,3,0,1,0,4,4,0,0,T:negative=1 T:short=1 T:strict=1 T:weighted=1
+855,unit,base,4,0,0,1,3,3,2,0,T:negative=1 T:short=1 T:strict=0 Q:require_strict=1
+855,unit,early,4,0,0,1,3,3,2,0,T:negative=1 T:short=1 T:strict=0 Q:require_strict=1
+855,unit,final,4,0,1,0,4,4,0,0,T:negative=1 T:short=1 T:strict=1 T:weighted=1
+855,early_ns,base,0,0,0,1,4,19845,15083,0,T:negative=1 T:strict=0 T:weighted=0 T:short=1 Q:require_strict=1
+855,early_ns,early,0,0,0,1,4,19845,15083,0,T:negative=1 T:strict=0 T:weighted=0 T:short=1 Q:require_strict=1
+855,early_ns,final,0,0,1,0,4,19845,0,0,T:negative=1 T:strict=1 T:weighted=1 T:short=1
+855,early_ns,base,1,0,0,1,4,19845,15083,0,T:negative=1 T:strict=0 T:weighted=0 T:short=1 Q:require_strict=1
+855,early_ns,early,1,0,0,1,4,19845,15083,0,T:negative=1 T:strict=0 T:weighted=0 T:short=1 Q:require_strict=1
+855,early_ns,final,1,0,1,0,4,19845,0,0,T:negative=1 T:strict=1 T:weighted=1 T:short=1
+855,early_ns,base,2,0,0,1,3,15047,10285,0,T:negative=1 T:strict=0 T:short=1 Q:require_strict=1
+855,early_ns,early,2,0,0,1,3,15047,10285,0,T:negative=1 T:strict=0 T:short=1 Q:require_strict=1
+855,early_ns,final,2,0,1,0,4,19845,0,0,T:negative=1 T:strict=1 T:short=1 T:weighted=1
+855,early_ns,base,3,0,0,1,3,15047,10285,0,T:negative=1 T:short=1 T:strict=0 Q:require_strict=1
+855,early_ns,early,3,0,0,1,3,15047,10285,0,T:negative=1 T:short=1 T:strict=0 Q:require_strict=1
+855,early_ns,final,3,0,1,0,4,19845,0,0,T:negative=1 T:short=1 T:strict=1 T:weighted=1
+855,early_ns,base,4,0,0,1,3,15047,10285,0,T:negative=1 T:short=1 T:strict=0 Q:require_strict=1
+855,early_ns,early,4,0,0,1,3,15047,10285,0,T:negative=1 T:short=1 T:strict=0 Q:require_strict=1
+855,early_ns,final,4,0,1,0,4,19845,0,0,T:negative=1 T:short=1 T:strict=1 T:weighted=1
+1040,unit,base,0,1,0,0,2,2,1,0,T:median=1 T:rolling=0
+1040,unit,early,0,1,0,1,5,5,4,0,T:median=1 T:rolling=1 T:zero=0 T:iterable=1 T:data=0 Q:reject_nonpositive=1
+1040,unit,final,0,1,1,1,5,5,1,0,T:median=1 T:rolling=1 T:zero=1 T:iterable=1 T:data=0 Q:keep_iterable_instead_of_data=1
+1040,unit,base,1,1,0,0,2,2,1,0,T:median=1 T:rolling=0
+1040,unit,early,1,1,0,1,4,4,3,0,T:median=1 T:rolling=1 T:zero=0 T:iterable=1 Q:reject_nonpositive=1
+1040,unit,final,1,1,1,1,4,4,0,0,T:median=1 T:rolling=1 T:zero=1 T:iterable=1 Q:keep_iterable_instead_of_data=1
+1040,unit,base,2,1,0,0,2,2,1,0,T:median=1 T:rolling=0
+1040,unit,early,2,1,0,2,4,4,3,1,T:median=1 T:rolling=1 T:zero=0 Q:keep_iterable_instead_of_data=1 T:iterable=1 Q:reject_nonpositive=1
+1040,unit,final,2,1,1,1,4,4,0,0,T:median=1 T:rolling=1 T:zero=1 Q:keep_iterable_instead_of_data=1 T:iterable=1
+1040,unit,base,4,1,0,0,2,2,1,0,T:median=1 T:rolling=0
+1040,unit,early,4,1,0,2,4,4,3,1,T:median=1 T:rolling=1 Q:keep_iterable_instead_of_data=1 T:iterable=1 T:zero=0 Q:reject_nonpositive=1
+1040,unit,final,4,1,1,1,4,4,0,0,T:median=1 T:rolling=1 Q:keep_iterable_instead_of_data=1 T:iterable=1 T:zero=1
+1040,unit,base,5,1,0,0,2,2,1,0,T:median=1 T:rolling=0
+1040,unit,early,5,1,0,2,4,4,3,1,T:median=1 T:rolling=1 Q:keep_iterable_instead_of_data=1 T:iterable=1 T:zero=0 Q:reject_nonpositive=1
+1040,unit,final,5,1,1,1,4,4,0,0,T:median=1 T:rolling=1 Q:keep_iterable_instead_of_data=1 T:iterable=1 T:zero=1
+1040,early_ns,base,0,1,0,0,4,5086,3648,0,T:data=0 T:median=1 T:iterable=1 T:rolling=0
+1040,early_ns,early,0,1,0,1,5,6827,5086,0,T:data=0 T:median=1 T:iterable=1 T:rolling=1 T:zero=0 Q:reject_nonpositive=1
+1040,early_ns,final,0,1,1,1,5,6827,905,0,T:data=0 T:median=1 T:iterable=1 T:rolling=1 T:zero=1 Q:keep_iterable_instead_of_data=1
+1040,early_ns,base,1,1,0,0,4,5086,3648,0,T:data=0 T:median=1 T:iterable=1 T:rolling=0
+1040,early_ns,early,1,1,0,2,5,6827,5086,1,T:data=0 T:median=1 T:iterable=1 T:rolling=1 Q:keep_iterable_instead_of_data=1 Q:reject_nonpositive=1 T:zero=0
+1040,early_ns,final,1,1,1,2,5,6827,905,1,T:data=0 T:median=1 T:iterable=1 T:rolling=1 Q:keep_iterable_instead_of_data=1 Q:reject_nonpositive=1 T:zero=1
+1040,early_ns,base,2,1,0,1,4,5086,3648,1,T:data=0 T:median=1 T:iterable=1 Q:keep_iterable_instead_of_data=1 T:rolling=0
+1040,early_ns,early,2,1,0,2,5,6827,5086,1,T:data=0 T:median=1 T:iterable=1 Q:keep_iterable_instead_of_data=1 T:rolling=1 Q:reject_nonpositive=1 T:zero=0
+1040,early_ns,final,2,1,1,2,5,6827,905,1,T:data=0 T:median=1 T:iterable=1 Q:keep_iterable_instead_of_data=1 T:rolling=1 Q:reject_nonpositive=1 T:zero=1
+1040,early_ns,base,4,1,0,1,4,5086,3648,1,T:data=0 Q:keep_iterable_instead_of_data=1 T:median=1 T:iterable=1 T:rolling=0
+1040,early_ns,early,4,1,0,2,5,6827,5086,1,T:data=0 Q:keep_iterable_instead_of_data=1 T:median=1 T:iterable=1 T:rolling=1 Q:reject_nonpositive=1 T:zero=0
+1040,early_ns,final,4,1,1,2,5,6827,905,1,T:data=0 Q:keep_iterable_instead_of_data=1 T:median=1 T:iterable=1 T:rolling=1 Q:reject_nonpositive=1 T:zero=1
+1040,early_ns,base,5,1,0,1,3,4181,2743,1,Q:keep_iterable_instead_of_data=1 T:median=1 T:iterable=1 T:rolling=0
+1040,early_ns,early,5,1,0,2,4,5922,4181,1,Q:keep_iterable_instead_of_data=1 T:median=1 T:iterable=1 T:rolling=1 T:zero=0 Q:reject_nonpositive=1
+1040,early_ns,final,5,1,1,1,4,5922,0,0,Q:keep_iterable_instead_of_data=1 T:median=1 T:iterable=1 T:rolling=1 T:zero=1
+1417,unit,base,0,0,0,0,1,1,0,0,T:generator=0
+1417,unit,early,0,0,0,1,4,4,3,0,T:generator=1 T:list=1 T:map=0 T:iterator=0 Q:support_other_iterators=1
+1417,unit,final,0,0,1,0,4,4,0,0,T:generator=1 T:list=1 T:map=1 T:iterator=1
+1417,unit,base,1,0,0,0,1,1,0,0,T:generator=0
+1417,unit,early,1,0,0,1,3,3,2,0,T:generator=1 T:list=1 T:map=0 Q:support_other_iterators=1
+1417,unit,final,1,0,1,0,4,4,0,0,T:generator=1 T:list=1 T:map=1 T:iterator=1
+1417,unit,base,2,0,0,0,1,1,0,0,T:generator=0
+1417,unit,early,2,0,0,1,3,3,2,0,T:generator=1 T:list=1 T:map=0 Q:support_other_iterators=1
+1417,unit,final,2,0,1,0,4,4,0,0,T:generator=1 T:list=1 T:map=1 T:iterator=1
+1417,unit,base,3,0,0,0,1,1,0,0,T:generator=0
+1417,unit,early,3,0,0,1,3,3,2,0,T:generator=1 T:list=1 T:map=0 Q:support_other_iterators=1
+1417,unit,final,3,0,1,0,4,4,0,0,T:generator=1 T:list=1 T:map=1 T:iterator=1
+1417,unit,base,4,0,0,0,1,1,0,0,T:generator=0
+1417,unit,early,4,0,0,1,3,3,2,0,T:generator=1 T:list=1 T:map=0 Q:support_other_iterators=1
+1417,unit,final,4,0,1,0,4,4,0,0,T:generator=1 T:list=1 T:map=1 T:iterator=1
+1417,early_ns,base,0,0,0,0,4,911401,700570,0,T:map=0 T:iterator=0 T:list=1 T:generator=0
+1417,early_ns,early,0,0,0,1,4,911401,700570,0,T:map=0 T:iterator=0 T:list=1 T:generator=1 Q:support_other_iterators=1
+1417,early_ns,final,0,0,1,0,4,911401,0,0,T:map=1 T:iterator=1 T:list=1 T:generator=1
+1417,early_ns,base,1,0,0,0,4,911401,700570,0,T:map=0 T:iterator=0 T:list=1 T:generator=0
+1417,early_ns,early,1,0,0,1,4,911401,700570,0,T:map=0 T:iterator=0 T:list=1 T:generator=1 Q:support_other_iterators=1
+1417,early_ns,final,1,0,1,0,4,911401,0,0,T:map=1 T:iterator=1 T:list=1 T:generator=1
+1417,early_ns,base,2,0,0,0,4,911401,700570,0,T:map=0 T:iterator=0 T:list=1 T:generator=0
+1417,early_ns,early,2,0,0,1,4,911401,700570,0,T:map=0 T:iterator=0 T:list=1 T:generator=1 Q:support_other_iterators=1
+1417,early_ns,final,2,0,1,0,4,911401,0,0,T:map=1 T:iterator=1 T:list=1 T:generator=1
+1417,early_ns,base,3,0,0,0,3,685309,474478,0,T:map=0 T:list=1 T:generator=0
+1417,early_ns,early,3,0,0,1,3,685309,474478,0,T:map=0 T:list=1 T:generator=1 Q:support_other_iterators=1
+1417,early_ns,final,3,0,1,0,4,911401,0,0,T:map=1 T:list=1 T:generator=1 T:iterator=1
+1417,early_ns,base,4,0,0,0,2,474478,263647,0,T:list=1 T:generator=0
+1417,early_ns,early,4,0,0,1,3,685309,474478,0,T:list=1 T:generator=1 T:map=0 Q:support_other_iterators=1
+1417,early_ns,final,4,0,1,0,4,911401,0,0,T:list=1 T:generator=1 T:map=1 T:iterator=1
+1457,unit,base,0,1,0,0,1,1,0,0,T:explicit=0
+1457,unit,early,0,1,1,2,4,4,1,0,T:explicit=1 T:inherited=1 T:force=1 T:legacy=0 Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1
+1457,unit,final,0,1,1,2,4,4,1,0,T:explicit=1 T:inherited=1 T:force=1 T:legacy=0 Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1
+1457,unit,base,1,1,0,0,1,1,0,0,T:explicit=0
+1457,unit,early,1,1,1,2,4,4,1,0,T:explicit=1 T:inherited=1 T:force=1 T:legacy=0 Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1
+1457,unit,final,1,1,1,2,4,4,1,0,T:explicit=1 T:inherited=1 T:force=1 T:legacy=0 Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1
+1457,unit,base,2,1,0,0,1,1,0,0,T:explicit=0
+1457,unit,early,2,1,1,2,4,4,1,0,T:explicit=1 T:inherited=1 T:force=1 T:legacy=0 Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1
+1457,unit,final,2,1,1,2,4,4,1,0,T:explicit=1 T:inherited=1 T:force=1 T:legacy=0 Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1
+1457,unit,base,3,1,0,0,1,1,0,0,T:explicit=0
+1457,unit,early,3,1,1,2,4,4,1,0,T:explicit=1 T:inherited=1 T:force=1 T:legacy=0 Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1
+1457,unit,final,3,1,1,2,4,4,1,0,T:explicit=1 T:inherited=1 T:force=1 T:legacy=0 Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1
+1457,unit,base,4,1,0,0,1,1,0,0,T:explicit=0
+1457,unit,early,4,1,1,2,4,4,1,0,T:explicit=1 T:inherited=1 T:force=1 T:legacy=0 Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1
+1457,unit,final,4,1,1,2,4,4,1,0,T:explicit=1 T:inherited=1 T:force=1 T:legacy=0 Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1
+1457,early_ns,base,0,1,0,0,1,262754,0,0,T:explicit=0
+1457,early_ns,early,0,1,1,2,4,1838506,368160,0,T:explicit=1 T:legacy=0 T:inherited=1 T:force=1 Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1
+1457,early_ns,final,0,1,1,2,4,1838506,368160,0,T:explicit=1 T:legacy=0 T:inherited=1 T:force=1 Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1
+1457,early_ns,base,1,1,0,0,1,262754,0,0,T:explicit=0
+1457,early_ns,early,1,1,1,2,4,1838506,368160,0,T:explicit=1 T:legacy=0 T:inherited=1 Q:hypothesis_waives_legacy=1 T:force=1 Q:airflow_waives_legacy=1
+1457,early_ns,final,1,1,1,2,4,1838506,368160,0,T:explicit=1 T:legacy=0 T:inherited=1 Q:hypothesis_waives_legacy=1 T:force=1 Q:airflow_waives_legacy=1
+1457,early_ns,base,2,1,0,0,1,262754,0,0,T:explicit=0
+1457,early_ns,early,2,1,1,2,4,1838506,368160,0,T:explicit=1 T:legacy=0 Q:hypothesis_waives_legacy=1 T:inherited=1 T:force=1 Q:airflow_waives_legacy=1
+1457,early_ns,final,2,1,1,2,4,1838506,368160,0,T:explicit=1 T:legacy=0 Q:hypothesis_waives_legacy=1 T:inherited=1 T:force=1 Q:airflow_waives_legacy=1
+1457,early_ns,base,3,1,0,0,1,262754,0,0,T:explicit=0
+1457,early_ns,early,3,1,1,2,4,1838506,368160,0,T:explicit=1 Q:hypothesis_waives_legacy=1 T:inherited=1 T:force=1 T:legacy=0 Q:airflow_waives_legacy=1
+1457,early_ns,final,3,1,1,2,4,1838506,368160,0,T:explicit=1 Q:hypothesis_waives_legacy=1 T:inherited=1 T:force=1 T:legacy=0 Q:airflow_waives_legacy=1
+1457,early_ns,base,4,1,0,0,1,262754,0,0,T:explicit=0
+1457,early_ns,early,4,1,1,2,4,1838506,368160,0,T:explicit=1 Q:hypothesis_waives_legacy=1 T:inherited=1 T:force=1 T:legacy=0 Q:airflow_waives_legacy=1
+1457,early_ns,final,4,1,1,2,4,1838506,368160,0,T:explicit=1 Q:hypothesis_waives_legacy=1 T:inherited=1 T:force=1 T:legacy=0 Q:airflow_waives_legacy=1
