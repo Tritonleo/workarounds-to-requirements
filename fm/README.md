@@ -1,5 +1,7 @@
 # FM 2027　需求晚确认时，哪些兼容性测试必须留下？
 
+**FM 第六轮**　[多次询问能省多少验证成本？](multi/README.md) · [任意询问次数的紧上界](multi/THEORY.md) · [Lean 证明](multi/proof/) · [反例与创新性](multi/PRIOR.md)
+
 **FM 第五轮**　[一次需求澄清应该何时问？](chain/README.md) · [任意长度和价格下的充要条件与紧界](chain/THEORY.md) · [Lean 证明](chain/proof/) · [反例与创新性](chain/PRIOR.md)
 
 **FM 第四轮**　[允许付费补测后，什么时候值得提前验证？](recourse/README.md) · [临界条件与最优策略](recourse/THEORY.md) · [七行反例的 Lean 证明](recourse/proof/Bridge.lean) · [创新性与适用范围](recourse/PRIOR.md)

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" viewBox="0 0 900 400" role="img">
+<title>增加询问次数与交错验证收益</title>
+<desc>最坏费用比上界随询问次数增长。固定十九行例子在两次询问达到峰值，固定七十一行例子在三次询问达到峰值，之后都回落到一。</desc>
+<rect width="900" height="400" fill="#F7F9FB" rx="12"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#17293B">
+<text x="34" y="39" font-weight="bold" font-size="20">最坏费用比　先问完再测 ÷ 交错验证</text>
+<text x="480" y="39" font-size="17" fill="#854700">上界  q + 1</text>
+<text x="617" y="39" font-size="17" fill="#5F48BB">固定 71 行</text>
+<text x="754" y="39" font-size="17" fill="#007969">固定 19 行</text>
+<path d="M66 334H836" stroke="#CCD6DE"/>
+<text x="45" y="340" font-size="16" text-anchor="middle">1</text>
+<text x="80" y="360" font-size="16" text-anchor="middle">0</text>
+<path d="M66 291H836" stroke="#CCD6DE"/>
+<text x="45" y="297" font-size="16" text-anchor="middle">2</text>
+<text x="204" y="360" font-size="16" text-anchor="middle">1</text>
+<path d="M66 248H836" stroke="#CCD6DE"/>
+<text x="45" y="254" font-size="16" text-anchor="middle">3</text>
+<text x="328" y="360" font-size="16" text-anchor="middle">2</text>
+<path d="M66 205H836" stroke="#CCD6DE"/>
+<text x="45" y="211" font-size="16" text-anchor="middle">4</text>
+<text x="452" y="360" font-size="16" text-anchor="middle">3</text>
+<path d="M66 162H836" stroke="#CCD6DE"/>
+<text x="45" y="168" font-size="16" text-anchor="middle">5</text>
+<text x="576" y="360" font-size="16" text-anchor="middle">4</text>
+<path d="M66 119H836" stroke="#CCD6DE"/>
+<text x="45" y="125" font-size="16" text-anchor="middle">6</text>
+<text x="700" y="360" font-size="16" text-anchor="middle">5</text>
+<path d="M66 76H836" stroke="#CCD6DE"/>
+<text x="45" y="82" font-size="16" text-anchor="middle">7</text>
+<text x="824" y="360" font-size="16" text-anchor="middle">6</text>
+<polyline points="80,334.00 204,291.00 328,248.00 452,205.00 576,162.00 700,119.00 824,76.00" fill="none" stroke="#854700" stroke-width="3.5" stroke-dasharray="9 6"/>
+<circle cx="80" cy="334.00" r="8" fill="#854700" stroke="#fff" stroke-width="1"/>
+<circle cx="204" cy="291.00" r="8" fill="#854700" stroke="#fff" stroke-width="1"/>
+<circle cx="328" cy="248.00" r="8" fill="#854700" stroke="#fff" stroke-width="1"/>
+<circle cx="452" cy="205.00" r="8" fill="#854700" stroke="#fff" stroke-width="1"/>
+<circle cx="576" cy="162.00" r="8" fill="#854700" stroke="#fff" stroke-width="1"/>
+<circle cx="700" cy="119.00" r="8" fill="#854700" stroke="#fff" stroke-width="1"/>
+<circle cx="824" cy="76.00" r="8" fill="#854700" stroke="#fff" stroke-width="1"/>
+<polyline points="80,334.00 204,319.67 328,291.00 452,205.00 576,248.00 700,291.00 824,334.00" fill="none" stroke="#5F48BB" stroke-width="3.5" />
+<circle cx="80" cy="334.00" r="6" fill="#5F48BB" stroke="#fff" stroke-width="1"/>
+<circle cx="204" cy="319.67" r="6" fill="#5F48BB" stroke="#fff" stroke-width="1"/>
+<circle cx="328" cy="291.00" r="6" fill="#5F48BB" stroke="#fff" stroke-width="1"/>
+<circle cx="452" cy="205.00" r="6" fill="#5F48BB" stroke="#fff" stroke-width="1"/>
+<circle cx="576" cy="248.00" r="6" fill="#5F48BB" stroke="#fff" stroke-width="1"/>
+<circle cx="700" cy="291.00" r="6" fill="#5F48BB" stroke="#fff" stroke-width="1"/>
+<circle cx="824" cy="334.00" r="6" fill="#5F48BB" stroke="#fff" stroke-width="1"/>
+<polyline points="80,334.00 204,312.50 328,248.00 452,291.00 576,334.00 700,334.00 824,334.00" fill="none" stroke="#007969" stroke-width="3.5" />
+<circle cx="80" cy="334.00" r="4" fill="#007969" stroke="#fff" stroke-width="1"/>
+<circle cx="204" cy="312.50" r="4" fill="#007969" stroke="#fff" stroke-width="1"/>
+<circle cx="328" cy="248.00" r="4" fill="#007969" stroke="#fff" stroke-width="1"/>
+<circle cx="452" cy="291.00" r="4" fill="#007969" stroke="#fff" stroke-width="1"/>
+<circle cx="576" cy="334.00" r="4" fill="#007969" stroke="#fff" stroke-width="1"/>
+<circle cx="700" cy="334.00" r="4" fill="#007969" stroke="#fff" stroke-width="1"/>
+<circle cx="824" cy="334.00" r="4" fill="#007969" stroke="#fff" stroke-width="1"/>
+<text x="452" y="388" text-anchor="middle" font-size="17">每条路径最多允许的询问次数 q</text>
+</g></svg>

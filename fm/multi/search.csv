@@ -1,0 +1,13 @@
+query,url,returned
+binary search limited adaptivity rounds ordered search comparisons,https://api.crossref.org/works?query.title=binary+search+limited+adaptivity+rounds+ordered+search+comparisons&rows=70&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title,70
+round complexity searching sorted array adaptive queries,https://api.crossref.org/works?query.title=round+complexity+searching+sorted+array+adaptive+queries&rows=70&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title,70
+adaptivity gap decision trees multiple rounds queries worst case,https://api.crossref.org/works?query.title=adaptivity+gap+decision+trees+multiple+rounds+queries+worst+case&rows=70&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title,70
+parallel ordered search in rounds sorting searching,https://api.crossref.org/works?query.title=parallel+ordered+search+in+rounds+sorting+searching&rows=70&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title,70
+bounded rounds search sorted array parallel comparisons,https://api.crossref.org/works?query.title=bounded+rounds+search+sorted+array+parallel+comparisons&rows=70&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title,70
+searching sorted array k rounds searching with lie,https://api.crossref.org/works?query.title=searching+sorted+array+k+rounds+searching+with+lie&rows=70&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title,70
+worst case tree search with non-uniform costs path graphs,https://api.crossref.org/works?query.title=worst+case+tree+search+with+non-uniform+costs+path+graphs&rows=70&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title,70
+minimax binary search alphabetic weighted decision trees,https://api.crossref.org/works?query.title=minimax+binary+search+alphabetic+weighted+decision+trees&rows=70&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title,70
+merging alphabetic minimax trees search trees ordered,https://api.crossref.org/works?query.title=merging+alphabetic+minimax+trees+search+trees+ordered&rows=70&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title,70
+adaptive and nonadaptive identification decision tree adaptivity hierarchy testing,https://api.crossref.org/works?query.title=adaptive+and+nonadaptive+identification+decision+tree+adaptivity+hierarchy+testing&rows=70&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title,70
+query complexity with limited adaptivity hierarchy decision problems,https://api.crossref.org/works?query.title=query+complexity+with+limited+adaptivity+hierarchy+decision+problems&rows=70&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title,70
+batch adaptive binary search rounds query complexity,https://api.crossref.org/works?query.title=batch+adaptive+binary+search+rounds+query+complexity&rows=70&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title,70

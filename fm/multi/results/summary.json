@@ -1,0 +1,32 @@
+{
+  "grid": {
+    "tables": 9990,
+    "tested": 39960,
+    "strict": 899,
+    "above_two": 0,
+    "tight": 10397,
+    "raw": 792
+  },
+  "structured": {
+    "tested": 25,
+    "above_two": 2,
+    "first_hit": [
+      19,
+      4,
+      4,
+      3,
+      1,
+      1
+    ]
+  },
+  "uniform": 1944,
+  "scale": {
+    "tested": 48,
+    "above_two": 18
+  },
+  "cases": {
+    "instances": 76,
+    "raw": 33,
+    "paths": 1653368
+  }
+}

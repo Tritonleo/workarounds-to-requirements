@@ -1,0 +1,41 @@
+import Examples
+import Uniform
+
+#print axioms Multi.spec
+#print axioms Multi.order
+#print axioms Multi.monotone
+#print axioms Multi.saturation
+#print axioms Multi.reduce
+#print axioms Multi.Cap.crop
+#print axioms Multi.Cap.rightRim
+#print axioms Multi.Cap.leftRim
+#print axioms Multi.join
+#print axioms Multi.erase
+#print axioms Multi.factor
+#print axioms Multi.rawFactor
+#print axioms Multi.adjacent
+#print axioms Multi.localBound
+#print axioms Multi.dominated
+#print axioms Multi.point
+#print axioms Multi.enough
+#print axioms Multi.free
+#print axioms Multi.afterTest
+#print axioms Multi.simulate
+#print axioms Multi.residual
+#print axioms Multi.depth
+#print axioms Multi.Family.intact
+#print axioms Multi.Family.firstLower
+#print axioms Multi.Family.locate
+#print axioms Multi.Family.mixUpper
+#print axioms Multi.Family.tight
+#print axioms Multi.Family.positive
+#print axioms Multi.Family.breaks
+#print axioms Multi.Uniform.count
+#print axioms Multi.Uniform.build
+#print axioms Multi.Uniform.formula
+#print axioms Multi.Uniform.equal
+#print axioms Multi.checked
+#print axioms Multi.rawCheck
+#print axioms Multi.pairSpec
+#print axioms Multi.Examples.hump
+#print axioms Multi.Examples.plateau
