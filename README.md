@@ -1,5 +1,7 @@
 # 从用户绕行到可验证的软件需求
 
+**FM 第五轮**　[一次需求澄清应该何时问？](fm/chain/README.md) · [任意长度和价格下的充要条件与紧界](fm/chain/THEORY.md) · [Lean 证明](fm/chain/proof/) · [反例与创新性](fm/chain/PRIOR.md)
+
 **FM 第四轮**　[允许付费补测后，什么时候值得提前验证？](fm/recourse/README.md) · [临界条件与最优策略](fm/recourse/THEORY.md) · [七行反例的 Lean 证明](fm/recourse/proof/Bridge.lean) · [创新性与适用范围](fm/recourse/PRIOR.md)
 
 **FM 第三轮**　[支持范围变更与真实重测成本](fm/field/README.md) · [案例](fm/field/CASES.md) · [文献查重](fm/field/PRIOR.md) · [Lean 机械化证明](fm/field/PROOFS.md)

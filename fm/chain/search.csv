@@ -1,0 +1,31 @@
+source,query,url,returned,status
+Crossref,binary search non uniform cost comparisons optimal weighted search paths,https://api.crossref.org/works?query.title=binary+search+non+uniform+cost+comparisons+optimal+weighted+search+paths&rows=70&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title,70,ok
+Crossref,binary search with costs and unknown target comparison worst case,https://api.crossref.org/works?query.title=binary+search+with+costs+and+unknown+target+comparison+worst+case&rows=70&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title,70,ok
+Crossref,optimal alphabetic minimax tree unequal testing costs,https://api.crossref.org/works?query.title=optimal+alphabetic+minimax+tree+unequal+testing+costs&rows=70&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title,70,ok
+Crossref,worst case searching line non uniform query costs vertex ranking,https://api.crossref.org/works?query.title=worst+case+searching+line+non+uniform+query+costs+vertex+ranking&rows=70&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title,70,ok
+Crossref,binary search variable cost tests path edge weights vertex ranking,https://api.crossref.org/works?query.title=binary+search+variable+cost+tests+path+edge+weights+vertex+ranking&rows=70&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title,70,ok
+Crossref,adaptive and nonadaptive strategies ordered search limited adaptivity,https://api.crossref.org/works?query.title=adaptive+and+nonadaptive+strategies+ordered+search+limited+adaptivity&rows=70&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title,70,ok
+Crossref,partial information adaptive query strategies decision trees minimax,https://api.crossref.org/works?query.title=partial+information+adaptive+query+strategies+decision+trees+minimax&rows=70&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title,70,ok
+Crossref,adaptivity gap two stage worst case identification decision tree,https://api.crossref.org/works?query.title=adaptivity+gap+two+stage+worst+case+identification+decision+tree&rows=70&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title,70,ok
+Crossref,priced information ordered search advice questions threshold search,https://api.crossref.org/works?query.title=priced+information+ordered+search+advice+questions+threshold+search&rows=70&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title,70,ok
+Crossref,optimal worst case binary search unknown target interval costs,https://api.crossref.org/works?query.title=optimal+worst+case+binary+search+unknown+target+interval+costs&rows=70&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title,70,ok
+Crossref,tree search non uniform query costs path weighted vertex ranking,https://api.crossref.org/works?query.title=tree+search+non+uniform+query+costs+path+weighted+vertex+ranking&rows=70&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title,70,ok
+Crossref,costly comparison optimal binary search two types comparisons,https://api.crossref.org/works?query.title=costly+comparison+optimal+binary+search+two+types+comparisons&rows=70&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title,70,ok
+Crossref,optimal search on path with nonuniform testing costs,https://api.crossref.org/works?query.title=optimal+search+on+path+with+nonuniform+testing+costs&rows=70&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title,70,ok
+Crossref,limited adaptivity round search ordered partial Boolean function,https://api.crossref.org/works?query.title=limited+adaptivity+round+search+ordered+partial+Boolean+function&rows=70&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title,70,ok
+arXiv,"ti:""binary search"" AND all:""non-uniform""",https://export.arxiv.org/api/query?search_query=ti%3A%22binary+search%22+AND+all%3A%22non-uniform%22&max_results=60,,HTTP 429
+arXiv,"ti:""binary search"" AND all:""query costs""",https://export.arxiv.org/api/query?search_query=ti%3A%22binary+search%22+AND+all%3A%22query+costs%22&max_results=60,,HTTP 429
+arXiv,"ti:""tree search"" AND all:""costs""",https://export.arxiv.org/api/query?search_query=ti%3A%22tree+search%22+AND+all%3A%22costs%22&max_results=60,,HTTP 429
+arXiv,"ti:""vertex ranking"" AND all:""weighted""",https://export.arxiv.org/api/query?search_query=ti%3A%22vertex+ranking%22+AND+all%3A%22weighted%22&max_results=60,0,ok
+arXiv,"ti:""binary search"" AND all:""prices""",https://export.arxiv.org/api/query?search_query=ti%3A%22binary+search%22+AND+all%3A%22prices%22&max_results=60,,HTTP 429
+arXiv,"ti:""adaptivity gap"" AND all:""queries""",https://export.arxiv.org/api/query?search_query=ti%3A%22adaptivity+gap%22+AND+all%3A%22queries%22&max_results=60,3,ok
+arXiv,"ti:""binary search"" AND all:""advice""",https://export.arxiv.org/api/query?search_query=ti%3A%22binary+search%22+AND+all%3A%22advice%22&max_results=60,,HTTP 429
+arXiv,"ti:""search"" AND ti:""query costs""",https://export.arxiv.org/api/query?search_query=ti%3A%22search%22+AND+ti%3A%22query+costs%22&max_results=60,,HTTP 429
+arXiv,"all:""alphabetic"" AND all:""minimax trees""",https://export.arxiv.org/api/query?search_query=all%3A%22alphabetic%22+AND+all%3A%22minimax+trees%22&max_results=60,,HTTP 429
+arXiv,"ti:""binary search"" AND ti:""costs""",https://export.arxiv.org/api/query?search_query=ti%3A%22binary+search%22+AND+ti%3A%22costs%22&max_results=60,1,ok
+OpenAlex,tree search non uniform costs Cicalese,https://api.openalex.org/works?search=tree+search+non+uniform+costs+Cicalese&per_page=10,,HTTP 429
+OpenAlex,binary search non-uniform costs Laber,https://api.openalex.org/works?search=binary+search+non-uniform+costs+Laber&per_page=10,,HTTP 429
+OpenAlex,searching path non-uniform query costs tree,https://api.openalex.org/works?search=searching+path+non-uniform+query+costs+tree&per_page=10,,HTTP 429
+OpenAlex,weighted tree search problem minimum cost,https://api.openalex.org/works?search=weighted+tree+search+problem+minimum+cost&per_page=10,,HTTP 429
+OpenAlex,binary search with nonuniform costs,https://api.openalex.org/works?search=binary+search+with+nonuniform+costs&per_page=10,,HTTP 429
+OpenAlex,decision trees queries adaptivity gap worst case,https://api.openalex.org/works?search=decision+trees+queries+adaptivity+gap+worst+case&per_page=10,,HTTP 429

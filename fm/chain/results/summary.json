@@ -1,0 +1,15 @@
+{
+  "supplement": 1216,
+  "positive": 32,
+  "full_pairs_total": 2924,
+  "chains": 18724,
+  "fees": 56172,
+  "strict": 237,
+  "any_strict": 237,
+  "rising": 0,
+  "windows": 37448,
+  "oracle_pairs_grid": 1644,
+  "oracle_pairs_cases": 48,
+  "family_checks": 1120,
+  "family_strict": 700
+}

@@ -1,0 +1,42 @@
+import SmallExamples
+import Positive
+
+#print axioms Chain.reduce
+#print axioms Chain.spec
+#print axioms Chain.baseSpec
+#print axioms Chain.firstFormula
+#print axioms Chain.order
+#print axioms Chain.slope
+#print axioms Chain.sides
+#print axioms Chain.maximum
+#print axioms Chain.interval
+#print axioms Chain.gainIff
+#print axioms Chain.strictIff
+#print axioms Chain.somePrice
+#print axioms Chain.Dry.crop
+#print axioms Chain.Dry.join
+#print axioms Chain.erase
+#print axioms Chain.simulate
+#print axioms Chain.edgeBound
+#print axioms Chain.earlyBound
+#print axioms Chain.residualBound
+#print axioms Chain.twice
+#print axioms Chain.ratio
+#print axioms Chain.shortGap
+#print axioms Chain.three
+#print axioms Chain.four
+#print axioms Chain.Example.firstExact
+#print axioms Chain.Example.mixExact
+#print axioms Chain.Example.tight
+#print axioms Chain.Example.tightRatio
+#print axioms Chain.lateChange
+#print axioms Chain.valueChange
+#print axioms Chain.Example.allPositive
+#print axioms Chain.Example.near
+#print axioms Chain.checked
+#print axioms Chain.rawCheck
+#print axioms Chain.pairSpec
+#print axioms Chain.Small.tight4
+#print axioms Chain.Small.tight5
+#print axioms Chain.Small.tight6
+#print axioms Chain.Small.rising
