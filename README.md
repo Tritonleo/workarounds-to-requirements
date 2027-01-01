@@ -1,5 +1,7 @@
 # 从用户绕行到可验证的软件需求
 
+**FM 第八轮**　[为了少问用户，究竟要多测多少？](fm/info-bound/README.md) · [联合下界与任意成本曲线](fm/info-bound/THEORY.md) · [Lean 证明](fm/info-bound/proof/Audit.lean) · [查重与定位](fm/info-bound/PRIOR.md)
+
 **FM 第七轮**　[什么时候先测试，什么时候问用户？](fm/replay-lab/README.md) · [七个真实 PR](fm/replay-lab/CASES.md) · [算法与适用范围](fm/replay-lab/DESIGN.md) · [逐步回放](fm/replay-lab/results/paths.csv)
 
 **FM 第六轮**　[多次询问能省多少验证成本？](fm/multi/README.md) · [任意询问次数的紧上界](fm/multi/THEORY.md) · [Lean 证明](fm/multi/proof/) · [反例与创新性](fm/multi/PRIOR.md)

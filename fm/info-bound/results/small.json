@@ -1,0 +1,181 @@
+[
+  {
+    "tests": 1,
+    "questions": 1,
+    "functions": 16,
+    "worlds": 64,
+    "incompatible": 8,
+    "pointwise": 8,
+    "one_tree": 8,
+    "delta_histogram": {
+      "0": 56,
+      "1": 8
+    },
+    "examples": {
+      "gap": {
+        "truth": "1000",
+        "input": 3,
+        "q": 0,
+        "t": 0,
+        "at_q": 1
+      }
+    }
+  },
+  {
+    "tests": 1,
+    "questions": 2,
+    "functions": 256,
+    "worlds": 2048,
+    "incompatible": 400,
+    "pointwise": 48,
+    "one_tree": 16,
+    "delta_histogram": {
+      "0": 1648,
+      "1": 400
+    },
+    "examples": {
+      "gap": {
+        "truth": "10000000",
+        "input": 3,
+        "q": 0,
+        "t": 0,
+        "at_q": 1
+      },
+      "wrong_minimum_question_choice": {
+        "truth": "01100000",
+        "input": 4,
+        "q": 1,
+        "t": 0,
+        "at_q": 0
+      },
+      "no_common_tree": {
+        "truth": "01100000"
+      }
+    }
+  },
+  {
+    "tests": 2,
+    "questions": 1,
+    "functions": 256,
+    "worlds": 2048,
+    "incompatible": 400,
+    "pointwise": 48,
+    "one_tree": 16,
+    "delta_histogram": {
+      "0": 1648,
+      "1": 368,
+      "2": 32
+    },
+    "examples": {
+      "gap": {
+        "truth": "10000000",
+        "input": 5,
+        "q": 0,
+        "t": 0,
+        "at_q": 1
+      },
+      "no_common_tree": {
+        "truth": "01001000"
+      }
+    }
+  },
+  {
+    "tests": 1,
+    "questions": 3,
+    "functions": 65536,
+    "worlds": 1048576,
+    "incompatible": 257568,
+    "pointwise": 1664,
+    "one_tree": 128,
+    "delta_histogram": {
+      "0": 791008,
+      "1": 257568
+    },
+    "examples": {
+      "gap": {
+        "truth": "1000000000000000",
+        "input": 3,
+        "q": 0,
+        "t": 0,
+        "at_q": 1
+      },
+      "wrong_minimum_question_choice": {
+        "truth": "0110000000000000",
+        "input": 4,
+        "q": 1,
+        "t": 0,
+        "at_q": 0
+      },
+      "no_common_tree": {
+        "truth": "0110000000000000"
+      }
+    }
+  },
+  {
+    "tests": 2,
+    "questions": 2,
+    "functions": 65536,
+    "worlds": 1048576,
+    "incompatible": 320992,
+    "pointwise": 1136,
+    "one_tree": 32,
+    "delta_histogram": {
+      "0": 727584,
+      "1": 291040,
+      "2": 29952
+    },
+    "examples": {
+      "gap": {
+        "truth": "1000000000000000",
+        "input": 5,
+        "q": 0,
+        "t": 0,
+        "at_q": 1
+      },
+      "wrong_minimum_question_choice": {
+        "truth": "0100100000000000",
+        "input": 8,
+        "q": 1,
+        "t": 0,
+        "at_q": 0
+      },
+      "no_common_tree": {
+        "truth": "0111100000000000"
+      },
+      "positive_monotone": {
+        "truth": "0000000100000101",
+        "input": 15,
+        "q": 1,
+        "t": 1,
+        "at_q": 2
+      }
+    }
+  },
+  {
+    "tests": 3,
+    "questions": 1,
+    "functions": 65536,
+    "worlds": 1048576,
+    "incompatible": 257568,
+    "pointwise": 1664,
+    "one_tree": 128,
+    "delta_histogram": {
+      "0": 791008,
+      "1": 223456,
+      "2": 33600,
+      "3": 512
+    },
+    "examples": {
+      "gap": {
+        "truth": "1000000000000000",
+        "input": 9,
+        "q": 0,
+        "t": 0,
+        "at_q": 1
+      },
+      "no_common_tree": {
+        "truth": "0100000010000000"
+      }
+    }
+  }
+]
