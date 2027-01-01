@@ -1,0 +1,215 @@
+{
+  "855": {
+    "repo": "more-itertools/more-itertools",
+    "pr": "https://github.com/more-itertools/more-itertools/pull/855",
+    "title": "Issue 854: sample improvements",
+    "opened": "2024-06-11T14:39:49Z",
+    "merged": "2024-06-14T14:24:32Z",
+    "final": "cbb051842cc2165e87e267d38f6c61a8a13415da",
+    "records": [
+      {
+        "url": "https://github.com/more-itertools/more-itertools/pull/855#discussion_r1635385244",
+        "created": "2024-06-11T19:32:16Z",
+        "updated": "2024-06-11T19:41:07Z",
+        "author": "rhettinger"
+      },
+      {
+        "url": "https://github.com/more-itertools/more-itertools/pull/855#issuecomment-2163373939",
+        "created": "2024-06-12T15:44:51Z",
+        "updated": "2024-06-12T15:44:51Z",
+        "author": "bbayles"
+      }
+    ],
+    "early": "6675c748ceec46aa24ba9caa30308bdb320e2ab7",
+    "committed": "2024-06-11T14:38:04Z",
+    "review": "https://github.com/more-itertools/more-itertools/pull/855#pullrequestreview-2111290896",
+    "reviewed": "2024-06-11T19:32:16Z",
+    "base": "7e46c39ea5d73b80f36ef2faf266e10108029b02"
+  },
+  "1040": {
+    "repo": "more-itertools/more-itertools",
+    "pr": "https://github.com/more-itertools/more-itertools/pull/1040",
+    "title": "running_median() with windowed data",
+    "opened": "2025-08-01T19:25:25Z",
+    "merged": "2025-08-03T19:26:11Z",
+    "final": "262fcaf3085a9f4af4e8120bc9c6e9aeab947f7c",
+    "records": [
+      {
+        "url": "https://github.com/more-itertools/more-itertools/pull/1040#discussion_r2248772986",
+        "created": "2025-08-01T19:58:30Z",
+        "updated": "2025-08-01T20:10:22Z",
+        "author": "rhettinger"
+      },
+      {
+        "url": "https://github.com/more-itertools/more-itertools/pull/1040#discussion_r2248774175",
+        "created": "2025-08-01T19:59:24Z",
+        "updated": "2025-08-01T19:59:24Z",
+        "author": "rhettinger"
+      },
+      {
+        "url": "https://github.com/more-itertools/more-itertools/pull/1040#issuecomment-3148486406",
+        "created": "2025-08-03T15:10:43Z",
+        "updated": "2025-08-03T15:10:43Z",
+        "author": "bbayles"
+      }
+    ],
+    "early": "5c8336c5f3a7cbc07fd1d1d4a85cd1d833218bfd",
+    "committed": "2025-08-01T19:13:14Z",
+    "review": "https://github.com/more-itertools/more-itertools/pull/1040#pullrequestreview-3080374619",
+    "reviewed": "2025-08-01T19:39:39Z",
+    "base": "306aa37b5134096822d221741eab9da08d8779ef"
+  },
+  "1105": {
+    "repo": "python-babel/babel",
+    "pr": "https://github.com/python-babel/babel/pull/1105",
+    "title": "Enclose white spaces in references",
+    "opened": "2024-07-22T04:49:39Z",
+    "merged": "2024-09-04T15:58:12Z",
+    "final": "f9f15fa39d16f3be1a2b9be44666a0202f9abd3f",
+    "records": [
+      {
+        "url": "https://github.com/python-babel/babel/pull/1105#pullrequestreview-2198814916",
+        "created": "2024-07-25T09:38:21Z",
+        "updated": null,
+        "author": "akx"
+      },
+      {
+        "url": "https://github.com/python-babel/babel/pull/1105#issuecomment-2251958351",
+        "created": "2024-07-26T04:35:24Z",
+        "updated": "2024-07-26T04:35:24Z",
+        "author": "Dunedan"
+      }
+    ],
+    "early": "3a4466f6249436cbaebb25562ee8c0dbbb5fa725",
+    "committed": "2024-07-22T04:46:48Z",
+    "review": "https://github.com/python-babel/babel/pull/1105#pullrequestreview-2198814916",
+    "reviewed": "2024-07-25T09:38:21Z",
+    "base": "2f87363410f3c904e107e85ca10b9f84902db93f"
+  },
+  "1173": {
+    "repo": "python-babel/babel",
+    "pr": "https://github.com/python-babel/babel/pull/1173",
+    "title": "Prefer LC_MONETARY when formatting currencies",
+    "opened": "2025-01-14T15:17:39Z",
+    "merged": "2025-01-29T08:06:35Z",
+    "final": "56ef7c7f578a904917464c187e399abb762bd5e3",
+    "records": [
+      {
+        "url": "https://github.com/python-babel/babel/pull/1173#discussion_r1919109686",
+        "created": "2025-01-16T19:42:47Z",
+        "updated": "2025-01-16T19:46:21Z",
+        "author": "tomasr8"
+      },
+      {
+        "url": "https://github.com/python-babel/babel/pull/1173#discussion_r1919112070",
+        "created": "2025-01-16T19:44:37Z",
+        "updated": "2025-01-16T19:46:21Z",
+        "author": "tomasr8"
+      },
+      {
+        "url": "https://github.com/python-babel/babel/pull/1173#discussion_r1933347691",
+        "created": "2025-01-29T06:53:23Z",
+        "updated": "2025-01-29T06:53:23Z",
+        "author": "akx"
+      },
+      {
+        "url": "https://github.com/python-babel/babel/pull/1173#discussion_r1933347790",
+        "created": "2025-01-29T06:53:31Z",
+        "updated": "2025-01-29T06:53:31Z",
+        "author": "akx"
+      }
+    ],
+    "early": "22e39d0fe58084ed08129f9931f357aa3403e48c",
+    "committed": "2025-01-15T13:04:45Z",
+    "review": "https://github.com/python-babel/babel/pull/1173#pullrequestreview-2557143175",
+    "reviewed": "2025-01-16T19:46:21Z",
+    "base": "0c1091c9de9543e30bc4b845eb10b5bf84516d7b"
+  },
+  "1417": {
+    "repo": "python-attrs/attrs",
+    "pr": "https://github.com/python-attrs/attrs/pull/1417",
+    "title": "Cope with `field_transformer` being a generator",
+    "opened": "2025-03-12T16:48:42Z",
+    "merged": "2025-03-13T06:03:23Z",
+    "final": "017f9a984fab30fdf5774e966d481d4f49d07573",
+    "records": [
+      {
+        "url": "https://github.com/python-attrs/attrs/pull/1417#discussion_r1991917949",
+        "created": "2025-03-12T16:54:42Z",
+        "updated": "2025-03-12T16:54:43Z",
+        "author": "uranusjr"
+      },
+      {
+        "url": "https://github.com/python-attrs/attrs/pull/1417#discussion_r1992039716",
+        "created": "2025-03-12T18:06:44Z",
+        "updated": "2025-03-12T18:06:44Z",
+        "author": "hynek"
+      }
+    ],
+    "early": "f0beb60f55b00837c7500f5462c4a8417ea639e4",
+    "committed": "2025-03-12T16:53:13Z",
+    "review": "https://github.com/python-attrs/attrs/pull/1417#pullrequestreview-2679227356",
+    "reviewed": "2025-03-12T16:54:43Z",
+    "base": "19943b775d40c018e844f2cb1728442f58112a3b"
+  },
+  "1457": {
+    "repo": "python-attrs/attrs",
+    "pr": "https://github.com/python-attrs/attrs/pull/1457",
+    "title": "Make `kw_only=True` behavior consistent with dataclasses",
+    "opened": "2025-08-01T06:13:57Z",
+    "merged": "2025-08-04T06:49:22Z",
+    "final": "cc4517dcc4017059e1d8bb38de713c23dec9727d",
+    "records": [
+      {
+        "url": "https://github.com/python-attrs/attrs/pull/1457#pullrequestreview-3080958055",
+        "created": "2025-08-02T08:33:01Z",
+        "updated": null,
+        "author": "hynek"
+      },
+      {
+        "url": "https://github.com/python-attrs/attrs/pull/1457#issuecomment-3146677758",
+        "created": "2025-08-02T19:13:03Z",
+        "updated": "2025-08-02T19:13:03Z",
+        "author": "Zac-HD"
+      },
+      {
+        "url": "https://github.com/python-attrs/attrs/pull/1457#issuecomment-3149312747",
+        "created": "2025-08-04T06:37:19Z",
+        "updated": "2025-08-04T06:37:26Z",
+        "author": "ashb"
+      }
+    ],
+    "early": "d19e54336ea222f2543ef562d7795a73d65994de",
+    "committed": "2025-08-02T06:51:06Z",
+    "review": "https://github.com/python-attrs/attrs/pull/1457#pullrequestreview-3080958055",
+    "reviewed": "2025-08-02T08:33:01Z",
+    "base": "199cd548e11197147b9e7438e13c11c621b7b173"
+  },
+  "1663": {
+    "repo": "pallets/jinja",
+    "pr": "https://github.com/pallets/jinja/pull/1663",
+    "title": "`FileSystemLoader` include paths in error",
+    "opened": "2022-05-02T12:47:03Z",
+    "merged": "2024-12-20T03:38:23Z",
+    "final": "227edfd372f174fdae1ff74972de6a532af6c76e",
+    "records": [
+      {
+        "url": "https://github.com/pallets/jinja/pull/1663#issuecomment-1115368660",
+        "created": "2022-05-02T21:07:22Z",
+        "updated": "2022-05-02T21:07:29Z",
+        "author": "uranusjr"
+      },
+      {
+        "url": "https://github.com/pallets/jinja/pull/1663#issuecomment-2556222514",
+        "created": "2024-12-20T03:37:51Z",
+        "updated": "2024-12-20T03:37:51Z",
+        "author": "davidism"
+      }
+    ],
+    "early": "b8f7482ea736abfd3ae5569723817345492cc132",
+    "committed": "2022-05-02T12:42:19Z",
+    "review": "https://github.com/pallets/jinja/pull/1663#pullrequestreview-959026856",
+    "reviewed": "2022-05-02T12:50:51Z",
+    "base": "b08cd4bc64bb980df86ed2876978ae5735572280"
+  }
+}

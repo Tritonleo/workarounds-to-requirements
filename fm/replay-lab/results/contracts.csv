@@ -1,0 +1,22 @@
+case,stage,sha,tests,values,answers,result
+1663,base,b08cd4bc64bb980df86ed2876978ae5735572280,found single multiple,100,1,reject
+1663,early,b8f7482ea736abfd3ae5569723817345492cc132,found single multiple,100,1,reject
+1663,final,227edfd372f174fdae1ff74972de6a532af6c76e,found single multiple,111,1,accept
+1105,base,2f87363410f3c904e107e85ca10b9f84902db93f,write_space write_tab read_space read_tab,0000,1,reject
+1105,early,3a4466f6249436cbaebb25562ee8c0dbbb5fa725,write_space write_tab read_space read_tab,1000,1,reject
+1105,final,f9f15fa39d16f3be1a2b9be44666a0202f9abd3f,write_space write_tab read_space read_tab,1011,1,reject
+1173,base,0c1091c9de9543e30bc4b845eb10b5bf84516d7b,ordered fallback empty null,0000,11,reject
+1173,early,22e39d0fe58084ed08129f9931f357aa3403e48c,ordered fallback empty null,1100,11,reject
+1173,final,56ef7c7f578a904917464c187e399abb762bd5e3,ordered fallback empty null,1111,11,accept
+855,base,7e46c39ea5d73b80f36ef2faf266e10108029b02,negative short strict weighted,1100,1,reject
+855,early,6675c748ceec46aa24ba9caa30308bdb320e2ab7,negative short strict weighted,1100,1,reject
+855,final,cbb051842cc2165e87e267d38f6c61a8a13415da,negative short strict weighted,1111,1,accept
+1040,base,306aa37b5134096822d221741eab9da08d8779ef,median rolling zero iterable data,10010,11,reject
+1040,early,5c8336c5f3a7cbc07fd1d1d4a85cd1d833218bfd,median rolling zero iterable data,11010,11,reject
+1040,final,262fcaf3085a9f4af4e8120bc9c6e9aeab947f7c,median rolling zero iterable data,11110,11,accept
+1417,base,19943b775d40c018e844f2cb1728442f58112a3b,generator list map iterator,0100,1,reject
+1417,early,f0beb60f55b00837c7500f5462c4a8417ea639e4,generator list map iterator,1100,1,reject
+1417,final,017f9a984fab30fdf5774e966d481d4f49d07573,generator list map iterator,1111,1,accept
+1457,base,199cd548e11197147b9e7438e13c11c621b7b173,explicit inherited force legacy,0001,11,reject
+1457,early,d19e54336ea222f2543ef562d7795a73d65994de,explicit inherited force legacy,1110,11,accept
+1457,final,cc4517dcc4017059e1d8bb38de713c23dec9727d,explicit inherited force legacy,1110,11,accept

@@ -1,0 +1,365 @@
+deadline,objective,mode,ask_price,late_price,case,stage,gold,result,cost,tests,asks,wait,late_tests,warm_ns,path,peak,model_mean
+defer,worst,mix,1.0,4.0,1663,base,reject,reject,2.0,2,0,0,0,14383,T:found=1 T:single=0,3.0,1.833333
+defer,worst,mix,1.0,4.0,1663,early,reject,reject,2.0,2,0,0,0,21242,T:found=1 T:single=0,3.0,1.833333
+defer,worst,mix,1.0,4.0,1663,final,accept,accept,3.0,3,0,1,0,23275,T:found=1 T:single=1 T:multiple=1 W=1,3.0,1.833333
+defer,mean,mix,1.0,4.0,1663,base,reject,reject,2.0,2,0,0,0,14383,T:found=1 T:single=0,3.0,1.833333
+defer,mean,mix,1.0,4.0,1663,early,reject,reject,2.0,2,0,0,0,21242,T:found=1 T:single=0,3.0,1.833333
+defer,mean,mix,1.0,4.0,1663,final,accept,accept,3.0,3,0,1,0,23275,T:found=1 T:single=1 T:multiple=1 W=1,3.0,1.833333
+defer,worst,mix,1.0,4.0,1105,base,reject,reject,1.0,1,0,0,0,24911,T:write_space=0,4.0,1.875
+defer,worst,mix,1.0,4.0,1105,early,reject,reject,2.0,2,0,0,0,59430,T:write_space=1 T:write_tab=0,4.0,1.875
+defer,worst,mix,1.0,4.0,1105,final,reject,reject,2.0,2,0,0,0,61732,T:write_space=1 T:write_tab=0,4.0,1.875
+defer,mean,mix,1.0,4.0,1105,base,reject,reject,1.0,1,0,0,0,24911,T:write_space=0,4.0,1.875
+defer,mean,mix,1.0,4.0,1105,early,reject,reject,2.0,2,0,0,0,59430,T:write_space=1 T:write_tab=0,4.0,1.875
+defer,mean,mix,1.0,4.0,1105,final,reject,reject,2.0,2,0,0,0,61732,T:write_space=1 T:write_tab=0,4.0,1.875
+defer,worst,mix,1.0,4.0,1173,base,reject,reject,1.0,1,0,0,0,25822,T:ordered=0,4.0,2.0
+defer,worst,mix,1.0,4.0,1173,early,reject,reject,4.0,4,0,1,0,85412,T:ordered=1 T:fallback=1 T:empty=0 T:null=0 W=11,4.0,2.0
+defer,worst,mix,1.0,4.0,1173,final,accept,accept,4.0,4,0,0,0,90157,T:ordered=1 T:fallback=1 T:empty=1 T:null=1,4.0,2.0
+defer,mean,mix,1.0,4.0,1173,base,reject,reject,1.0,1,0,0,0,25822,T:ordered=0,4.0,2.0
+defer,mean,mix,1.0,4.0,1173,early,reject,reject,4.0,4,0,1,0,85412,T:ordered=1 T:fallback=1 T:empty=0 T:null=0 W=11,4.0,2.0
+defer,mean,mix,1.0,4.0,1173,final,accept,accept,4.0,4,0,0,0,90157,T:ordered=1 T:fallback=1 T:empty=1 T:null=1,4.0,2.0
+defer,worst,mix,1.0,4.0,855,base,reject,reject,3.0,3,0,1,0,15160,T:negative=1 T:short=1 T:strict=0 W=1,4.0,1.875
+defer,worst,mix,1.0,4.0,855,early,reject,reject,3.0,3,0,1,0,15047,T:negative=1 T:short=1 T:strict=0 W=1,4.0,1.875
+defer,worst,mix,1.0,4.0,855,final,accept,accept,4.0,4,0,0,0,21361,T:negative=1 T:short=1 T:strict=1 T:weighted=1,4.0,1.875
+defer,mean,mix,1.0,4.0,855,base,reject,reject,3.0,3,0,1,0,15160,T:negative=1 T:short=1 T:strict=0 W=1,4.0,1.875
+defer,mean,mix,1.0,4.0,855,early,reject,reject,3.0,3,0,1,0,15047,T:negative=1 T:short=1 T:strict=0 W=1,4.0,1.875
+defer,mean,mix,1.0,4.0,855,final,accept,accept,4.0,4,0,0,0,21361,T:negative=1 T:short=1 T:strict=1 T:weighted=1,4.0,1.875
+defer,worst,mix,1.0,4.0,1040,base,reject,reject,2.0,2,0,0,0,2191,T:median=1 T:rolling=0,5.0,2.125
+defer,worst,mix,1.0,4.0,1040,early,reject,reject,5.0,4,1,1,0,5922,T:median=1 T:rolling=1 Q:keep_iterable_instead_of_data=1 T:iterable=1 T:zero=0 W=11,5.0,2.125
+defer,worst,mix,1.0,4.0,1040,final,accept,accept,5.0,4,1,0,0,5065,T:median=1 T:rolling=1 Q:keep_iterable_instead_of_data=1 T:iterable=1 T:zero=1,5.0,2.125
+defer,mean,mix,1.0,4.0,1040,base,reject,reject,2.0,2,0,0,0,2191,T:median=1 T:rolling=0,5.0,2.125
+defer,mean,mix,1.0,4.0,1040,early,reject,reject,5.0,4,1,1,0,5922,T:median=1 T:rolling=1 Q:keep_iterable_instead_of_data=1 T:iterable=1 T:zero=0 W=11,5.0,2.125
+defer,mean,mix,1.0,4.0,1040,final,accept,accept,5.0,4,1,0,0,5065,T:median=1 T:rolling=1 Q:keep_iterable_instead_of_data=1 T:iterable=1 T:zero=1,5.0,2.125
+defer,worst,mix,1.0,4.0,1417,base,reject,reject,1.0,1,0,0,0,197335,T:generator=0,4.0,1.875
+defer,worst,mix,1.0,4.0,1417,early,reject,reject,3.0,3,0,1,0,685309,T:generator=1 T:list=1 T:map=0 W=1,4.0,1.875
+defer,worst,mix,1.0,4.0,1417,final,accept,accept,4.0,4,0,0,0,842735,T:generator=1 T:list=1 T:map=1 T:iterator=1,4.0,1.875
+defer,mean,mix,1.0,4.0,1417,base,reject,reject,1.0,1,0,0,0,197335,T:generator=0,4.0,1.875
+defer,mean,mix,1.0,4.0,1417,early,reject,reject,3.0,3,0,1,0,685309,T:generator=1 T:list=1 T:map=0 W=1,4.0,1.875
+defer,mean,mix,1.0,4.0,1417,final,accept,accept,4.0,4,0,0,0,842735,T:generator=1 T:list=1 T:map=1 T:iterator=1,4.0,1.875
+defer,worst,mix,1.0,4.0,1457,base,reject,reject,1.0,1,0,0,0,273313,T:explicit=0,4.0,1.875
+defer,worst,mix,1.0,4.0,1457,early,accept,accept,4.0,4,0,1,0,1838506,T:explicit=1 T:inherited=1 T:force=1 T:legacy=0 W=11,4.0,1.875
+defer,worst,mix,1.0,4.0,1457,final,accept,accept,4.0,4,0,1,0,1776706,T:explicit=1 T:inherited=1 T:force=1 T:legacy=0 W=11,4.0,1.875
+defer,mean,mix,1.0,4.0,1457,base,reject,reject,1.0,1,0,0,0,273313,T:explicit=0,4.0,1.875
+defer,mean,mix,1.0,4.0,1457,early,accept,accept,4.0,4,0,1,0,1838506,T:explicit=1 T:inherited=1 T:force=1 T:legacy=0 W=11,4.0,1.875
+defer,mean,mix,1.0,4.0,1457,final,accept,accept,4.0,4,0,1,0,1776706,T:explicit=1 T:inherited=1 T:force=1 T:legacy=0 W=11,4.0,1.875
+defer,worst,front,1.0,4.0,1663,base,reject,reject,2.0,2,0,0,0,14383,T:found=1 T:single=0,3.0,1.833333
+defer,worst,front,1.0,4.0,1663,early,reject,reject,2.0,2,0,0,0,21242,T:found=1 T:single=0,3.0,1.833333
+defer,worst,front,1.0,4.0,1663,final,accept,accept,3.0,3,0,1,0,23275,T:found=1 T:single=1 T:multiple=1 W=1,3.0,1.833333
+defer,mean,front,1.0,4.0,1663,base,reject,reject,2.0,2,0,0,0,14383,T:found=1 T:single=0,3.0,1.833333
+defer,mean,front,1.0,4.0,1663,early,reject,reject,2.0,2,0,0,0,21242,T:found=1 T:single=0,3.0,1.833333
+defer,mean,front,1.0,4.0,1663,final,accept,accept,3.0,3,0,1,0,23275,T:found=1 T:single=1 T:multiple=1 W=1,3.0,1.833333
+defer,worst,front,1.0,4.0,1105,base,reject,reject,1.0,1,0,0,0,24911,T:write_space=0,4.0,1.875
+defer,worst,front,1.0,4.0,1105,early,reject,reject,2.0,2,0,0,0,59430,T:write_space=1 T:write_tab=0,4.0,1.875
+defer,worst,front,1.0,4.0,1105,final,reject,reject,2.0,2,0,0,0,61732,T:write_space=1 T:write_tab=0,4.0,1.875
+defer,mean,front,1.0,4.0,1105,base,reject,reject,1.0,1,0,0,0,24911,T:write_space=0,4.0,1.875
+defer,mean,front,1.0,4.0,1105,early,reject,reject,2.0,2,0,0,0,59430,T:write_space=1 T:write_tab=0,4.0,1.875
+defer,mean,front,1.0,4.0,1105,final,reject,reject,2.0,2,0,0,0,61732,T:write_space=1 T:write_tab=0,4.0,1.875
+defer,worst,front,1.0,4.0,1173,base,reject,reject,1.0,1,0,0,0,25822,T:ordered=0,4.0,2.0
+defer,worst,front,1.0,4.0,1173,early,reject,reject,4.0,4,0,1,0,85412,T:ordered=1 T:fallback=1 T:empty=0 T:null=0 W=11,4.0,2.0
+defer,worst,front,1.0,4.0,1173,final,accept,accept,4.0,4,0,0,0,90157,T:ordered=1 T:fallback=1 T:empty=1 T:null=1,4.0,2.0
+defer,mean,front,1.0,4.0,1173,base,reject,reject,1.0,1,0,0,0,25822,T:ordered=0,4.0,2.0
+defer,mean,front,1.0,4.0,1173,early,reject,reject,4.0,4,0,1,0,85412,T:ordered=1 T:fallback=1 T:empty=0 T:null=0 W=11,4.0,2.0
+defer,mean,front,1.0,4.0,1173,final,accept,accept,4.0,4,0,0,0,90157,T:ordered=1 T:fallback=1 T:empty=1 T:null=1,4.0,2.0
+defer,worst,front,1.0,4.0,855,base,reject,reject,3.0,3,0,1,0,15160,T:negative=1 T:short=1 T:strict=0 W=1,4.0,1.875
+defer,worst,front,1.0,4.0,855,early,reject,reject,3.0,3,0,1,0,15047,T:negative=1 T:short=1 T:strict=0 W=1,4.0,1.875
+defer,worst,front,1.0,4.0,855,final,accept,accept,4.0,4,0,0,0,21361,T:negative=1 T:short=1 T:strict=1 T:weighted=1,4.0,1.875
+defer,mean,front,1.0,4.0,855,base,reject,reject,3.0,3,0,1,0,15160,T:negative=1 T:short=1 T:strict=0 W=1,4.0,1.875
+defer,mean,front,1.0,4.0,855,early,reject,reject,3.0,3,0,1,0,15047,T:negative=1 T:short=1 T:strict=0 W=1,4.0,1.875
+defer,mean,front,1.0,4.0,855,final,accept,accept,4.0,4,0,0,0,21361,T:negative=1 T:short=1 T:strict=1 T:weighted=1,4.0,1.875
+defer,worst,front,1.0,4.0,1040,base,reject,reject,2.0,2,0,0,0,2191,T:median=1 T:rolling=0,5.0,2.1875
+defer,worst,front,1.0,4.0,1040,early,reject,reject,5.0,5,0,1,0,6827,T:median=1 T:rolling=1 T:iterable=1 T:zero=0 T:data=0 W=11,5.0,2.1875
+defer,worst,front,1.0,4.0,1040,final,accept,accept,5.0,5,0,1,0,5991,T:median=1 T:rolling=1 T:iterable=1 T:zero=1 T:data=0 W=11,5.0,2.1875
+defer,mean,front,1.0,4.0,1040,base,reject,reject,2.0,2,0,0,0,2191,T:median=1 T:rolling=0,5.0,2.1875
+defer,mean,front,1.0,4.0,1040,early,reject,reject,5.0,5,0,1,0,6827,T:median=1 T:rolling=1 T:iterable=1 T:zero=0 T:data=0 W=11,5.0,2.1875
+defer,mean,front,1.0,4.0,1040,final,accept,accept,5.0,5,0,1,0,5991,T:median=1 T:rolling=1 T:iterable=1 T:zero=1 T:data=0 W=11,5.0,2.1875
+defer,worst,front,1.0,4.0,1417,base,reject,reject,1.0,1,0,0,0,197335,T:generator=0,4.0,1.875
+defer,worst,front,1.0,4.0,1417,early,reject,reject,3.0,3,0,1,0,685309,T:generator=1 T:list=1 T:map=0 W=1,4.0,1.875
+defer,worst,front,1.0,4.0,1417,final,accept,accept,4.0,4,0,0,0,842735,T:generator=1 T:list=1 T:map=1 T:iterator=1,4.0,1.875
+defer,mean,front,1.0,4.0,1417,base,reject,reject,1.0,1,0,0,0,197335,T:generator=0,4.0,1.875
+defer,mean,front,1.0,4.0,1417,early,reject,reject,3.0,3,0,1,0,685309,T:generator=1 T:list=1 T:map=0 W=1,4.0,1.875
+defer,mean,front,1.0,4.0,1417,final,accept,accept,4.0,4,0,0,0,842735,T:generator=1 T:list=1 T:map=1 T:iterator=1,4.0,1.875
+defer,worst,front,1.0,4.0,1457,base,reject,reject,1.0,1,0,0,0,273313,T:explicit=0,4.0,1.875
+defer,worst,front,1.0,4.0,1457,early,accept,accept,4.0,4,0,1,0,1838506,T:explicit=1 T:inherited=1 T:force=1 T:legacy=0 W=11,4.0,1.875
+defer,worst,front,1.0,4.0,1457,final,accept,accept,4.0,4,0,1,0,1776706,T:explicit=1 T:inherited=1 T:force=1 T:legacy=0 W=11,4.0,1.875
+defer,mean,front,1.0,4.0,1457,base,reject,reject,1.0,1,0,0,0,273313,T:explicit=0,4.0,1.875
+defer,mean,front,1.0,4.0,1457,early,accept,accept,4.0,4,0,1,0,1838506,T:explicit=1 T:inherited=1 T:force=1 T:legacy=0 W=11,4.0,1.875
+defer,mean,front,1.0,4.0,1457,final,accept,accept,4.0,4,0,1,0,1776706,T:explicit=1 T:inherited=1 T:force=1 T:legacy=0 W=11,4.0,1.875
+defer,worst,only,1.0,4.0,1663,base,reject,reject,2.0,2,0,0,0,14383,T:found=1 T:single=0,3.0,1.833333
+defer,worst,only,1.0,4.0,1663,early,reject,reject,2.0,2,0,0,0,21242,T:found=1 T:single=0,3.0,1.833333
+defer,worst,only,1.0,4.0,1663,final,accept,accept,3.0,3,0,1,0,23275,T:found=1 T:single=1 T:multiple=1 W=1,3.0,1.833333
+defer,mean,only,1.0,4.0,1663,base,reject,reject,2.0,2,0,0,0,14383,T:found=1 T:single=0,3.0,1.833333
+defer,mean,only,1.0,4.0,1663,early,reject,reject,2.0,2,0,0,0,21242,T:found=1 T:single=0,3.0,1.833333
+defer,mean,only,1.0,4.0,1663,final,accept,accept,3.0,3,0,1,0,23275,T:found=1 T:single=1 T:multiple=1 W=1,3.0,1.833333
+defer,worst,only,1.0,4.0,1105,base,reject,reject,1.0,1,0,0,0,24911,T:write_space=0,4.0,1.875
+defer,worst,only,1.0,4.0,1105,early,reject,reject,2.0,2,0,0,0,59430,T:write_space=1 T:write_tab=0,4.0,1.875
+defer,worst,only,1.0,4.0,1105,final,reject,reject,2.0,2,0,0,0,61732,T:write_space=1 T:write_tab=0,4.0,1.875
+defer,mean,only,1.0,4.0,1105,base,reject,reject,1.0,1,0,0,0,24911,T:write_space=0,4.0,1.875
+defer,mean,only,1.0,4.0,1105,early,reject,reject,2.0,2,0,0,0,59430,T:write_space=1 T:write_tab=0,4.0,1.875
+defer,mean,only,1.0,4.0,1105,final,reject,reject,2.0,2,0,0,0,61732,T:write_space=1 T:write_tab=0,4.0,1.875
+defer,worst,only,1.0,4.0,1173,base,reject,reject,1.0,1,0,0,0,25822,T:ordered=0,4.0,2.0
+defer,worst,only,1.0,4.0,1173,early,reject,reject,4.0,4,0,1,0,85412,T:ordered=1 T:fallback=1 T:empty=0 T:null=0 W=11,4.0,2.0
+defer,worst,only,1.0,4.0,1173,final,accept,accept,4.0,4,0,0,0,90157,T:ordered=1 T:fallback=1 T:empty=1 T:null=1,4.0,2.0
+defer,mean,only,1.0,4.0,1173,base,reject,reject,1.0,1,0,0,0,25822,T:ordered=0,4.0,2.0
+defer,mean,only,1.0,4.0,1173,early,reject,reject,4.0,4,0,1,0,85412,T:ordered=1 T:fallback=1 T:empty=0 T:null=0 W=11,4.0,2.0
+defer,mean,only,1.0,4.0,1173,final,accept,accept,4.0,4,0,0,0,90157,T:ordered=1 T:fallback=1 T:empty=1 T:null=1,4.0,2.0
+defer,worst,only,1.0,4.0,855,base,reject,reject,3.0,3,0,1,0,15160,T:negative=1 T:short=1 T:strict=0 W=1,4.0,1.875
+defer,worst,only,1.0,4.0,855,early,reject,reject,3.0,3,0,1,0,15047,T:negative=1 T:short=1 T:strict=0 W=1,4.0,1.875
+defer,worst,only,1.0,4.0,855,final,accept,accept,4.0,4,0,0,0,21361,T:negative=1 T:short=1 T:strict=1 T:weighted=1,4.0,1.875
+defer,mean,only,1.0,4.0,855,base,reject,reject,3.0,3,0,1,0,15160,T:negative=1 T:short=1 T:strict=0 W=1,4.0,1.875
+defer,mean,only,1.0,4.0,855,early,reject,reject,3.0,3,0,1,0,15047,T:negative=1 T:short=1 T:strict=0 W=1,4.0,1.875
+defer,mean,only,1.0,4.0,855,final,accept,accept,4.0,4,0,0,0,21361,T:negative=1 T:short=1 T:strict=1 T:weighted=1,4.0,1.875
+defer,worst,only,1.0,4.0,1040,base,reject,reject,2.0,2,0,0,0,2191,T:median=1 T:rolling=0,5.0,2.1875
+defer,worst,only,1.0,4.0,1040,early,reject,reject,5.0,5,0,1,0,6827,T:median=1 T:rolling=1 T:iterable=1 T:zero=0 T:data=0 W=11,5.0,2.1875
+defer,worst,only,1.0,4.0,1040,final,accept,accept,5.0,5,0,1,0,5991,T:median=1 T:rolling=1 T:iterable=1 T:zero=1 T:data=0 W=11,5.0,2.1875
+defer,mean,only,1.0,4.0,1040,base,reject,reject,2.0,2,0,0,0,2191,T:median=1 T:rolling=0,5.0,2.1875
+defer,mean,only,1.0,4.0,1040,early,reject,reject,5.0,5,0,1,0,6827,T:median=1 T:rolling=1 T:iterable=1 T:zero=0 T:data=0 W=11,5.0,2.1875
+defer,mean,only,1.0,4.0,1040,final,accept,accept,5.0,5,0,1,0,5991,T:median=1 T:rolling=1 T:iterable=1 T:zero=1 T:data=0 W=11,5.0,2.1875
+defer,worst,only,1.0,4.0,1417,base,reject,reject,1.0,1,0,0,0,197335,T:generator=0,4.0,1.875
+defer,worst,only,1.0,4.0,1417,early,reject,reject,3.0,3,0,1,0,685309,T:generator=1 T:list=1 T:map=0 W=1,4.0,1.875
+defer,worst,only,1.0,4.0,1417,final,accept,accept,4.0,4,0,0,0,842735,T:generator=1 T:list=1 T:map=1 T:iterator=1,4.0,1.875
+defer,mean,only,1.0,4.0,1417,base,reject,reject,1.0,1,0,0,0,197335,T:generator=0,4.0,1.875
+defer,mean,only,1.0,4.0,1417,early,reject,reject,3.0,3,0,1,0,685309,T:generator=1 T:list=1 T:map=0 W=1,4.0,1.875
+defer,mean,only,1.0,4.0,1417,final,accept,accept,4.0,4,0,0,0,842735,T:generator=1 T:list=1 T:map=1 T:iterator=1,4.0,1.875
+defer,worst,only,1.0,4.0,1457,base,reject,reject,1.0,1,0,0,0,273313,T:explicit=0,4.0,1.875
+defer,worst,only,1.0,4.0,1457,early,accept,accept,4.0,4,0,1,0,1838506,T:explicit=1 T:inherited=1 T:force=1 T:legacy=0 W=11,4.0,1.875
+defer,worst,only,1.0,4.0,1457,final,accept,accept,4.0,4,0,1,0,1776706,T:explicit=1 T:inherited=1 T:force=1 T:legacy=0 W=11,4.0,1.875
+defer,mean,only,1.0,4.0,1457,base,reject,reject,1.0,1,0,0,0,273313,T:explicit=0,4.0,1.875
+defer,mean,only,1.0,4.0,1457,early,accept,accept,4.0,4,0,1,0,1838506,T:explicit=1 T:inherited=1 T:force=1 T:legacy=0 W=11,4.0,1.875
+defer,mean,only,1.0,4.0,1457,final,accept,accept,4.0,4,0,1,0,1776706,T:explicit=1 T:inherited=1 T:force=1 T:legacy=0 W=11,4.0,1.875
+defer,worst,all,1.0,4.0,1663,base,reject,reject,2.0,1,1,0,0,3732,Q:message_instead_of_attribute=1 T:single=0,4.0,2.444444
+defer,worst,all,1.0,4.0,1663,early,reject,reject,2.0,1,1,0,0,3995,Q:message_instead_of_attribute=1 T:single=0,4.0,2.444444
+defer,worst,all,1.0,4.0,1663,final,accept,accept,4.0,3,1,0,0,23275,Q:message_instead_of_attribute=1 T:single=1 T:multiple=1 T:found=1,4.0,2.444444
+defer,mean,all,1.0,4.0,1663,base,reject,reject,2.0,1,1,0,0,3732,Q:message_instead_of_attribute=1 T:single=0,4.0,2.444444
+defer,mean,all,1.0,4.0,1663,early,reject,reject,2.0,1,1,0,0,3995,Q:message_instead_of_attribute=1 T:single=0,4.0,2.444444
+defer,mean,all,1.0,4.0,1663,final,accept,accept,4.0,3,1,0,0,23275,Q:message_instead_of_attribute=1 T:single=1 T:multiple=1 T:found=1,4.0,2.444444
+defer,worst,all,1.0,4.0,1105,base,reject,reject,2.0,1,1,0,0,24911,Q:include_read=1 T:write_space=0,5.0,2.6875
+defer,worst,all,1.0,4.0,1105,early,reject,reject,3.0,2,1,0,0,59430,Q:include_read=1 T:write_space=1 T:write_tab=0,5.0,2.6875
+defer,worst,all,1.0,4.0,1105,final,reject,reject,3.0,2,1,0,0,61732,Q:include_read=1 T:write_space=1 T:write_tab=0,5.0,2.6875
+defer,mean,all,1.0,4.0,1105,base,reject,reject,2.0,1,1,0,0,24911,Q:include_read=1 T:write_space=0,5.0,2.6875
+defer,mean,all,1.0,4.0,1105,early,reject,reject,3.0,2,1,0,0,59430,Q:include_read=1 T:write_space=1 T:write_tab=0,5.0,2.6875
+defer,mean,all,1.0,4.0,1105,final,reject,reject,3.0,2,1,0,0,61732,Q:include_read=1 T:write_space=1 T:write_tab=0,5.0,2.6875
+defer,worst,all,1.0,4.0,1173,base,reject,reject,3.0,1,2,0,0,25822,Q:skip_empty=1 Q:skip_none=1 T:ordered=0,6.0,3.71875
+defer,worst,all,1.0,4.0,1173,early,reject,reject,5.0,3,2,0,0,63198,Q:skip_empty=1 Q:skip_none=1 T:ordered=1 T:fallback=1 T:empty=0,6.0,3.71875
+defer,worst,all,1.0,4.0,1173,final,accept,accept,6.0,4,2,0,0,90157,Q:skip_empty=1 Q:skip_none=1 T:ordered=1 T:fallback=1 T:empty=1 T:null=1,6.0,3.71875
+defer,mean,all,1.0,4.0,1173,base,reject,reject,3.0,1,2,0,0,25822,Q:skip_empty=1 Q:skip_none=1 T:ordered=0,6.0,3.71875
+defer,mean,all,1.0,4.0,1173,early,reject,reject,5.0,3,2,0,0,63198,Q:skip_empty=1 Q:skip_none=1 T:ordered=1 T:fallback=1 T:empty=0,6.0,3.71875
+defer,mean,all,1.0,4.0,1173,final,accept,accept,6.0,4,2,0,0,90157,Q:skip_empty=1 Q:skip_none=1 T:ordered=1 T:fallback=1 T:empty=1 T:null=1,6.0,3.71875
+defer,worst,all,1.0,4.0,855,base,reject,reject,4.0,3,1,0,0,15160,Q:require_strict=1 T:negative=1 T:short=1 T:strict=0,5.0,2.6875
+defer,worst,all,1.0,4.0,855,early,reject,reject,4.0,3,1,0,0,15047,Q:require_strict=1 T:negative=1 T:short=1 T:strict=0,5.0,2.6875
+defer,worst,all,1.0,4.0,855,final,accept,accept,5.0,4,1,0,0,21361,Q:require_strict=1 T:negative=1 T:short=1 T:strict=1 T:weighted=1,5.0,2.6875
+defer,mean,all,1.0,4.0,855,base,reject,reject,4.0,3,1,0,0,15160,Q:require_strict=1 T:negative=1 T:short=1 T:strict=0,5.0,2.6875
+defer,mean,all,1.0,4.0,855,early,reject,reject,4.0,3,1,0,0,15047,Q:require_strict=1 T:negative=1 T:short=1 T:strict=0,5.0,2.6875
+defer,mean,all,1.0,4.0,855,final,accept,accept,5.0,4,1,0,0,21361,Q:require_strict=1 T:negative=1 T:short=1 T:strict=1 T:weighted=1,5.0,2.6875
+defer,worst,all,1.0,4.0,1040,base,reject,reject,4.0,2,2,0,0,2191,Q:reject_nonpositive=1 Q:keep_iterable_instead_of_data=1 T:median=1 T:rolling=0,6.0,3.8125
+defer,worst,all,1.0,4.0,1040,early,reject,reject,5.0,3,2,0,0,4506,Q:reject_nonpositive=1 Q:keep_iterable_instead_of_data=1 T:median=1 T:rolling=1 T:zero=0,6.0,3.8125
+defer,worst,all,1.0,4.0,1040,final,accept,accept,6.0,4,2,0,0,5065,Q:reject_nonpositive=1 Q:keep_iterable_instead_of_data=1 T:median=1 T:rolling=1 T:zero=1 T:iterable=1,6.0,3.8125
+defer,mean,all,1.0,4.0,1040,base,reject,reject,4.0,2,2,0,0,2191,Q:reject_nonpositive=1 Q:keep_iterable_instead_of_data=1 T:median=1 T:rolling=0,6.0,3.8125
+defer,mean,all,1.0,4.0,1040,early,reject,reject,5.0,3,2,0,0,4506,Q:reject_nonpositive=1 Q:keep_iterable_instead_of_data=1 T:median=1 T:rolling=1 T:zero=0,6.0,3.8125
+defer,mean,all,1.0,4.0,1040,final,accept,accept,6.0,4,2,0,0,5065,Q:reject_nonpositive=1 Q:keep_iterable_instead_of_data=1 T:median=1 T:rolling=1 T:zero=1 T:iterable=1,6.0,3.8125
+defer,worst,all,1.0,4.0,1417,base,reject,reject,2.0,1,1,0,0,197335,Q:support_other_iterators=1 T:generator=0,5.0,2.6875
+defer,worst,all,1.0,4.0,1417,early,reject,reject,4.0,3,1,0,0,685309,Q:support_other_iterators=1 T:generator=1 T:list=1 T:map=0,5.0,2.6875
+defer,worst,all,1.0,4.0,1417,final,accept,accept,5.0,4,1,0,0,842735,Q:support_other_iterators=1 T:generator=1 T:list=1 T:map=1 T:iterator=1,5.0,2.6875
+defer,mean,all,1.0,4.0,1417,base,reject,reject,2.0,1,1,0,0,197335,Q:support_other_iterators=1 T:generator=0,5.0,2.6875
+defer,mean,all,1.0,4.0,1417,early,reject,reject,4.0,3,1,0,0,685309,Q:support_other_iterators=1 T:generator=1 T:list=1 T:map=0,5.0,2.6875
+defer,mean,all,1.0,4.0,1417,final,accept,accept,5.0,4,1,0,0,842735,Q:support_other_iterators=1 T:generator=1 T:list=1 T:map=1 T:iterator=1,5.0,2.6875
+defer,worst,all,1.0,4.0,1457,base,reject,reject,3.0,1,2,0,0,273313,Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1 T:explicit=0,6.0,3.84375
+defer,worst,all,1.0,4.0,1457,early,accept,accept,5.0,3,2,0,0,1470346,Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1 T:explicit=1 T:inherited=1 T:force=1,6.0,3.84375
+defer,worst,all,1.0,4.0,1457,final,accept,accept,5.0,3,2,0,0,1417765,Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1 T:explicit=1 T:inherited=1 T:force=1,6.0,3.84375
+defer,mean,all,1.0,4.0,1457,base,reject,reject,3.0,1,2,0,0,273313,Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1 T:explicit=0,6.0,3.84375
+defer,mean,all,1.0,4.0,1457,early,accept,accept,5.0,3,2,0,0,1470346,Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1 T:explicit=1 T:inherited=1 T:force=1,6.0,3.84375
+defer,mean,all,1.0,4.0,1457,final,accept,accept,5.0,3,2,0,0,1417765,Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1 T:explicit=1 T:inherited=1 T:force=1,6.0,3.84375
+now,worst,mix,1.0,4.0,1663,base,reject,reject,2.0,2,0,0,0,14383,T:found=1 T:single=0,4.0,1.944444
+now,worst,mix,1.0,4.0,1663,early,reject,reject,2.0,2,0,0,0,21242,T:found=1 T:single=0,4.0,1.944444
+now,worst,mix,1.0,4.0,1663,final,accept,accept,4.0,3,1,0,0,23275,T:found=1 T:single=1 T:multiple=1 Q:message_instead_of_attribute=1,4.0,1.944444
+now,worst,mix,5.0,4.0,1663,early,reject,reject,2.0,2,0,0,0,21242,T:found=1 T:single=0,8.0,2.388889
+now,mean,mix,1.0,4.0,1663,base,reject,reject,2.0,2,0,0,0,14383,T:found=1 T:single=0,4.0,1.944444
+now,mean,mix,1.0,4.0,1663,early,reject,reject,2.0,2,0,0,0,21242,T:found=1 T:single=0,4.0,1.944444
+now,mean,mix,1.0,4.0,1663,final,accept,accept,4.0,3,1,0,0,23275,T:found=1 T:single=1 T:multiple=1 Q:message_instead_of_attribute=1,4.0,1.944444
+now,worst,mix,1.0,4.0,1105,base,reject,reject,1.0,1,0,0,0,24911,T:write_space=0,5.0,1.9375
+now,worst,mix,1.0,4.0,1105,early,reject,reject,2.0,2,0,0,0,59430,T:write_space=1 T:write_tab=0,5.0,1.9375
+now,worst,mix,1.0,4.0,1105,final,reject,reject,2.0,2,0,0,0,61732,T:write_space=1 T:write_tab=0,5.0,1.9375
+now,worst,mix,5.0,4.0,1105,early,reject,reject,2.0,2,0,0,0,59430,T:write_space=1 T:write_tab=0,9.0,2.8125
+now,mean,mix,1.0,4.0,1105,base,reject,reject,1.0,1,0,0,0,24911,T:write_space=0,5.0,1.9375
+now,mean,mix,1.0,4.0,1105,early,reject,reject,2.0,2,0,0,0,59430,T:write_space=1 T:write_tab=0,5.0,1.9375
+now,mean,mix,1.0,4.0,1105,final,reject,reject,2.0,2,0,0,0,61732,T:write_space=1 T:write_tab=0,5.0,1.9375
+now,worst,mix,1.0,4.0,1173,base,reject,reject,1.0,1,0,0,0,25822,T:ordered=0,6.0,2.15625
+now,worst,mix,1.0,4.0,1173,early,reject,reject,4.0,3,1,0,0,63198,T:ordered=1 T:fallback=1 T:empty=0 Q:skip_empty=1,6.0,2.15625
+now,worst,mix,1.0,4.0,1173,final,accept,accept,4.0,4,0,0,0,90157,T:ordered=1 T:fallback=1 T:empty=1 T:null=1,6.0,2.15625
+now,worst,mix,5.0,4.0,1173,early,reject,reject,8.0,3,1,0,0,63198,T:ordered=1 T:fallback=1 T:empty=0 Q:skip_empty=1,14.0,3.03125
+now,mean,mix,1.0,4.0,1173,base,reject,reject,1.0,1,0,0,0,25822,T:ordered=0,6.0,2.15625
+now,mean,mix,1.0,4.0,1173,early,reject,reject,4.0,3,1,0,0,63198,T:ordered=1 T:fallback=1 T:empty=0 Q:skip_empty=1,6.0,2.15625
+now,mean,mix,1.0,4.0,1173,final,accept,accept,4.0,4,0,0,0,90157,T:ordered=1 T:fallback=1 T:empty=1 T:null=1,6.0,2.15625
+now,worst,mix,1.0,4.0,855,base,reject,reject,4.0,3,1,0,0,15160,T:negative=1 T:short=1 Q:require_strict=1 T:strict=0,5.0,1.9375
+now,worst,mix,1.0,4.0,855,early,reject,reject,4.0,3,1,0,0,15047,T:negative=1 T:short=1 Q:require_strict=1 T:strict=0,5.0,1.9375
+now,worst,mix,1.0,4.0,855,final,accept,accept,5.0,4,1,0,0,21361,T:negative=1 T:short=1 Q:require_strict=1 T:strict=1 T:weighted=1,5.0,1.9375
+now,worst,mix,5.0,4.0,855,early,reject,reject,8.0,3,1,0,0,15047,T:negative=1 T:short=1 T:strict=0 Q:require_strict=1,9.0,2.8125
+now,mean,mix,1.0,4.0,855,base,reject,reject,4.0,3,1,0,0,15160,T:negative=1 T:short=1 Q:require_strict=1 T:strict=0,5.0,1.9375
+now,mean,mix,1.0,4.0,855,early,reject,reject,4.0,3,1,0,0,15047,T:negative=1 T:short=1 Q:require_strict=1 T:strict=0,5.0,1.9375
+now,mean,mix,1.0,4.0,855,final,accept,accept,5.0,4,1,0,0,21361,T:negative=1 T:short=1 Q:require_strict=1 T:strict=1 T:weighted=1,5.0,1.9375
+now,worst,mix,1.0,4.0,1040,base,reject,reject,2.0,2,0,0,0,2191,T:median=1 T:rolling=0,6.0,2.1875
+now,worst,mix,1.0,4.0,1040,early,reject,reject,6.0,4,2,0,0,5922,T:median=1 T:rolling=1 Q:keep_iterable_instead_of_data=1 T:iterable=1 T:zero=0 Q:reject_nonpositive=1,6.0,2.1875
+now,worst,mix,1.0,4.0,1040,final,accept,accept,5.0,4,1,0,0,5065,T:median=1 T:rolling=1 Q:keep_iterable_instead_of_data=1 T:iterable=1 T:zero=1,6.0,2.1875
+now,worst,mix,5.0,4.0,1040,early,reject,reject,8.0,3,1,0,0,4506,T:median=1 T:rolling=1 T:zero=0 Q:reject_nonpositive=1,14.0,3.3125
+now,mean,mix,1.0,4.0,1040,base,reject,reject,2.0,2,0,0,0,2191,T:median=1 T:rolling=0,6.0,2.1875
+now,mean,mix,1.0,4.0,1040,early,reject,reject,6.0,4,2,0,0,5922,T:median=1 T:rolling=1 Q:keep_iterable_instead_of_data=1 T:iterable=1 T:zero=0 Q:reject_nonpositive=1,6.0,2.1875
+now,mean,mix,1.0,4.0,1040,final,accept,accept,5.0,4,1,0,0,5065,T:median=1 T:rolling=1 Q:keep_iterable_instead_of_data=1 T:iterable=1 T:zero=1,6.0,2.1875
+now,worst,mix,1.0,4.0,1417,base,reject,reject,1.0,1,0,0,0,197335,T:generator=0,5.0,1.9375
+now,worst,mix,1.0,4.0,1417,early,reject,reject,4.0,3,1,0,0,685309,T:generator=1 T:list=1 Q:support_other_iterators=1 T:map=0,5.0,1.9375
+now,worst,mix,1.0,4.0,1417,final,accept,accept,5.0,4,1,0,0,842735,T:generator=1 T:list=1 Q:support_other_iterators=1 T:map=1 T:iterator=1,5.0,1.9375
+now,worst,mix,5.0,4.0,1417,early,reject,reject,8.0,3,1,0,0,685309,T:generator=1 T:list=1 T:map=0 Q:support_other_iterators=1,9.0,2.8125
+now,mean,mix,1.0,4.0,1417,base,reject,reject,1.0,1,0,0,0,197335,T:generator=0,5.0,1.9375
+now,mean,mix,1.0,4.0,1417,early,reject,reject,4.0,3,1,0,0,685309,T:generator=1 T:list=1 Q:support_other_iterators=1 T:map=0,5.0,1.9375
+now,mean,mix,1.0,4.0,1417,final,accept,accept,5.0,4,1,0,0,842735,T:generator=1 T:list=1 Q:support_other_iterators=1 T:map=1 T:iterator=1,5.0,1.9375
+now,worst,mix,1.0,4.0,1457,base,reject,reject,1.0,1,0,0,0,273313,T:explicit=0,6.0,1.96875
+now,worst,mix,1.0,4.0,1457,early,accept,accept,6.0,4,2,0,0,1838506,T:explicit=1 T:inherited=1 T:force=1 T:legacy=0 Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1,6.0,1.96875
+now,worst,mix,1.0,4.0,1457,final,accept,accept,6.0,4,2,0,0,1776706,T:explicit=1 T:inherited=1 T:force=1 T:legacy=0 Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1,6.0,1.96875
+now,worst,mix,5.0,4.0,1457,early,accept,accept,14.0,4,2,0,0,1838506,T:explicit=1 T:inherited=1 T:force=1 T:legacy=0 Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1,14.0,2.34375
+now,mean,mix,1.0,4.0,1457,base,reject,reject,1.0,1,0,0,0,273313,T:explicit=0,6.0,1.96875
+now,mean,mix,1.0,4.0,1457,early,accept,accept,6.0,4,2,0,0,1838506,T:explicit=1 T:inherited=1 T:force=1 T:legacy=0 Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1,6.0,1.96875
+now,mean,mix,1.0,4.0,1457,final,accept,accept,6.0,4,2,0,0,1776706,T:explicit=1 T:inherited=1 T:force=1 T:legacy=0 Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1,6.0,1.96875
+now,worst,front,1.0,4.0,1663,base,reject,reject,2.0,1,1,0,0,3732,Q:message_instead_of_attribute=1 T:single=0,4.0,2.444444
+now,worst,front,1.0,4.0,1663,early,reject,reject,2.0,1,1,0,0,3995,Q:message_instead_of_attribute=1 T:single=0,4.0,2.444444
+now,worst,front,1.0,4.0,1663,final,accept,accept,4.0,3,1,0,0,23275,Q:message_instead_of_attribute=1 T:single=1 T:multiple=1 T:found=1,4.0,2.444444
+now,worst,front,5.0,4.0,1663,early,reject,reject,6.0,1,1,0,0,3995,Q:message_instead_of_attribute=1 T:single=0,8.0,6.444444
+now,mean,front,1.0,4.0,1663,base,reject,reject,2.0,1,1,0,0,3732,Q:message_instead_of_attribute=1 T:single=0,4.0,2.444444
+now,mean,front,1.0,4.0,1663,early,reject,reject,2.0,1,1,0,0,3995,Q:message_instead_of_attribute=1 T:single=0,4.0,2.444444
+now,mean,front,1.0,4.0,1663,final,accept,accept,4.0,3,1,0,0,23275,Q:message_instead_of_attribute=1 T:single=1 T:multiple=1 T:found=1,4.0,2.444444
+now,worst,front,1.0,4.0,1105,base,reject,reject,2.0,1,1,0,0,24911,Q:include_read=1 T:write_space=0,5.0,2.6875
+now,worst,front,1.0,4.0,1105,early,reject,reject,3.0,2,1,0,0,59430,Q:include_read=1 T:write_space=1 T:write_tab=0,5.0,2.6875
+now,worst,front,1.0,4.0,1105,final,reject,reject,3.0,2,1,0,0,61732,Q:include_read=1 T:write_space=1 T:write_tab=0,5.0,2.6875
+now,worst,front,5.0,4.0,1105,early,reject,reject,7.0,2,1,0,0,59430,Q:include_read=1 T:write_space=1 T:write_tab=0,9.0,6.6875
+now,mean,front,1.0,4.0,1105,base,reject,reject,2.0,1,1,0,0,24911,Q:include_read=1 T:write_space=0,5.0,2.6875
+now,mean,front,1.0,4.0,1105,early,reject,reject,3.0,2,1,0,0,59430,Q:include_read=1 T:write_space=1 T:write_tab=0,5.0,2.6875
+now,mean,front,1.0,4.0,1105,final,reject,reject,3.0,2,1,0,0,61732,Q:include_read=1 T:write_space=1 T:write_tab=0,5.0,2.6875
+now,worst,front,1.0,4.0,1173,base,reject,reject,3.0,1,2,0,0,25822,Q:skip_empty=1 Q:skip_none=1 T:ordered=0,6.0,3.71875
+now,worst,front,1.0,4.0,1173,early,reject,reject,5.0,3,2,0,0,63198,Q:skip_empty=1 Q:skip_none=1 T:ordered=1 T:fallback=1 T:empty=0,6.0,3.71875
+now,worst,front,1.0,4.0,1173,final,accept,accept,6.0,4,2,0,0,90157,Q:skip_empty=1 Q:skip_none=1 T:ordered=1 T:fallback=1 T:empty=1 T:null=1,6.0,3.71875
+now,worst,front,5.0,4.0,1173,early,reject,reject,13.0,3,2,0,0,63198,Q:skip_empty=1 Q:skip_none=1 T:ordered=1 T:fallback=1 T:empty=0,14.0,11.71875
+now,mean,front,1.0,4.0,1173,base,reject,reject,3.0,1,2,0,0,25822,Q:skip_empty=1 Q:skip_none=1 T:ordered=0,6.0,3.71875
+now,mean,front,1.0,4.0,1173,early,reject,reject,5.0,3,2,0,0,63198,Q:skip_empty=1 Q:skip_none=1 T:ordered=1 T:fallback=1 T:empty=0,6.0,3.71875
+now,mean,front,1.0,4.0,1173,final,accept,accept,6.0,4,2,0,0,90157,Q:skip_empty=1 Q:skip_none=1 T:ordered=1 T:fallback=1 T:empty=1 T:null=1,6.0,3.71875
+now,worst,front,1.0,4.0,855,base,reject,reject,4.0,3,1,0,0,15160,Q:require_strict=1 T:negative=1 T:short=1 T:strict=0,5.0,2.6875
+now,worst,front,1.0,4.0,855,early,reject,reject,4.0,3,1,0,0,15047,Q:require_strict=1 T:negative=1 T:short=1 T:strict=0,5.0,2.6875
+now,worst,front,1.0,4.0,855,final,accept,accept,5.0,4,1,0,0,21361,Q:require_strict=1 T:negative=1 T:short=1 T:strict=1 T:weighted=1,5.0,2.6875
+now,worst,front,5.0,4.0,855,early,reject,reject,8.0,3,1,0,0,15047,Q:require_strict=1 T:negative=1 T:short=1 T:strict=0,9.0,6.6875
+now,mean,front,1.0,4.0,855,base,reject,reject,4.0,3,1,0,0,15160,Q:require_strict=1 T:negative=1 T:short=1 T:strict=0,5.0,2.6875
+now,mean,front,1.0,4.0,855,early,reject,reject,4.0,3,1,0,0,15047,Q:require_strict=1 T:negative=1 T:short=1 T:strict=0,5.0,2.6875
+now,mean,front,1.0,4.0,855,final,accept,accept,5.0,4,1,0,0,21361,Q:require_strict=1 T:negative=1 T:short=1 T:strict=1 T:weighted=1,5.0,2.6875
+now,worst,front,1.0,4.0,1040,base,reject,reject,4.0,2,2,0,0,2191,Q:reject_nonpositive=1 Q:keep_iterable_instead_of_data=1 T:median=1 T:rolling=0,6.0,3.8125
+now,worst,front,1.0,4.0,1040,early,reject,reject,5.0,3,2,0,0,4506,Q:reject_nonpositive=1 Q:keep_iterable_instead_of_data=1 T:median=1 T:rolling=1 T:zero=0,6.0,3.8125
+now,worst,front,1.0,4.0,1040,final,accept,accept,6.0,4,2,0,0,5065,Q:reject_nonpositive=1 Q:keep_iterable_instead_of_data=1 T:median=1 T:rolling=1 T:zero=1 T:iterable=1,6.0,3.8125
+now,worst,front,5.0,4.0,1040,early,reject,reject,13.0,3,2,0,0,4506,Q:reject_nonpositive=1 Q:keep_iterable_instead_of_data=1 T:median=1 T:rolling=1 T:zero=0,14.0,11.8125
+now,mean,front,1.0,4.0,1040,base,reject,reject,4.0,2,2,0,0,2191,Q:reject_nonpositive=1 Q:keep_iterable_instead_of_data=1 T:median=1 T:rolling=0,6.0,3.8125
+now,mean,front,1.0,4.0,1040,early,reject,reject,5.0,3,2,0,0,4506,Q:reject_nonpositive=1 Q:keep_iterable_instead_of_data=1 T:median=1 T:rolling=1 T:zero=0,6.0,3.8125
+now,mean,front,1.0,4.0,1040,final,accept,accept,6.0,4,2,0,0,5065,Q:reject_nonpositive=1 Q:keep_iterable_instead_of_data=1 T:median=1 T:rolling=1 T:zero=1 T:iterable=1,6.0,3.8125
+now,worst,front,1.0,4.0,1417,base,reject,reject,2.0,1,1,0,0,197335,Q:support_other_iterators=1 T:generator=0,5.0,2.6875
+now,worst,front,1.0,4.0,1417,early,reject,reject,4.0,3,1,0,0,685309,Q:support_other_iterators=1 T:generator=1 T:list=1 T:map=0,5.0,2.6875
+now,worst,front,1.0,4.0,1417,final,accept,accept,5.0,4,1,0,0,842735,Q:support_other_iterators=1 T:generator=1 T:list=1 T:map=1 T:iterator=1,5.0,2.6875
+now,worst,front,5.0,4.0,1417,early,reject,reject,8.0,3,1,0,0,685309,Q:support_other_iterators=1 T:generator=1 T:list=1 T:map=0,9.0,6.6875
+now,mean,front,1.0,4.0,1417,base,reject,reject,2.0,1,1,0,0,197335,Q:support_other_iterators=1 T:generator=0,5.0,2.6875
+now,mean,front,1.0,4.0,1417,early,reject,reject,4.0,3,1,0,0,685309,Q:support_other_iterators=1 T:generator=1 T:list=1 T:map=0,5.0,2.6875
+now,mean,front,1.0,4.0,1417,final,accept,accept,5.0,4,1,0,0,842735,Q:support_other_iterators=1 T:generator=1 T:list=1 T:map=1 T:iterator=1,5.0,2.6875
+now,worst,front,1.0,4.0,1457,base,reject,reject,3.0,1,2,0,0,273313,Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1 T:explicit=0,6.0,3.34375
+now,worst,front,1.0,4.0,1457,early,accept,accept,5.0,3,2,0,0,1470346,Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1 T:explicit=1 T:inherited=1 T:force=1,6.0,3.34375
+now,worst,front,1.0,4.0,1457,final,accept,accept,5.0,3,2,0,0,1417765,Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1 T:explicit=1 T:inherited=1 T:force=1,6.0,3.34375
+now,worst,front,5.0,4.0,1457,early,accept,accept,13.0,3,2,0,0,1470346,Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1 T:explicit=1 T:inherited=1 T:force=1,14.0,9.34375
+now,mean,front,1.0,4.0,1457,base,reject,reject,3.0,1,2,0,0,273313,Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1 T:explicit=0,6.0,3.34375
+now,mean,front,1.0,4.0,1457,early,accept,accept,5.0,3,2,0,0,1470346,Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1 T:explicit=1 T:inherited=1 T:force=1,6.0,3.34375
+now,mean,front,1.0,4.0,1457,final,accept,accept,5.0,3,2,0,0,1417765,Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1 T:explicit=1 T:inherited=1 T:force=1,6.0,3.34375
+now,worst,only,1.0,4.0,1663,base,reject,reject,2.0,2,0,0,0,14383,T:found=1 T:single=0,3.0,1.833333
+now,worst,only,1.0,4.0,1663,early,reject,reject,2.0,2,0,0,0,21242,T:found=1 T:single=0,3.0,1.833333
+now,worst,only,1.0,4.0,1663,final,accept,unknown,3.0,3,0,0,0,23275,T:found=1 T:single=1 T:multiple=1,3.0,1.833333
+now,worst,only,5.0,4.0,1663,early,reject,reject,2.0,2,0,0,0,21242,T:found=1 T:single=0,3.0,1.833333
+now,mean,only,1.0,4.0,1663,base,reject,reject,2.0,2,0,0,0,14383,T:found=1 T:single=0,3.0,1.833333
+now,mean,only,1.0,4.0,1663,early,reject,reject,2.0,2,0,0,0,21242,T:found=1 T:single=0,3.0,1.833333
+now,mean,only,1.0,4.0,1663,final,accept,unknown,3.0,3,0,0,0,23275,T:found=1 T:single=1 T:multiple=1,3.0,1.833333
+now,worst,only,1.0,4.0,1105,base,reject,reject,1.0,1,0,0,0,24911,T:write_space=0,4.0,1.875
+now,worst,only,1.0,4.0,1105,early,reject,reject,2.0,2,0,0,0,59430,T:write_space=1 T:write_tab=0,4.0,1.875
+now,worst,only,1.0,4.0,1105,final,reject,reject,2.0,2,0,0,0,61732,T:write_space=1 T:write_tab=0,4.0,1.875
+now,worst,only,5.0,4.0,1105,early,reject,reject,2.0,2,0,0,0,59430,T:write_space=1 T:write_tab=0,4.0,1.875
+now,mean,only,1.0,4.0,1105,base,reject,reject,1.0,1,0,0,0,24911,T:write_space=0,4.0,1.875
+now,mean,only,1.0,4.0,1105,early,reject,reject,2.0,2,0,0,0,59430,T:write_space=1 T:write_tab=0,4.0,1.875
+now,mean,only,1.0,4.0,1105,final,reject,reject,2.0,2,0,0,0,61732,T:write_space=1 T:write_tab=0,4.0,1.875
+now,worst,only,1.0,4.0,1173,base,reject,reject,1.0,1,0,0,0,25822,T:ordered=0,4.0,1.875
+now,worst,only,1.0,4.0,1173,early,reject,unknown,3.0,3,0,0,0,63198,T:ordered=1 T:fallback=1 T:empty=0,4.0,1.875
+now,worst,only,1.0,4.0,1173,final,accept,accept,4.0,4,0,0,0,90157,T:ordered=1 T:fallback=1 T:empty=1 T:null=1,4.0,1.875
+now,worst,only,5.0,4.0,1173,early,reject,unknown,3.0,3,0,0,0,63198,T:ordered=1 T:fallback=1 T:empty=0,4.0,1.875
+now,mean,only,1.0,4.0,1173,base,reject,reject,1.0,1,0,0,0,25822,T:ordered=0,4.0,1.875
+now,mean,only,1.0,4.0,1173,early,reject,unknown,3.0,3,0,0,0,63198,T:ordered=1 T:fallback=1 T:empty=0,4.0,1.875
+now,mean,only,1.0,4.0,1173,final,accept,accept,4.0,4,0,0,0,90157,T:ordered=1 T:fallback=1 T:empty=1 T:null=1,4.0,1.875
+now,worst,only,1.0,4.0,855,base,reject,unknown,3.0,3,0,0,0,15160,T:negative=1 T:short=1 T:strict=0,4.0,1.875
+now,worst,only,1.0,4.0,855,early,reject,unknown,3.0,3,0,0,0,15047,T:negative=1 T:short=1 T:strict=0,4.0,1.875
+now,worst,only,1.0,4.0,855,final,accept,accept,4.0,4,0,0,0,21361,T:negative=1 T:short=1 T:strict=1 T:weighted=1,4.0,1.875
+now,worst,only,5.0,4.0,855,early,reject,unknown,3.0,3,0,0,0,15047,T:negative=1 T:short=1 T:strict=0,4.0,1.875
+now,mean,only,1.0,4.0,855,base,reject,unknown,3.0,3,0,0,0,15160,T:negative=1 T:short=1 T:strict=0,4.0,1.875
+now,mean,only,1.0,4.0,855,early,reject,unknown,3.0,3,0,0,0,15047,T:negative=1 T:short=1 T:strict=0,4.0,1.875
+now,mean,only,1.0,4.0,855,final,accept,accept,4.0,4,0,0,0,21361,T:negative=1 T:short=1 T:strict=1 T:weighted=1,4.0,1.875
+now,worst,only,1.0,4.0,1040,base,reject,reject,2.0,2,0,0,0,2191,T:median=1 T:rolling=0,5.0,2.0625
+now,worst,only,1.0,4.0,1040,early,reject,unknown,4.0,4,0,0,0,5922,T:median=1 T:rolling=1 T:iterable=1 T:zero=0,5.0,2.0625
+now,worst,only,1.0,4.0,1040,final,accept,unknown,5.0,5,0,0,0,5991,T:median=1 T:rolling=1 T:iterable=1 T:zero=1 T:data=0,5.0,2.0625
+now,worst,only,5.0,4.0,1040,early,reject,unknown,4.0,4,0,0,0,5922,T:median=1 T:rolling=1 T:iterable=1 T:zero=0,5.0,2.0625
+now,mean,only,1.0,4.0,1040,base,reject,reject,2.0,2,0,0,0,2191,T:median=1 T:rolling=0,5.0,2.0625
+now,mean,only,1.0,4.0,1040,early,reject,unknown,4.0,4,0,0,0,5922,T:median=1 T:rolling=1 T:iterable=1 T:zero=0,5.0,2.0625
+now,mean,only,1.0,4.0,1040,final,accept,unknown,5.0,5,0,0,0,5991,T:median=1 T:rolling=1 T:iterable=1 T:zero=1 T:data=0,5.0,2.0625
+now,worst,only,1.0,4.0,1417,base,reject,reject,1.0,1,0,0,0,197335,T:generator=0,4.0,1.875
+now,worst,only,1.0,4.0,1417,early,reject,unknown,3.0,3,0,0,0,685309,T:generator=1 T:list=1 T:map=0,4.0,1.875
+now,worst,only,1.0,4.0,1417,final,accept,accept,4.0,4,0,0,0,842735,T:generator=1 T:list=1 T:map=1 T:iterator=1,4.0,1.875
+now,worst,only,5.0,4.0,1417,early,reject,unknown,3.0,3,0,0,0,685309,T:generator=1 T:list=1 T:map=0,4.0,1.875
+now,mean,only,1.0,4.0,1417,base,reject,reject,1.0,1,0,0,0,197335,T:generator=0,4.0,1.875
+now,mean,only,1.0,4.0,1417,early,reject,unknown,3.0,3,0,0,0,685309,T:generator=1 T:list=1 T:map=0,4.0,1.875
+now,mean,only,1.0,4.0,1417,final,accept,accept,4.0,4,0,0,0,842735,T:generator=1 T:list=1 T:map=1 T:iterator=1,4.0,1.875
+now,worst,only,1.0,4.0,1457,base,reject,reject,1.0,1,0,0,0,273313,T:explicit=0,4.0,1.875
+now,worst,only,1.0,4.0,1457,early,accept,unknown,4.0,4,0,0,0,1838506,T:explicit=1 T:inherited=1 T:force=1 T:legacy=0,4.0,1.875
+now,worst,only,1.0,4.0,1457,final,accept,unknown,4.0,4,0,0,0,1776706,T:explicit=1 T:inherited=1 T:force=1 T:legacy=0,4.0,1.875
+now,worst,only,5.0,4.0,1457,early,accept,unknown,4.0,4,0,0,0,1838506,T:explicit=1 T:inherited=1 T:force=1 T:legacy=0,4.0,1.875
+now,mean,only,1.0,4.0,1457,base,reject,reject,1.0,1,0,0,0,273313,T:explicit=0,4.0,1.875
+now,mean,only,1.0,4.0,1457,early,accept,unknown,4.0,4,0,0,0,1838506,T:explicit=1 T:inherited=1 T:force=1 T:legacy=0,4.0,1.875
+now,mean,only,1.0,4.0,1457,final,accept,unknown,4.0,4,0,0,0,1776706,T:explicit=1 T:inherited=1 T:force=1 T:legacy=0,4.0,1.875
+now,worst,all,1.0,4.0,1663,base,reject,reject,2.0,1,1,0,0,3732,Q:message_instead_of_attribute=1 T:single=0,4.0,2.444444
+now,worst,all,1.0,4.0,1663,early,reject,reject,2.0,1,1,0,0,3995,Q:message_instead_of_attribute=1 T:single=0,4.0,2.444444
+now,worst,all,1.0,4.0,1663,final,accept,accept,4.0,3,1,0,0,23275,Q:message_instead_of_attribute=1 T:single=1 T:multiple=1 T:found=1,4.0,2.444444
+now,worst,all,5.0,4.0,1663,early,reject,reject,6.0,1,1,0,0,3995,Q:message_instead_of_attribute=1 T:single=0,8.0,6.444444
+now,mean,all,1.0,4.0,1663,base,reject,reject,2.0,1,1,0,0,3732,Q:message_instead_of_attribute=1 T:single=0,4.0,2.444444
+now,mean,all,1.0,4.0,1663,early,reject,reject,2.0,1,1,0,0,3995,Q:message_instead_of_attribute=1 T:single=0,4.0,2.444444
+now,mean,all,1.0,4.0,1663,final,accept,accept,4.0,3,1,0,0,23275,Q:message_instead_of_attribute=1 T:single=1 T:multiple=1 T:found=1,4.0,2.444444
+now,worst,all,1.0,4.0,1105,base,reject,reject,2.0,1,1,0,0,24911,Q:include_read=1 T:write_space=0,5.0,2.6875
+now,worst,all,1.0,4.0,1105,early,reject,reject,3.0,2,1,0,0,59430,Q:include_read=1 T:write_space=1 T:write_tab=0,5.0,2.6875
+now,worst,all,1.0,4.0,1105,final,reject,reject,3.0,2,1,0,0,61732,Q:include_read=1 T:write_space=1 T:write_tab=0,5.0,2.6875
+now,worst,all,5.0,4.0,1105,early,reject,reject,7.0,2,1,0,0,59430,Q:include_read=1 T:write_space=1 T:write_tab=0,9.0,6.6875
+now,mean,all,1.0,4.0,1105,base,reject,reject,2.0,1,1,0,0,24911,Q:include_read=1 T:write_space=0,5.0,2.6875
+now,mean,all,1.0,4.0,1105,early,reject,reject,3.0,2,1,0,0,59430,Q:include_read=1 T:write_space=1 T:write_tab=0,5.0,2.6875
+now,mean,all,1.0,4.0,1105,final,reject,reject,3.0,2,1,0,0,61732,Q:include_read=1 T:write_space=1 T:write_tab=0,5.0,2.6875
+now,worst,all,1.0,4.0,1173,base,reject,reject,3.0,1,2,0,0,25822,Q:skip_empty=1 Q:skip_none=1 T:ordered=0,6.0,3.71875
+now,worst,all,1.0,4.0,1173,early,reject,reject,5.0,3,2,0,0,63198,Q:skip_empty=1 Q:skip_none=1 T:ordered=1 T:fallback=1 T:empty=0,6.0,3.71875
+now,worst,all,1.0,4.0,1173,final,accept,accept,6.0,4,2,0,0,90157,Q:skip_empty=1 Q:skip_none=1 T:ordered=1 T:fallback=1 T:empty=1 T:null=1,6.0,3.71875
+now,worst,all,5.0,4.0,1173,early,reject,reject,13.0,3,2,0,0,63198,Q:skip_empty=1 Q:skip_none=1 T:ordered=1 T:fallback=1 T:empty=0,14.0,11.71875
+now,mean,all,1.0,4.0,1173,base,reject,reject,3.0,1,2,0,0,25822,Q:skip_empty=1 Q:skip_none=1 T:ordered=0,6.0,3.71875
+now,mean,all,1.0,4.0,1173,early,reject,reject,5.0,3,2,0,0,63198,Q:skip_empty=1 Q:skip_none=1 T:ordered=1 T:fallback=1 T:empty=0,6.0,3.71875
+now,mean,all,1.0,4.0,1173,final,accept,accept,6.0,4,2,0,0,90157,Q:skip_empty=1 Q:skip_none=1 T:ordered=1 T:fallback=1 T:empty=1 T:null=1,6.0,3.71875
+now,worst,all,1.0,4.0,855,base,reject,reject,4.0,3,1,0,0,15160,Q:require_strict=1 T:negative=1 T:short=1 T:strict=0,5.0,2.6875
+now,worst,all,1.0,4.0,855,early,reject,reject,4.0,3,1,0,0,15047,Q:require_strict=1 T:negative=1 T:short=1 T:strict=0,5.0,2.6875
+now,worst,all,1.0,4.0,855,final,accept,accept,5.0,4,1,0,0,21361,Q:require_strict=1 T:negative=1 T:short=1 T:strict=1 T:weighted=1,5.0,2.6875
+now,worst,all,5.0,4.0,855,early,reject,reject,8.0,3,1,0,0,15047,Q:require_strict=1 T:negative=1 T:short=1 T:strict=0,9.0,6.6875
+now,mean,all,1.0,4.0,855,base,reject,reject,4.0,3,1,0,0,15160,Q:require_strict=1 T:negative=1 T:short=1 T:strict=0,5.0,2.6875
+now,mean,all,1.0,4.0,855,early,reject,reject,4.0,3,1,0,0,15047,Q:require_strict=1 T:negative=1 T:short=1 T:strict=0,5.0,2.6875
+now,mean,all,1.0,4.0,855,final,accept,accept,5.0,4,1,0,0,21361,Q:require_strict=1 T:negative=1 T:short=1 T:strict=1 T:weighted=1,5.0,2.6875
+now,worst,all,1.0,4.0,1040,base,reject,reject,4.0,2,2,0,0,2191,Q:reject_nonpositive=1 Q:keep_iterable_instead_of_data=1 T:median=1 T:rolling=0,6.0,3.8125
+now,worst,all,1.0,4.0,1040,early,reject,reject,5.0,3,2,0,0,4506,Q:reject_nonpositive=1 Q:keep_iterable_instead_of_data=1 T:median=1 T:rolling=1 T:zero=0,6.0,3.8125
+now,worst,all,1.0,4.0,1040,final,accept,accept,6.0,4,2,0,0,5065,Q:reject_nonpositive=1 Q:keep_iterable_instead_of_data=1 T:median=1 T:rolling=1 T:zero=1 T:iterable=1,6.0,3.8125
+now,worst,all,5.0,4.0,1040,early,reject,reject,13.0,3,2,0,0,4506,Q:reject_nonpositive=1 Q:keep_iterable_instead_of_data=1 T:median=1 T:rolling=1 T:zero=0,14.0,11.8125
+now,mean,all,1.0,4.0,1040,base,reject,reject,4.0,2,2,0,0,2191,Q:reject_nonpositive=1 Q:keep_iterable_instead_of_data=1 T:median=1 T:rolling=0,6.0,3.8125
+now,mean,all,1.0,4.0,1040,early,reject,reject,5.0,3,2,0,0,4506,Q:reject_nonpositive=1 Q:keep_iterable_instead_of_data=1 T:median=1 T:rolling=1 T:zero=0,6.0,3.8125
+now,mean,all,1.0,4.0,1040,final,accept,accept,6.0,4,2,0,0,5065,Q:reject_nonpositive=1 Q:keep_iterable_instead_of_data=1 T:median=1 T:rolling=1 T:zero=1 T:iterable=1,6.0,3.8125
+now,worst,all,1.0,4.0,1417,base,reject,reject,2.0,1,1,0,0,197335,Q:support_other_iterators=1 T:generator=0,5.0,2.6875
+now,worst,all,1.0,4.0,1417,early,reject,reject,4.0,3,1,0,0,685309,Q:support_other_iterators=1 T:generator=1 T:list=1 T:map=0,5.0,2.6875
+now,worst,all,1.0,4.0,1417,final,accept,accept,5.0,4,1,0,0,842735,Q:support_other_iterators=1 T:generator=1 T:list=1 T:map=1 T:iterator=1,5.0,2.6875
+now,worst,all,5.0,4.0,1417,early,reject,reject,8.0,3,1,0,0,685309,Q:support_other_iterators=1 T:generator=1 T:list=1 T:map=0,9.0,6.6875
+now,mean,all,1.0,4.0,1417,base,reject,reject,2.0,1,1,0,0,197335,Q:support_other_iterators=1 T:generator=0,5.0,2.6875
+now,mean,all,1.0,4.0,1417,early,reject,reject,4.0,3,1,0,0,685309,Q:support_other_iterators=1 T:generator=1 T:list=1 T:map=0,5.0,2.6875
+now,mean,all,1.0,4.0,1417,final,accept,accept,5.0,4,1,0,0,842735,Q:support_other_iterators=1 T:generator=1 T:list=1 T:map=1 T:iterator=1,5.0,2.6875
+now,worst,all,1.0,4.0,1457,base,reject,reject,3.0,1,2,0,0,273313,Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1 T:explicit=0,6.0,3.84375
+now,worst,all,1.0,4.0,1457,early,accept,accept,5.0,3,2,0,0,1470346,Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1 T:explicit=1 T:inherited=1 T:force=1,6.0,3.84375
+now,worst,all,1.0,4.0,1457,final,accept,accept,5.0,3,2,0,0,1417765,Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1 T:explicit=1 T:inherited=1 T:force=1,6.0,3.84375
+now,worst,all,5.0,4.0,1457,early,accept,accept,13.0,3,2,0,0,1470346,Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1 T:explicit=1 T:inherited=1 T:force=1,14.0,11.84375
+now,mean,all,1.0,4.0,1457,base,reject,reject,3.0,1,2,0,0,273313,Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1 T:explicit=0,6.0,3.84375
+now,mean,all,1.0,4.0,1457,early,accept,accept,5.0,3,2,0,0,1470346,Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1 T:explicit=1 T:inherited=1 T:force=1,6.0,3.84375
+now,mean,all,1.0,4.0,1457,final,accept,accept,5.0,3,2,0,0,1417765,Q:hypothesis_waives_legacy=1 Q:airflow_waives_legacy=1 T:explicit=1 T:inherited=1 T:force=1,6.0,3.84375

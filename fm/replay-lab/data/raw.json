@@ -1,0 +1,543 @@
+{
+  "855": {
+    "base": {
+      "sha": "7e46c39ea5d73b80f36ef2faf266e10108029b02",
+      "raw": {
+        "negative": {
+          "error": "ValueError",
+          "detail": "Stop argument for islice() must be None or an integer: 0 <= x <= sys.maxsize."
+        },
+        "short": [
+          1,
+          2
+        ],
+        "strict": {
+          "error": "TypeError",
+          "detail": "sample() got an unexpected keyword argument 'strict'"
+        },
+        "weighted": {
+          "error": "TypeError",
+          "detail": "sample() got an unexpected keyword argument 'strict'"
+        }
+      },
+      "extra": {}
+    },
+    "early": {
+      "sha": "6675c748ceec46aa24ba9caa30308bdb320e2ab7",
+      "raw": {
+        "negative": {
+          "error": "ValueError",
+          "detail": "k must be non-negative"
+        },
+        "short": [
+          1,
+          2
+        ],
+        "strict": {
+          "error": "TypeError",
+          "detail": "sample() got an unexpected keyword argument 'strict'"
+        },
+        "weighted": {
+          "error": "TypeError",
+          "detail": "sample() got an unexpected keyword argument 'strict'"
+        }
+      },
+      "extra": {}
+    },
+    "final": {
+      "sha": "cbb051842cc2165e87e267d38f6c61a8a13415da",
+      "raw": {
+        "negative": {
+          "error": "ValueError",
+          "detail": "k must be non-negative"
+        },
+        "short": [
+          1,
+          2
+        ],
+        "strict": {
+          "error": "ValueError",
+          "detail": "Sample larger than population"
+        },
+        "weighted": {
+          "error": "ValueError",
+          "detail": "Sample larger than population"
+        }
+      },
+      "extra": {}
+    }
+  },
+  "1040": {
+    "base": {
+      "sha": "306aa37b5134096822d221741eab9da08d8779ef",
+      "raw": {
+        "median": [
+          5,
+          7.0,
+          5,
+          7.0
+        ],
+        "rolling": {
+          "error": "TypeError",
+          "detail": "_running_median_minheap_only() got an unexpected keyword argument 'window'"
+        },
+        "zero": {
+          "error": "TypeError",
+          "detail": "_running_median_minheap_only() got an unexpected keyword argument 'window'"
+        },
+        "iterable": [
+          5,
+          7.0,
+          5,
+          7.0
+        ],
+        "data": {
+          "error": "TypeError",
+          "detail": "_running_median_minheap_only() got an unexpected keyword argument 'data'"
+        }
+      },
+      "extra": {}
+    },
+    "early": {
+      "sha": "5c8336c5f3a7cbc07fd1d1d4a85cd1d833218bfd",
+      "raw": {
+        "median": [
+          5,
+          7.0,
+          5,
+          7.0
+        ],
+        "rolling": [
+          5,
+          7.0,
+          5,
+          9
+        ],
+        "zero": {
+          "error": "IndexError",
+          "detail": "list index out of range"
+        },
+        "iterable": [
+          5,
+          7.0,
+          5,
+          7.0
+        ],
+        "data": {
+          "error": "TypeError",
+          "detail": "running_median() got an unexpected keyword argument 'data'"
+        }
+      },
+      "extra": {}
+    },
+    "final": {
+      "sha": "262fcaf3085a9f4af4e8120bc9c6e9aeab947f7c",
+      "raw": {
+        "median": [
+          5,
+          7.0,
+          5,
+          7.0
+        ],
+        "rolling": [
+          5,
+          7.0,
+          5,
+          9
+        ],
+        "zero": {
+          "error": "ValueError",
+          "detail": "Window size should be positive"
+        },
+        "iterable": [
+          5,
+          7.0,
+          5,
+          7.0
+        ],
+        "data": {
+          "error": "TypeError",
+          "detail": "running_median() got an unexpected keyword argument 'data'"
+        }
+      },
+      "extra": {}
+    }
+  },
+  "1105": {
+    "base": {
+      "sha": "2f87363410f3c904e107e85ca10b9f84902db93f",
+      "raw": {
+        "write_space": "#: a b.py:3",
+        "write_tab": "#: a       b.py:3",
+        "read_space": [
+          [
+            "\u2068a",
+            null
+          ],
+          [
+            "b.py\u2069",
+            3
+          ]
+        ],
+        "read_tab": [
+          [
+            "\u2068a",
+            null
+          ],
+          [
+            "b.py\u2069",
+            3
+          ]
+        ]
+      },
+      "extra": {
+        "roundtrip_space": [
+          [
+            "a",
+            null
+          ],
+          [
+            "b.py",
+            3
+          ]
+        ],
+        "roundtrip_tab": [
+          [
+            "a",
+            null
+          ],
+          [
+            "b.py",
+            3
+          ]
+        ]
+      }
+    },
+    "early": {
+      "sha": "3a4466f6249436cbaebb25562ee8c0dbbb5fa725",
+      "raw": {
+        "write_space": "#: \u2068a b.py\u2069:3",
+        "write_tab": "#: \u2068a      b.py\u2069:3",
+        "read_space": [
+          [
+            "\u2068a",
+            null
+          ],
+          [
+            "b.py\u2069",
+            3
+          ]
+        ],
+        "read_tab": [
+          [
+            "\u2068a",
+            null
+          ],
+          [
+            "b.py\u2069",
+            3
+          ]
+        ]
+      },
+      "extra": {
+        "roundtrip_space": [
+          [
+            "\u2068a",
+            null
+          ],
+          [
+            "b.py\u2069",
+            3
+          ]
+        ],
+        "roundtrip_tab": [
+          [
+            "\u2068a",
+            null
+          ],
+          [
+            "b.py\u2069",
+            3
+          ]
+        ]
+      }
+    },
+    "final": {
+      "sha": "f9f15fa39d16f3be1a2b9be44666a0202f9abd3f",
+      "raw": {
+        "write_space": "#: \u2068a b.py\u2069:3",
+        "write_tab": "#: \u2068a      b.py\u2069:3",
+        "read_space": [
+          [
+            "a b.py",
+            3
+          ]
+        ],
+        "read_tab": [
+          [
+            "a\tb.py",
+            3
+          ]
+        ]
+      },
+      "extra": {
+        "roundtrip_space": [
+          [
+            "a b.py",
+            3
+          ]
+        ],
+        "roundtrip_tab": [
+          [
+            "a      b.py",
+            3
+          ]
+        ]
+      }
+    }
+  },
+  "1173": {
+    "base": {
+      "sha": "0c1091c9de9543e30bc4b845eb10b5bf84516d7b",
+      "raw": {
+        "ordered": {
+          "error": "TypeError",
+          "detail": "str expected, not list"
+        },
+        "fallback": {
+          "error": "TypeError",
+          "detail": "str expected, not list"
+        },
+        "empty": {
+          "error": "TypeError",
+          "detail": "str expected, not list"
+        },
+        "null": {
+          "error": "TypeError",
+          "detail": "str expected, not list"
+        }
+      },
+      "extra": {}
+    },
+    "early": {
+      "sha": "22e39d0fe58084ed08129f9931f357aa3403e48c",
+      "raw": {
+        "ordered": [
+          "fi_FI",
+          [
+            "LC_MONETARY"
+          ]
+        ],
+        "fallback": [
+          "fr_FR",
+          [
+            "UNSET",
+            "LC_NUMERIC"
+          ]
+        ],
+        "empty": [
+          "fr_FR",
+          [
+            "",
+            "LC_NUMERIC"
+          ]
+        ],
+        "null": {
+          "error": "TypeError",
+          "detail": "str expected, not NoneType"
+        }
+      },
+      "extra": {}
+    },
+    "final": {
+      "sha": "56ef7c7f578a904917464c187e399abb762bd5e3",
+      "raw": {
+        "ordered": [
+          "fi_FI",
+          [
+            "LC_MONETARY"
+          ]
+        ],
+        "fallback": [
+          "fr_FR",
+          [
+            "UNSET",
+            "LC_NUMERIC"
+          ]
+        ],
+        "empty": [
+          "fr_FR",
+          [
+            "LC_NUMERIC"
+          ]
+        ],
+        "null": [
+          "fr_FR",
+          [
+            "LC_NUMERIC"
+          ]
+        ]
+      },
+      "extra": {}
+    }
+  },
+  "1417": {
+    "base": {
+      "sha": "19943b775d40c018e844f2cb1728442f58112a3b",
+      "raw": {
+        "generator": {
+          "error": "TypeError",
+          "detail": "prepare.<locals>.run.<locals>.C.__init__() got an unexpected keyword argument 'x'"
+        },
+        "list": 7,
+        "map": {
+          "error": "TypeError",
+          "detail": "prepare.<locals>.run.<locals>.C.__init__() got an unexpected keyword argument 'x'"
+        },
+        "iterator": {
+          "error": "TypeError",
+          "detail": "prepare.<locals>.run.<locals>.C.__init__() got an unexpected keyword argument 'x'"
+        }
+      },
+      "extra": {}
+    },
+    "early": {
+      "sha": "f0beb60f55b00837c7500f5462c4a8417ea639e4",
+      "raw": {
+        "generator": 7,
+        "list": 7,
+        "map": {
+          "error": "TypeError",
+          "detail": "prepare.<locals>.run.<locals>.C.__init__() got an unexpected keyword argument 'x'"
+        },
+        "iterator": {
+          "error": "TypeError",
+          "detail": "prepare.<locals>.run.<locals>.C.__init__() got an unexpected keyword argument 'x'"
+        }
+      },
+      "extra": {}
+    },
+    "final": {
+      "sha": "017f9a984fab30fdf5774e966d481d4f49d07573",
+      "raw": {
+        "generator": 7,
+        "list": 7,
+        "map": 7,
+        "iterator": 7
+      },
+      "extra": {}
+    }
+  },
+  "1457": {
+    "base": {
+      "sha": "199cd548e11197147b9e7438e13c11c621b7b173",
+      "raw": {
+        "explicit": {
+          "error": "TypeError",
+          "detail": "prepare.<locals>.run.<locals>.E.__init__() takes 1 positional argument but 2 were given"
+        },
+        "inherited": {
+          "error": "TypeError",
+          "detail": "prepare.<locals>.run.<locals>.Child.__init__() takes 1 positional argument but 2 positional arguments (and 1 keyword-only argument) were given"
+        },
+        "force": {
+          "error": "TypeError",
+          "detail": "define() got an unexpected keyword argument 'force_kw_only'"
+        },
+        "legacy": [
+          2,
+          1,
+          3
+        ]
+      },
+      "extra": {}
+    },
+    "early": {
+      "sha": "d19e54336ea222f2543ef562d7795a73d65994de",
+      "raw": {
+        "explicit": 7,
+        "inherited": 3,
+        "force": [
+          2,
+          1,
+          3
+        ],
+        "legacy": {
+          "error": "ValueError",
+          "detail": "No mandatory attributes allowed after an attribute with a default value or factory.  Attribute in question: Attribute(name='c', default=NOTHING, validator=None, repr=True, eq=True, eq_key=None, order=True, order_key=None"
+        }
+      },
+      "extra": {}
+    },
+    "final": {
+      "sha": "cc4517dcc4017059e1d8bb38de713c23dec9727d",
+      "raw": {
+        "explicit": 7,
+        "inherited": 3,
+        "force": [
+          2,
+          1,
+          3
+        ],
+        "legacy": {
+          "error": "ValueError",
+          "detail": "No mandatory attributes allowed after an attribute with a default value or factory.  Attribute in question: Attribute(name='c', default=NOTHING, validator=None, repr=True, eq=True, eq_key=None, order=True, order_key=None"
+        }
+      },
+      "extra": {}
+    }
+  },
+  "1663": {
+    "base": {
+      "sha": "b08cd4bc64bb980df86ed2876978ae5735572280",
+      "raw": {
+        "found": "hello",
+        "single": [
+          "absent.html",
+          "absent.html",
+          null
+        ],
+        "multiple": [
+          "absent.html",
+          "absent.html",
+          null
+        ]
+      },
+      "extra": {}
+    },
+    "early": {
+      "sha": "b8f7482ea736abfd3ae5569723817345492cc132",
+      "raw": {
+        "found": "hello",
+        "single": [
+          "absent.html not found in the following search path(s): ['one']",
+          "absent.html not found in the following search path(s): ['one']",
+          null
+        ],
+        "multiple": [
+          "absent.html not found in the following search path(s): ['one', 'two']",
+          "absent.html not found in the following search path(s): ['one', 'two']",
+          null
+        ]
+      },
+      "extra": {}
+    },
+    "final": {
+      "sha": "227edfd372f174fdae1ff74972de6a532af6c76e",
+      "raw": {
+        "found": "hello",
+        "single": [
+          "absent.html",
+          "'absent.html' not found in search path: 'one'",
+          null
+        ],
+        "multiple": [
+          "absent.html",
+          "'absent.html' not found in search paths: 'one', 'two'",
+          null
+        ]
+      },
+      "extra": {}
+    }
+  }
+}

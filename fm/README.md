@@ -1,5 +1,7 @@
 # FM 2027　需求晚确认时，哪些兼容性测试必须留下？
 
+**FM 第七轮**　[什么时候先测试，什么时候问用户？](replay-lab/README.md) · [七个真实 PR](replay-lab/CASES.md) · [算法与适用范围](replay-lab/DESIGN.md) · [逐步回放](replay-lab/results/paths.csv)
+
 **FM 第六轮**　[多次询问能省多少验证成本？](multi/README.md) · [任意询问次数的紧上界](multi/THEORY.md) · [Lean 证明](multi/proof/) · [反例与创新性](multi/PRIOR.md)
 
 **FM 第五轮**　[一次需求澄清应该何时问？](chain/README.md) · [任意长度和价格下的充要条件与紧界](chain/THEORY.md) · [Lean 证明](chain/proof/) · [反例与创新性](chain/PRIOR.md)
