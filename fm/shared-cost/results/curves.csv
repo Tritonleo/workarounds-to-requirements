@@ -1,0 +1,10 @@
+project,scope,r_min,r_2x,r_opt,free,curve
+setuptools,routes,1,1,1,556670,inf/556670/556670
+setuptools,layered,1,2,2,556670,inf/1113446/556670/556670
+setuptools,bundle,1,2,2,556670,inf/1113446/556670
+flit_core,routes,1,1,1,149424,inf/149424/149424
+flit_core,layered,1,1,2,149424,inf/288543/149424/149424
+flit_core,bundle,1,1,2,149424,inf/288543/149424
+poetry-core,routes,1,1,1,638462,inf/638462/638462
+poetry-core,layered,1,1,2,638462,inf/1270418/638462/638462
+poetry-core,bundle,1,1,2,638462,inf/1270418/638462

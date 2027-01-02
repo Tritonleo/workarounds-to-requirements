@@ -1,0 +1,385 @@
+project,scope,stage,b,required,solver,path,result,us,extra,extra_q
+setuptools,routes,base,0,S,exact,D F S Q0,1,1135049,556402,0
+setuptools,routes,base,0,S,old,D F S R Q0,1,1691608,1112961,0
+setuptools,routes,base,0,S,locked,D F S R Q0,1,1691608,1112961,0
+setuptools,routes,base,0,S,safe,D F S Q0,1,1135049,556402,0
+setuptools,routes,base,1,S R M,exact,D F S Q0 R,0,1691608,556402,0
+setuptools,routes,base,1,S R M,old,D F S R Q0,0,1691608,556402,0
+setuptools,routes,base,1,S R M,locked,D F S R Q0,0,1691608,556402,0
+setuptools,routes,base,1,S R M,safe,D F S Q0 R,0,1691608,556402,0
+setuptools,routes,base,2,S D F,exact,D F S Q0,1,1135049,0,0
+setuptools,routes,base,2,S D F,old,D F S R Q0,1,1691608,556559,0
+setuptools,routes,base,2,S D F,locked,D F S R Q0,1,1691608,556559,0
+setuptools,routes,base,2,S D F,safe,D F S Q0,1,1135049,0,0
+setuptools,routes,base,3,S R M D F,exact,D F S Q0 R,0,1691608,556402,0
+setuptools,routes,base,3,S R M D F,old,D F S R Q0,0,1691608,556402,0
+setuptools,routes,base,3,S R M D F,locked,D F S R Q0,0,1691608,556402,0
+setuptools,routes,base,3,S R M D F,safe,D F S Q0 R,0,1691608,556402,0
+setuptools,routes,new,0,S,exact,D F Q1 S Q0,1,1135049,556402,1
+setuptools,routes,new,0,S,old,D F S R Q1 Q0,1,1691608,1112961,1
+setuptools,routes,new,0,S,locked,D F S R Q1 Q0,1,1691608,1112961,1
+setuptools,routes,new,0,S,safe,D F Q1 S Q0,1,1135049,556402,1
+setuptools,routes,new,1,S R M,exact,D F Q1 S Q0 R M,1,1692093,556402,1
+setuptools,routes,new,1,S R M,old,D F S R Q1 Q0 M,1,1692093,556402,1
+setuptools,routes,new,1,S R M,locked,D F S R Q1 Q0 M,1,1692093,556402,1
+setuptools,routes,new,1,S R M,safe,D F Q1 S Q0 R M,1,1692093,556402,1
+setuptools,routes,new,2,S D F,exact,D F Q1,0,556402,0,0
+setuptools,routes,new,2,S D F,old,D F S R Q1,0,1691608,1135206,0
+setuptools,routes,new,2,S D F,locked,D F S R Q1,0,1691608,1135206,0
+setuptools,routes,new,2,S D F,safe,D F Q1,0,556402,0,0
+setuptools,routes,new,3,S R M D F,exact,D F Q1,0,556402,0,0
+setuptools,routes,new,3,S R M D F,old,D F S R Q1,0,1691608,1135206,0
+setuptools,routes,new,3,S R M D F,locked,D F S R Q1,0,1691608,1135206,0
+setuptools,routes,new,3,S R M D F,safe,D F Q1,0,556402,0,0
+setuptools,layered,base,0,S,exact,S Q2,1,578647,0,0
+setuptools,layered,base,0,S,old,D F S R Q0,1,1691608,1112961,0
+setuptools,layered,base,0,S,locked,D F S R Q0,1,1691608,1112961,0
+setuptools,layered,base,0,S,safe,D F S Q0,1,1135049,556402,0
+setuptools,layered,base,1,S,exact,S Q2,1,578647,0,0
+setuptools,layered,base,1,S,old,D F S R Q0 Q2,1,1691608,1112961,1
+setuptools,layered,base,1,S,locked,D F S R Q0 Q2,1,1691608,1112961,1
+setuptools,layered,base,1,S,safe,D F S Q0 R Q2,1,1691608,1112961,1
+setuptools,layered,base,2,S,exact,S Q2,1,578647,0,0
+setuptools,layered,base,2,S,old,D F S R Q0,1,1691608,1112961,0
+setuptools,layered,base,2,S,locked,D F S R Q0,1,1691608,1112961,0
+setuptools,layered,base,2,S,safe,D F S Q0,1,1135049,556402,0
+setuptools,layered,base,3,S,exact,S Q2,1,578647,0,0
+setuptools,layered,base,3,S,old,D F S R Q0 Q2,1,1691608,1112961,1
+setuptools,layered,base,3,S,locked,D F S R Q0 Q2,1,1691608,1112961,1
+setuptools,layered,base,3,S,safe,D F S Q0 R Q2,1,1691608,1112961,1
+setuptools,layered,base,4,S,exact,S Q2 D F R Q0,1,1691608,1112961,1
+setuptools,layered,base,4,S,old,D F S R Q0,1,1691608,1112961,0
+setuptools,layered,base,4,S,locked,D F S R Q0,1,1691608,1112961,0
+setuptools,layered,base,4,S,safe,D F S Q0,1,1135049,556402,0
+setuptools,layered,base,5,S R M,exact,S Q2 D F R Q0,0,1691608,556402,0
+setuptools,layered,base,5,S R M,old,D F S R Q0 Q2,0,1691608,556402,0
+setuptools,layered,base,5,S R M,locked,D F S R Q0 Q2,0,1691608,556402,0
+setuptools,layered,base,5,S R M,safe,D F S Q0 R Q2,0,1691608,556402,0
+setuptools,layered,base,6,S D F,exact,S Q2 D F R Q0,1,1691608,556559,1
+setuptools,layered,base,6,S D F,old,D F S R Q0,1,1691608,556559,0
+setuptools,layered,base,6,S D F,locked,D F S R Q0,1,1691608,556559,0
+setuptools,layered,base,6,S D F,safe,D F S Q0,1,1135049,0,0
+setuptools,layered,base,7,S R M D F,exact,S Q2 D F R Q0,0,1691608,556402,0
+setuptools,layered,base,7,S R M D F,old,D F S R Q0 Q2,0,1691608,556402,0
+setuptools,layered,base,7,S R M D F,locked,D F S R Q0 Q2,0,1691608,556402,0
+setuptools,layered,base,7,S R M D F,safe,D F S Q0 R Q2,0,1691608,556402,0
+setuptools,layered,new,0,S,exact,S Q2,1,578647,0,0
+setuptools,layered,new,0,S,old,D F S R Q2,1,1691608,1112961,0
+setuptools,layered,new,0,S,locked,D F S R Q2,1,1691608,1112961,0
+setuptools,layered,new,0,S,safe,D F S Q2,1,1135049,556402,0
+setuptools,layered,new,1,S,exact,S Q2,1,578647,0,0
+setuptools,layered,new,1,S,old,D F S R Q2,1,1691608,1112961,0
+setuptools,layered,new,1,S,locked,D F S R Q2,1,1691608,1112961,0
+setuptools,layered,new,1,S,safe,D F S Q2,1,1135049,556402,0
+setuptools,layered,new,2,S,exact,S Q2,1,578647,0,0
+setuptools,layered,new,2,S,old,D F S R Q2,1,1691608,1112961,0
+setuptools,layered,new,2,S,locked,D F S R Q2,1,1691608,1112961,0
+setuptools,layered,new,2,S,safe,D F S Q2,1,1135049,556402,0
+setuptools,layered,new,3,S,exact,S Q2,1,578647,0,0
+setuptools,layered,new,3,S,old,D F S R Q2,1,1691608,1112961,0
+setuptools,layered,new,3,S,locked,D F S R Q2,1,1691608,1112961,0
+setuptools,layered,new,3,S,safe,D F S Q2,1,1135049,556402,0
+setuptools,layered,new,4,S,exact,S Q2 D F Q1 R M,1,1692093,1113446,1
+setuptools,layered,new,4,S,old,D F S R Q2 Q1 M,1,1692093,1113446,1
+setuptools,layered,new,4,S,locked,D F S R Q2 Q1 M,1,1692093,1113446,1
+setuptools,layered,new,4,S,safe,D F S Q2 Q1 R M,1,1692093,1113446,1
+setuptools,layered,new,5,S R M,exact,S Q2 D F Q1 R M,1,1692093,556402,1
+setuptools,layered,new,5,S R M,old,D F S R Q2 Q1 M,1,1692093,556402,1
+setuptools,layered,new,5,S R M,locked,D F S R Q2 Q1 M,1,1692093,556402,1
+setuptools,layered,new,5,S R M,safe,D F S Q2 Q1 R M,1,1692093,556402,1
+setuptools,layered,new,6,S D F,exact,S Q2 D F Q1,0,1135049,578647,0
+setuptools,layered,new,6,S D F,old,D F S R Q2 Q1,0,1691608,1135206,0
+setuptools,layered,new,6,S D F,locked,D F S R Q2 Q1,0,1691608,1135206,0
+setuptools,layered,new,6,S D F,safe,D F S Q2 Q1,0,1135049,578647,0
+setuptools,layered,new,7,S R M D F,exact,S Q2 D F Q1,0,1135049,578647,0
+setuptools,layered,new,7,S R M D F,old,D F S R Q2 Q1,0,1691608,1135206,0
+setuptools,layered,new,7,S R M D F,locked,D F S R Q2 Q1,0,1691608,1135206,0
+setuptools,layered,new,7,S R M D F,safe,D F S Q2 Q1,0,1135049,578647,0
+setuptools,bundle,base,0,S,exact,S Q0,1,578647,0,0
+setuptools,bundle,base,0,S,old,D F S R Q0,1,1691608,1112961,0
+setuptools,bundle,base,0,S,locked,D F S R Q0,1,1691608,1112961,0
+setuptools,bundle,base,0,S,safe,D F S Q0,1,1135049,556402,0
+setuptools,bundle,base,1,S,exact,S Q0 D F R Q1,1,1691608,1112961,1
+setuptools,bundle,base,1,S,old,D F S R Q0 Q1,1,1691608,1112961,1
+setuptools,bundle,base,1,S,locked,D F S R Q0 Q1,1,1691608,1112961,1
+setuptools,bundle,base,1,S,safe,D F S Q0 R Q1,1,1691608,1112961,1
+setuptools,bundle,base,2,S,exact,S Q0,1,578647,0,0
+setuptools,bundle,base,2,S,old,D F S R Q0,1,1691608,1112961,0
+setuptools,bundle,base,2,S,locked,D F S R Q0,1,1691608,1112961,0
+setuptools,bundle,base,2,S,safe,D F S Q0,1,1135049,556402,0
+setuptools,bundle,base,3,S R M D F,exact,S Q0 D F R Q1,0,1691608,556402,0
+setuptools,bundle,base,3,S R M D F,old,D F S R Q0 Q1,0,1691608,556402,0
+setuptools,bundle,base,3,S R M D F,locked,D F S R Q0 Q1,0,1691608,556402,0
+setuptools,bundle,base,3,S R M D F,safe,D F S Q0 R Q1,0,1691608,556402,0
+setuptools,bundle,new,0,S,exact,S Q0,1,578647,0,0
+setuptools,bundle,new,0,S,old,D F S R Q0,1,1691608,1112961,0
+setuptools,bundle,new,0,S,locked,D F S R Q0,1,1691608,1112961,0
+setuptools,bundle,new,0,S,safe,D F S Q0,1,1135049,556402,0
+setuptools,bundle,new,1,S,exact,S Q0 D F Q1,1,1135049,556402,1
+setuptools,bundle,new,1,S,old,D F S R Q0 Q1,1,1691608,1112961,1
+setuptools,bundle,new,1,S,locked,D F S R Q0 Q1,1,1691608,1112961,1
+setuptools,bundle,new,1,S,safe,D F S Q0 Q1,1,1135049,556402,1
+setuptools,bundle,new,2,S,exact,S Q0,1,578647,0,0
+setuptools,bundle,new,2,S,old,D F S R Q0,1,1691608,1112961,0
+setuptools,bundle,new,2,S,locked,D F S R Q0,1,1691608,1112961,0
+setuptools,bundle,new,2,S,safe,D F S Q0,1,1135049,556402,0
+setuptools,bundle,new,3,S R M D F,exact,S Q0 D F Q1,0,1135049,578647,0
+setuptools,bundle,new,3,S R M D F,old,D F S R Q0 Q1,0,1691608,1135206,0
+setuptools,bundle,new,3,S R M D F,locked,D F S R Q0 Q1,0,1691608,1135206,0
+setuptools,bundle,new,3,S R M D F,safe,D F S Q0 Q1,0,1135049,578647,0
+flit_core,routes,base,0,S,exact,Q1 S R Q0,1,374591,138943,1
+flit_core,routes,base,0,S,old,D F S R Q0,1,523772,288124,0
+flit_core,routes,base,0,S,locked,D F S R Q0,1,523772,288124,0
+flit_core,routes,base,0,S,safe,D F S Q0,1,384829,149181,0
+flit_core,routes,base,1,S R M,exact,Q1 S R Q0,0,374591,0,1
+flit_core,routes,base,1,S R M,old,D F S R Q0,0,523772,149181,0
+flit_core,routes,base,1,S R M,locked,D F S R Q0,0,523772,149181,0
+flit_core,routes,base,1,S R M,safe,D F S Q0 R,0,523772,149181,0
+flit_core,routes,base,2,S D F,exact,Q1 D F S R Q0,1,523772,138943,1
+flit_core,routes,base,2,S D F,old,D F S R Q0,1,523772,138943,0
+flit_core,routes,base,2,S D F,locked,D F S R Q0,1,523772,138943,0
+flit_core,routes,base,2,S D F,safe,D F S Q0,1,384829,0,0
+flit_core,routes,base,3,S R M D F,exact,Q1 D F S R Q0,0,523772,149181,1
+flit_core,routes,base,3,S R M D F,old,D F S R Q0,0,523772,149181,0
+flit_core,routes,base,3,S R M D F,locked,D F S R Q0,0,523772,149181,0
+flit_core,routes,base,3,S R M D F,safe,D F S Q0 R,0,523772,149181,0
+flit_core,routes,new,0,S,exact,Q1 S R M,1,375010,139362,0
+flit_core,routes,new,0,S,old,D F S R Q1 Q0,1,523772,288124,1
+flit_core,routes,new,0,S,locked,D F S R Q1 Q0,1,523772,288124,1
+flit_core,routes,new,0,S,safe,D F Q1 S Q0,1,384829,149181,1
+flit_core,routes,new,1,S R M,exact,Q1 S R M,1,375010,0,0
+flit_core,routes,new,1,S R M,old,D F S R Q1 Q0 M,1,524191,149181,1
+flit_core,routes,new,1,S R M,locked,D F S R Q1 Q0 M,1,524191,149181,1
+flit_core,routes,new,1,S R M,safe,D F Q1 S Q0 R M,1,524191,149181,1
+flit_core,routes,new,2,S D F,exact,Q1 D F,0,149181,0,0
+flit_core,routes,new,2,S D F,old,D F S R Q1,0,523772,374591,0
+flit_core,routes,new,2,S D F,locked,D F S R Q1,0,523772,374591,0
+flit_core,routes,new,2,S D F,safe,D F Q1,0,149181,0,0
+flit_core,routes,new,3,S R M D F,exact,Q1 D F,0,149181,0,0
+flit_core,routes,new,3,S R M D F,old,D F S R Q1,0,523772,374591,0
+flit_core,routes,new,3,S R M D F,locked,D F S R Q1,0,523772,374591,0
+flit_core,routes,new,3,S R M D F,safe,D F Q1,0,149181,0,0
+flit_core,layered,base,0,S,exact,S Q2,1,235648,0,0
+flit_core,layered,base,0,S,old,D F S R Q0,1,523772,288124,0
+flit_core,layered,base,0,S,locked,D F S R Q0,1,523772,288124,0
+flit_core,layered,base,0,S,safe,D F S Q0,1,384829,149181,0
+flit_core,layered,base,1,S,exact,S Q2,1,235648,0,0
+flit_core,layered,base,1,S,old,D F S R Q0 Q2,1,523772,288124,1
+flit_core,layered,base,1,S,locked,D F S R Q0 Q2,1,523772,288124,1
+flit_core,layered,base,1,S,safe,D F S Q0 R Q2,1,523772,288124,1
+flit_core,layered,base,2,S,exact,S Q2,1,235648,0,0
+flit_core,layered,base,2,S,old,D F S R Q0,1,523772,288124,0
+flit_core,layered,base,2,S,locked,D F S R Q0,1,523772,288124,0
+flit_core,layered,base,2,S,safe,D F S Q0,1,384829,149181,0
+flit_core,layered,base,3,S,exact,S Q2,1,235648,0,0
+flit_core,layered,base,3,S,old,D F S R Q0 Q2,1,523772,288124,1
+flit_core,layered,base,3,S,locked,D F S R Q0 Q2,1,523772,288124,1
+flit_core,layered,base,3,S,safe,D F S Q0 R Q2,1,523772,288124,1
+flit_core,layered,base,4,S,exact,S Q2 D F R Q0,1,523772,288124,1
+flit_core,layered,base,4,S,old,D F S R Q0,1,523772,288124,0
+flit_core,layered,base,4,S,locked,D F S R Q0,1,523772,288124,0
+flit_core,layered,base,4,S,safe,D F S Q0,1,384829,149181,0
+flit_core,layered,base,5,S R M,exact,S Q2 D F R Q0,0,523772,149181,0
+flit_core,layered,base,5,S R M,old,D F S R Q0 Q2,0,523772,149181,0
+flit_core,layered,base,5,S R M,locked,D F S R Q0 Q2,0,523772,149181,0
+flit_core,layered,base,5,S R M,safe,D F S Q0 R Q2,0,523772,149181,0
+flit_core,layered,base,6,S D F,exact,S Q2 D F R Q0,1,523772,138943,1
+flit_core,layered,base,6,S D F,old,D F S R Q0,1,523772,138943,0
+flit_core,layered,base,6,S D F,locked,D F S R Q0,1,523772,138943,0
+flit_core,layered,base,6,S D F,safe,D F S Q0,1,384829,0,0
+flit_core,layered,base,7,S R M D F,exact,S Q2 D F R Q0,0,523772,149181,0
+flit_core,layered,base,7,S R M D F,old,D F S R Q0 Q2,0,523772,149181,0
+flit_core,layered,base,7,S R M D F,locked,D F S R Q0 Q2,0,523772,149181,0
+flit_core,layered,base,7,S R M D F,safe,D F S Q0 R Q2,0,523772,149181,0
+flit_core,layered,new,0,S,exact,S Q2,1,235648,0,0
+flit_core,layered,new,0,S,old,D F S R Q2,1,523772,288124,0
+flit_core,layered,new,0,S,locked,D F S R Q2,1,523772,288124,0
+flit_core,layered,new,0,S,safe,D F S Q2,1,384829,149181,0
+flit_core,layered,new,1,S,exact,S Q2,1,235648,0,0
+flit_core,layered,new,1,S,old,D F S R Q2,1,523772,288124,0
+flit_core,layered,new,1,S,locked,D F S R Q2,1,523772,288124,0
+flit_core,layered,new,1,S,safe,D F S Q2,1,384829,149181,0
+flit_core,layered,new,2,S,exact,S Q2,1,235648,0,0
+flit_core,layered,new,2,S,old,D F S R Q2,1,523772,288124,0
+flit_core,layered,new,2,S,locked,D F S R Q2,1,523772,288124,0
+flit_core,layered,new,2,S,safe,D F S Q2,1,384829,149181,0
+flit_core,layered,new,3,S,exact,S Q2,1,235648,0,0
+flit_core,layered,new,3,S,old,D F S R Q2,1,523772,288124,0
+flit_core,layered,new,3,S,locked,D F S R Q2,1,523772,288124,0
+flit_core,layered,new,3,S,safe,D F S Q2,1,384829,149181,0
+flit_core,layered,new,4,S,exact,S Q2 D F Q1 R M,1,524191,288543,1
+flit_core,layered,new,4,S,old,D F S R Q2 Q1 M,1,524191,288543,1
+flit_core,layered,new,4,S,locked,D F S R Q2 Q1 M,1,524191,288543,1
+flit_core,layered,new,4,S,safe,D F S Q2 Q1 R M,1,524191,288543,1
+flit_core,layered,new,5,S R M,exact,S Q2 D F Q1 R M,1,524191,149181,1
+flit_core,layered,new,5,S R M,old,D F S R Q2 Q1 M,1,524191,149181,1
+flit_core,layered,new,5,S R M,locked,D F S R Q2 Q1 M,1,524191,149181,1
+flit_core,layered,new,5,S R M,safe,D F S Q2 Q1 R M,1,524191,149181,1
+flit_core,layered,new,6,S D F,exact,S Q2 D F Q1,0,384829,235648,0
+flit_core,layered,new,6,S D F,old,D F S R Q2 Q1,0,523772,374591,0
+flit_core,layered,new,6,S D F,locked,D F S R Q2 Q1,0,523772,374591,0
+flit_core,layered,new,6,S D F,safe,D F S Q2 Q1,0,384829,235648,0
+flit_core,layered,new,7,S R M D F,exact,S Q2 D F Q1,0,384829,235648,0
+flit_core,layered,new,7,S R M D F,old,D F S R Q2 Q1,0,523772,374591,0
+flit_core,layered,new,7,S R M D F,locked,D F S R Q2 Q1,0,523772,374591,0
+flit_core,layered,new,7,S R M D F,safe,D F S Q2 Q1,0,384829,235648,0
+flit_core,bundle,base,0,S,exact,S Q0,1,235648,0,0
+flit_core,bundle,base,0,S,old,D F S R Q0,1,523772,288124,0
+flit_core,bundle,base,0,S,locked,D F S R Q0,1,523772,288124,0
+flit_core,bundle,base,0,S,safe,D F S Q0,1,384829,149181,0
+flit_core,bundle,base,1,S,exact,S Q0 D F R Q1,1,523772,288124,1
+flit_core,bundle,base,1,S,old,D F S R Q0 Q1,1,523772,288124,1
+flit_core,bundle,base,1,S,locked,D F S R Q0 Q1,1,523772,288124,1
+flit_core,bundle,base,1,S,safe,D F S Q0 R Q1,1,523772,288124,1
+flit_core,bundle,base,2,S,exact,S Q0,1,235648,0,0
+flit_core,bundle,base,2,S,old,D F S R Q0,1,523772,288124,0
+flit_core,bundle,base,2,S,locked,D F S R Q0,1,523772,288124,0
+flit_core,bundle,base,2,S,safe,D F S Q0,1,384829,149181,0
+flit_core,bundle,base,3,S R M D F,exact,S Q0 D F R Q1,0,523772,149181,0
+flit_core,bundle,base,3,S R M D F,old,D F S R Q0 Q1,0,523772,149181,0
+flit_core,bundle,base,3,S R M D F,locked,D F S R Q0 Q1,0,523772,149181,0
+flit_core,bundle,base,3,S R M D F,safe,D F S Q0 R Q1,0,523772,149181,0
+flit_core,bundle,new,0,S,exact,S Q0,1,235648,0,0
+flit_core,bundle,new,0,S,old,D F S R Q0,1,523772,288124,0
+flit_core,bundle,new,0,S,locked,D F S R Q0,1,523772,288124,0
+flit_core,bundle,new,0,S,safe,D F S Q0,1,384829,149181,0
+flit_core,bundle,new,1,S,exact,S Q0 D F Q1,1,384829,149181,1
+flit_core,bundle,new,1,S,old,D F S R Q0 Q1,1,523772,288124,1
+flit_core,bundle,new,1,S,locked,D F S R Q0 Q1,1,523772,288124,1
+flit_core,bundle,new,1,S,safe,D F S Q0 Q1,1,384829,149181,1
+flit_core,bundle,new,2,S,exact,S Q0,1,235648,0,0
+flit_core,bundle,new,2,S,old,D F S R Q0,1,523772,288124,0
+flit_core,bundle,new,2,S,locked,D F S R Q0,1,523772,288124,0
+flit_core,bundle,new,2,S,safe,D F S Q0,1,384829,149181,0
+flit_core,bundle,new,3,S R M D F,exact,S Q0 D F Q1,0,384829,235648,0
+flit_core,bundle,new,3,S R M D F,old,D F S R Q0 Q1,0,523772,374591,0
+flit_core,bundle,new,3,S R M D F,locked,D F S R Q0 Q1,0,523772,374591,0
+flit_core,bundle,new,3,S R M D F,safe,D F S Q0 Q1,0,384829,235648,0
+poetry-core,routes,base,0,S,exact,Q1 S R Q0,1,1757513,631715,1
+poetry-core,routes,base,0,S,old,D F S R Q0,1,2395798,1270000,0
+poetry-core,routes,base,0,S,locked,D F S R Q0,1,2395798,1270000,0
+poetry-core,routes,base,0,S,safe,D F S Q0,1,1764083,638285,0
+poetry-core,routes,base,1,S R M,exact,Q1 S R Q0,0,1757513,0,1
+poetry-core,routes,base,1,S R M,old,D F S R Q0,0,2395798,638285,0
+poetry-core,routes,base,1,S R M,locked,D F S R Q0,0,2395798,638285,0
+poetry-core,routes,base,1,S R M,safe,D F S Q0 R,0,2395798,638285,0
+poetry-core,routes,base,2,S D F,exact,Q1 D F S R Q0,1,2395798,631715,1
+poetry-core,routes,base,2,S D F,old,D F S R Q0,1,2395798,631715,0
+poetry-core,routes,base,2,S D F,locked,D F S R Q0,1,2395798,631715,0
+poetry-core,routes,base,2,S D F,safe,D F S Q0,1,1764083,0,0
+poetry-core,routes,base,3,S R M D F,exact,Q1 D F S R Q0,0,2395798,638285,1
+poetry-core,routes,base,3,S R M D F,old,D F S R Q0,0,2395798,638285,0
+poetry-core,routes,base,3,S R M D F,locked,D F S R Q0,0,2395798,638285,0
+poetry-core,routes,base,3,S R M D F,safe,D F S Q0 R,0,2395798,638285,0
+poetry-core,routes,new,0,S,exact,Q1 S R M,1,1757931,632133,0
+poetry-core,routes,new,0,S,old,D F S R Q1 Q0,1,2395798,1270000,1
+poetry-core,routes,new,0,S,locked,D F S R Q1 Q0,1,2395798,1270000,1
+poetry-core,routes,new,0,S,safe,D F Q1 S Q0,1,1764083,638285,1
+poetry-core,routes,new,1,S R M,exact,Q1 S R M,1,1757931,0,0
+poetry-core,routes,new,1,S R M,old,D F S R Q1 Q0 M,1,2396216,638285,1
+poetry-core,routes,new,1,S R M,locked,D F S R Q1 Q0 M,1,2396216,638285,1
+poetry-core,routes,new,1,S R M,safe,D F Q1 S Q0 R M,1,2396216,638285,1
+poetry-core,routes,new,2,S D F,exact,Q1 D F,0,638285,0,0
+poetry-core,routes,new,2,S D F,old,D F S R Q1,0,2395798,1757513,0
+poetry-core,routes,new,2,S D F,locked,D F S R Q1,0,2395798,1757513,0
+poetry-core,routes,new,2,S D F,safe,D F Q1,0,638285,0,0
+poetry-core,routes,new,3,S R M D F,exact,Q1 D F,0,638285,0,0
+poetry-core,routes,new,3,S R M D F,old,D F S R Q1,0,2395798,1757513,0
+poetry-core,routes,new,3,S R M D F,locked,D F S R Q1,0,2395798,1757513,0
+poetry-core,routes,new,3,S R M D F,safe,D F Q1,0,638285,0,0
+poetry-core,layered,base,0,S,exact,S Q2,1,1125798,0,0
+poetry-core,layered,base,0,S,old,D F S R Q0,1,2395798,1270000,0
+poetry-core,layered,base,0,S,locked,D F S R Q0,1,2395798,1270000,0
+poetry-core,layered,base,0,S,safe,D F S Q0,1,1764083,638285,0
+poetry-core,layered,base,1,S,exact,S Q2,1,1125798,0,0
+poetry-core,layered,base,1,S,old,D F S R Q0 Q2,1,2395798,1270000,1
+poetry-core,layered,base,1,S,locked,D F S R Q0 Q2,1,2395798,1270000,1
+poetry-core,layered,base,1,S,safe,D F S Q0 R Q2,1,2395798,1270000,1
+poetry-core,layered,base,2,S,exact,S Q2,1,1125798,0,0
+poetry-core,layered,base,2,S,old,D F S R Q0,1,2395798,1270000,0
+poetry-core,layered,base,2,S,locked,D F S R Q0,1,2395798,1270000,0
+poetry-core,layered,base,2,S,safe,D F S Q0,1,1764083,638285,0
+poetry-core,layered,base,3,S,exact,S Q2,1,1125798,0,0
+poetry-core,layered,base,3,S,old,D F S R Q0 Q2,1,2395798,1270000,1
+poetry-core,layered,base,3,S,locked,D F S R Q0 Q2,1,2395798,1270000,1
+poetry-core,layered,base,3,S,safe,D F S Q0 R Q2,1,2395798,1270000,1
+poetry-core,layered,base,4,S,exact,S Q2 D F R Q0,1,2395798,1270000,1
+poetry-core,layered,base,4,S,old,D F S R Q0,1,2395798,1270000,0
+poetry-core,layered,base,4,S,locked,D F S R Q0,1,2395798,1270000,0
+poetry-core,layered,base,4,S,safe,D F S Q0,1,1764083,638285,0
+poetry-core,layered,base,5,S R M,exact,S Q2 D F R Q0,0,2395798,638285,0
+poetry-core,layered,base,5,S R M,old,D F S R Q0 Q2,0,2395798,638285,0
+poetry-core,layered,base,5,S R M,locked,D F S R Q0 Q2,0,2395798,638285,0
+poetry-core,layered,base,5,S R M,safe,D F S Q0 R Q2,0,2395798,638285,0
+poetry-core,layered,base,6,S D F,exact,S Q2 D F R Q0,1,2395798,631715,1
+poetry-core,layered,base,6,S D F,old,D F S R Q0,1,2395798,631715,0
+poetry-core,layered,base,6,S D F,locked,D F S R Q0,1,2395798,631715,0
+poetry-core,layered,base,6,S D F,safe,D F S Q0,1,1764083,0,0
+poetry-core,layered,base,7,S R M D F,exact,S Q2 D F R Q0,0,2395798,638285,0
+poetry-core,layered,base,7,S R M D F,old,D F S R Q0 Q2,0,2395798,638285,0
+poetry-core,layered,base,7,S R M D F,locked,D F S R Q0 Q2,0,2395798,638285,0
+poetry-core,layered,base,7,S R M D F,safe,D F S Q0 R Q2,0,2395798,638285,0
+poetry-core,layered,new,0,S,exact,S Q2,1,1125798,0,0
+poetry-core,layered,new,0,S,old,D F S R Q2,1,2395798,1270000,0
+poetry-core,layered,new,0,S,locked,D F S R Q2,1,2395798,1270000,0
+poetry-core,layered,new,0,S,safe,D F S Q2,1,1764083,638285,0
+poetry-core,layered,new,1,S,exact,S Q2,1,1125798,0,0
+poetry-core,layered,new,1,S,old,D F S R Q2,1,2395798,1270000,0
+poetry-core,layered,new,1,S,locked,D F S R Q2,1,2395798,1270000,0
+poetry-core,layered,new,1,S,safe,D F S Q2,1,1764083,638285,0
+poetry-core,layered,new,2,S,exact,S Q2,1,1125798,0,0
+poetry-core,layered,new,2,S,old,D F S R Q2,1,2395798,1270000,0
+poetry-core,layered,new,2,S,locked,D F S R Q2,1,2395798,1270000,0
+poetry-core,layered,new,2,S,safe,D F S Q2,1,1764083,638285,0
+poetry-core,layered,new,3,S,exact,S Q2,1,1125798,0,0
+poetry-core,layered,new,3,S,old,D F S R Q2,1,2395798,1270000,0
+poetry-core,layered,new,3,S,locked,D F S R Q2,1,2395798,1270000,0
+poetry-core,layered,new,3,S,safe,D F S Q2,1,1764083,638285,0
+poetry-core,layered,new,4,S,exact,S Q2 D F Q1 R M,1,2396216,1270418,1
+poetry-core,layered,new,4,S,old,D F S R Q2 Q1 M,1,2396216,1270418,1
+poetry-core,layered,new,4,S,locked,D F S R Q2 Q1 M,1,2396216,1270418,1
+poetry-core,layered,new,4,S,safe,D F S Q2 Q1 R M,1,2396216,1270418,1
+poetry-core,layered,new,5,S R M,exact,S Q2 D F Q1 R M,1,2396216,638285,1
+poetry-core,layered,new,5,S R M,old,D F S R Q2 Q1 M,1,2396216,638285,1
+poetry-core,layered,new,5,S R M,locked,D F S R Q2 Q1 M,1,2396216,638285,1
+poetry-core,layered,new,5,S R M,safe,D F S Q2 Q1 R M,1,2396216,638285,1
+poetry-core,layered,new,6,S D F,exact,S Q2 D F Q1,0,1764083,1125798,0
+poetry-core,layered,new,6,S D F,old,D F S R Q2 Q1,0,2395798,1757513,0
+poetry-core,layered,new,6,S D F,locked,D F S R Q2 Q1,0,2395798,1757513,0
+poetry-core,layered,new,6,S D F,safe,D F S Q2 Q1,0,1764083,1125798,0
+poetry-core,layered,new,7,S R M D F,exact,S Q2 D F Q1,0,1764083,1125798,0
+poetry-core,layered,new,7,S R M D F,old,D F S R Q2 Q1,0,2395798,1757513,0
+poetry-core,layered,new,7,S R M D F,locked,D F S R Q2 Q1,0,2395798,1757513,0
+poetry-core,layered,new,7,S R M D F,safe,D F S Q2 Q1,0,1764083,1125798,0
+poetry-core,bundle,base,0,S,exact,S Q0,1,1125798,0,0
+poetry-core,bundle,base,0,S,old,D F S R Q0,1,2395798,1270000,0
+poetry-core,bundle,base,0,S,locked,D F S R Q0,1,2395798,1270000,0
+poetry-core,bundle,base,0,S,safe,D F S Q0,1,1764083,638285,0
+poetry-core,bundle,base,1,S,exact,S Q0 D F R Q1,1,2395798,1270000,1
+poetry-core,bundle,base,1,S,old,D F S R Q0 Q1,1,2395798,1270000,1
+poetry-core,bundle,base,1,S,locked,D F S R Q0 Q1,1,2395798,1270000,1
+poetry-core,bundle,base,1,S,safe,D F S Q0 R Q1,1,2395798,1270000,1
+poetry-core,bundle,base,2,S,exact,S Q0,1,1125798,0,0
+poetry-core,bundle,base,2,S,old,D F S R Q0,1,2395798,1270000,0
+poetry-core,bundle,base,2,S,locked,D F S R Q0,1,2395798,1270000,0
+poetry-core,bundle,base,2,S,safe,D F S Q0,1,1764083,638285,0
+poetry-core,bundle,base,3,S R M D F,exact,S Q0 D F R Q1,0,2395798,638285,0
+poetry-core,bundle,base,3,S R M D F,old,D F S R Q0 Q1,0,2395798,638285,0
+poetry-core,bundle,base,3,S R M D F,locked,D F S R Q0 Q1,0,2395798,638285,0
+poetry-core,bundle,base,3,S R M D F,safe,D F S Q0 R Q1,0,2395798,638285,0
+poetry-core,bundle,new,0,S,exact,S Q0,1,1125798,0,0
+poetry-core,bundle,new,0,S,old,D F S R Q0,1,2395798,1270000,0
+poetry-core,bundle,new,0,S,locked,D F S R Q0,1,2395798,1270000,0
+poetry-core,bundle,new,0,S,safe,D F S Q0,1,1764083,638285,0
+poetry-core,bundle,new,1,S,exact,S Q0 D F Q1,1,1764083,638285,1
+poetry-core,bundle,new,1,S,old,D F S R Q0 Q1,1,2395798,1270000,1
+poetry-core,bundle,new,1,S,locked,D F S R Q0 Q1,1,2395798,1270000,1
+poetry-core,bundle,new,1,S,safe,D F S Q0 Q1,1,1764083,638285,1
+poetry-core,bundle,new,2,S,exact,S Q0,1,1125798,0,0
+poetry-core,bundle,new,2,S,old,D F S R Q0,1,2395798,1270000,0
+poetry-core,bundle,new,2,S,locked,D F S R Q0,1,2395798,1270000,0
+poetry-core,bundle,new,2,S,safe,D F S Q0,1,1764083,638285,0
+poetry-core,bundle,new,3,S R M D F,exact,S Q0 D F Q1,0,1764083,1125798,0
+poetry-core,bundle,new,3,S R M D F,old,D F S R Q0 Q1,0,2395798,1757513,0
+poetry-core,bundle,new,3,S R M D F,locked,D F S R Q0 Q1,0,2395798,1757513,0
+poetry-core,bundle,new,3,S R M D F,safe,D F S Q0 Q1,0,1764083,1125798,0
