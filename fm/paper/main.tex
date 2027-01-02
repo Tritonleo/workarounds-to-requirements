@@ -1,0 +1,210 @@
+\documentclass[runningheads,a4paper,orivec]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={When Can a Verifier Afford to Skip a Test? Clarification Budgets for Conditional Requirements},pdfauthor={Anonymous}}
+\urlstyle{same}
+\definecolor{ink}{HTML}{164C64}
+\definecolor{accent}{HTML}{9C441D}
+\newcommand{\qcert}{q^\star}
+\newcommand{\tcert}{t^\star}
+\newcommand{\rmin}{r_{\mathrm{min}}}
+\newcommand{\ropt}{r_{\mathrm{opt}}}
+\newcommand{\allpass}{\mathbf{1}}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\prlink}[3]{\href{https://github.com/#1/pull/#2}{#3\,\##2}}
+\begin{document}
+\title{When Can a Verifier Afford to Skip a Test?}
+\subtitle{Clarification Budgets for Conditional Requirements}
+\titlerunning{Clarification Budgets for Conditional Requirements}
+\author{Anonymous}
+\authorrunning{Anonymous}
+\institute{}
+\maketitle
+\begin{abstract}
+A software change may satisfy every potential compatibility obligation.
+In that case its acceptance needs no clarification. Yet deciding to omit
+a costly check can require learning exactly which obligations apply.
+We study zero-error decision trees that interleave questions and tests.
+Each input has two benchmarks, the minimum number of answers needed
+given all test results and the minimum test cost given all answers.
+We cap excess questions on each input and minimize worst-case excess
+test cost. When one rule activates a group with a common mandatory
+prerequisite, we derive the entire trade-off. Feasibility depends on excess query
+depth over certificates, whereas attaining minimum excess cost can require
+full decision-tree depth. Removing the prerequisite can make the
+successful-trace lower bound arbitrarily weak even when combined with
+the unrestricted optimum. For arbitrary scopes with reusable work we
+derive an exact cost floor and a sufficient condition for committing to
+early tests within twice the optimum, assuming optimal continuation.
+We check the results on finite models and relate them to seven change
+reviews and three packaging migrations. A fixed test order with adaptive
+question timing matches the optimum in all 21 feasible migration settings.
+A single additional possible outcome can change either budget threshold.
+\keywords{Partial specifications \and Decision trees \and Regression testing \and Certificate complexity}
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+A reviewer of \prlink{python-attrs/attrs}{1457}{attrs} showed a subclass
+that would fail at class definition after a change to keyword-only
+arguments. The reviewer asked two downstream projects about the
+impact. Hypothesis regarded the risk as small. Airflow indicated that it
+could adapt its code. Suppose a release engineer permits the old example
+to break only if both parties agree. This unanimity rule is our
+reconstruction of one possible release policy. The exchange itself
+contains no such binding vote.
+
+Consider two ways the review might unfold. If the old example fails,
+the engineer can ask about the exception. A single objection settles
+the issue, but the engineer may first ask the party willing to adapt.
+If the example works, the change can satisfy both parties without a single
+question. Now suppose that running the example requires a costly
+downstream build. To avoid that build whenever possible, the engineer
+must identify the waiver \emph{before} seeing the result. Even on a
+completely successful change, this can take two questions.
+
+This distinction matters when a team promises to limit avoidable
+interruptions. A cap of two questions per review regards a successful
+change and a disputed regression alike. We instead charge the number
+of questions beyond the smallest evidence that would settle \emph{this}
+review if all test results were known. In parallel we charge testing
+beyond the cheapest evidence if the complete requirement were known.
+The two yardsticks each grant different information for free. They
+need not be jointly attainable. We ask how much testing a team can
+avoid as it relaxes its promise about interruptions.
+
+We model a verifier as a finite strategy for a supplied acceptance
+predicate. The verifier can reject as soon as every remaining interpretation
+and execution implies rejection. It can also accept early, under the dual
+condition. This is a verification problem relative to explicit checks.
+Coverage of the intended semantics remains an obligation of the model
+builder. We investigate downstream questions and build costs separately.
+The review records do not establish that this particular subclass
+was expensive to check.
+
+Our first result distinguishes the question allowance needed for any
+correct strategy from that needed for the best test cost. The proof
+reads a Boolean decision tree from the \emph{tests performed} on inputs
+that all have the same verdict. For majority approval among \(2k+1\)
+parties the thresholds can be \(k\) and \(2k+1\). Between them an entire
+optional build can be unavoidable in the worst case. Removing the
+prerequisite can make the best lower bound from successful traces
+and unrestricted testing arbitrarily weak.
+
+Our second result handles arbitrary sets of obligations with dependencies
+and shared work. A sequence of price thresholds gives the exact lower
+limit with unrestricted questions. This limit certifies when it is safe,
+within a factor of two in excess cost, to fix an initial segment of
+tests. A similar calculation with individually priced tests can be
+arbitrarily poor. The guarantee concerns the restriction imposed on the
+search. Solving the remaining search exactly is still exponential.
+
+Finally we examine which parts of the model survive contact with
+software. We distinguish reported clarifications, outcomes measured on
+released code, and alternatives added for analysis. An exhaustive
+fixed-order control explains why the build examples provide little
+evidence for adapting test order. A sensitivity experiment identifies
+precisely which additional observations would change the information
+requirement in those examples.
+
+\section{Verification under two evidence budgets}\label{sec:model}
+\paragraph{Worlds and actions.}
+Let \(b\in\{0,1\}^m\) list answers to named questions and let
+\(x\in X\subseteq\{0,1\}^n\) list stable test outcomes, with 1 denoting
+success. We assume a nonempty product \(W=X\times\{0,1\}^m\).
+This is a possibility set. It puts no probabilities on inputs.
+A requirement selects the set \(S_b\subseteq [n]\) of enabled checks.
+The intended decision is
+\[
+        y(x,b)=\bigwedge_{i\in S_b} x_i ,
+        \qquad \bigwedge_{\varnothing}=1 .
+\]
+A deterministic verifier reads individual coordinates of either kind
+and returns a bit. It must terminate and equal \(y\) everywhere in \(W\).
+Each coordinate need be read at most once. Asking returns a truthful
+answer immediately. We allow neither abstention nor a combined question
+that encodes several answers.
+
+A directed acyclic graph specifies precedence between tests.
+Write \(H_i\) for \(i\) and its transitive predecessors. A legal set \(T\)
+contains \(H_i\) whenever it contains \(i\). Prerequisite results are
+visible. A failed assertion leaves its artifact available. Let \(J_i\)
+be a set of work items for test \(i\), with fixed nonnegative prices
+\(p_j\). For any set \(A\), including one that is not closed, put
+\begin{equation}
+ C(A)=\sum_{j\in\bigcup_{i\in A}\bigcup_{h\in H_i}J_h}p_j,
+ \qquad c_i=C(\{i\})=C(H_i).
+ \label{eq:cost}
+\end{equation}
+Thus \(c_i\) is the cold price of obtaining \(i\) from scratch. Execution
+is serial, with unlimited reuse in one review. Both monotonicity and
+diminishing marginal cost follow from the union in (\ref{eq:cost}).
+
+\paragraph{What evidence would suffice in hindsight?}
+For \(w=(x,b)\) define two certificates by
+\begin{align}
+ \qcert(w)&=\min\{ |I|:\ \forall b'\text{ with }b'_I=b_I,\
+                          y(x,b')=y(x,b)\},\label{eq:q}\\
+ \tcert(w)&=\min\{ C(T):\ T\text{ legal},\
+       \forall x'\in X\text{ with }x'_T=x_T,\ y(x',b)=y(x,b)\}.
+       \label{eq:t}
+\end{align}
+A correct leaf has both certificates. Otherwise two possible inputs
+would agree on the trace and disagree on the decision. In particular,
+on the full cube \(X=\{0,1\}^n\),
+\begin{equation}
+ \tcert(x,b)=
+ \begin{cases}
+ C(S_b)& y(x,b)=1,\\
+ \min\{c_i:i\in S_b,\ x_i=0\}&y(x,b)=0 .
+ \end{cases}\label{eq:full}
+\end{equation}
+Every enabled result is indispensable for acceptance since an unread
+one may fail. For rejection, in the absence of an observed enabled
+failure one can complete the enabled tests to success. A single such
+failure suffices with its prerequisites.
+
+\paragraph{The optimization problem.}
+Let \(a_P(w)\) and \(T_P(w)\) be the question count and test set of a
+correct policy \(P\). Define its question excess \(Q(P)\) and test excess
+\(E(P)\), and the value for an integer allowance \(r\geq 0\), by
+\begin{align}
+ Q(P)&=\max_{w\in W}\big(a_P(w)-\qcert(w)\big),\qquad
+ E(P)=\max_{w\in W}\big(C(T_P(w))-\tcert(w)\big),\nonumber\\
+ E_r&=\min_{P:\, Q(P)\leq r}E(P), \qquad \min\varnothing=+\infty .
+ \label{eq:values}
+\end{align}
+We subtract on each input before maximizing. A short certificate on a
+cheap rejection can therefore constrain a policy even when its longest
+trace is an acceptance. The maxima can occur on different inputs.
+Let \(L=E_\infty=E_m\),
+\(\rmin=\min\{r:E_r<\infty\}\), and
+\(\ropt=\min\{r:E_r=L\}\). Finiteness and no repetition give actual
+minimizers. A bound on \(E_r\) controls wasted work relative to evidence.
+It gives neither a bound on human delay nor a percentage reduction in
+total time.
+
+\paragraph{Running example.}
+A mandatory check \(G\) costs 1. A compatibility check \(A\) costs
+\(M>1\) independently of \(G\) and is required unless both users waive it.
+On \(G=A=1\) with both waivers the certificates cost zero questions and
+one test unit. On \(G=1,A=0\) with one objector the verifier needs just
+that objection in hindsight, and just the failed test if the answers are
+known. A strategy that starts with \(G\) and then pays for \(A\) can
+avoid all questions on the first input, spending \(M\) excess units.
+Section~\ref{sec:gate} proves that one extra question cannot improve this
+worst case.
+\input{bounds}
+\input{shared}
+\input{study}
+\input{context}
+\label{mainend}
+\clearpage
+\bibliographystyle{splncs04}
+\bibliography{references}
+\clearpage
+\appendix
+\input{appendix}
+\end{document}

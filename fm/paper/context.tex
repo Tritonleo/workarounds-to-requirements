@@ -1,0 +1,85 @@
+\section{Related work}\label{sec:related}
+\paragraph{Paying for queries.}
+Decision-tree depth, restrictions and certificates are standard tools
+in query complexity~\cite{buhrman}. Charikar et al.~\cite{charikar}
+compare adaptive evaluation with the cheapest proof on each input.
+Competitive evaluation has been studied specifically for thresholds
+and symmetric functions~\cite{threshold,sym}. The interval argument
+in Proposition~\ref{th:count} uses that established structure.
+Blanc et al.~\cite{blanc} also study query costs with distributional
+and error considerations. Saettler et al.~\cite{saettler} study
+the trade-off between worst and expected decision cost.
+
+Our distinction is between two sources of evidence. A complete answer
+vector is free in one benchmark, and the complete result vector is free
+in the other. Each policy must respect the question inequality on every
+input, including ones with zero question certificate. For example, in the
+two-test construction the optimum worst \emph{total} test cost is
+\(1+M\) at every feasible allowance, since the enabled successful input
+needs both tests. This criterion misses the step from \(M\) to 1 in
+excess cost. A multiplicative comparison to the question certificate
+would forbid all questions on a successful input at any finite factor.
+Neither observation asserts a separation from every weighted query
+model. Our specific results use the interaction of the two benchmarks
+through the observable test trace.
+
+\paragraph{Software change and elicitation.}
+Change contracts specify intended differences between versions
+\cite{yi}. The oracle problem concerns judging observed behavior
+\cite{barr}, and oracle-based regression selection accounts for what a
+test checks~\cite{yu}. Interactive synthesis selects questions to narrow
+choices of programs~\cite{ji}. Here the program is fixed. Several
+requirements can remain indistinguishable at termination if they all
+imply the same decision. Shared fees already occur in cost-sensitive
+classification~\cite{turney}, and pipeline-aware testing explicitly
+models work around test execution~\cite{pipe}. Our contribution in
+this setting is the tier formula for excess over closed evidence and
+the bound on committing to tests under a separate question constraint.
+
+\section{Scope and limitations}\label{sec:limits}
+\paragraph{What is verified.}
+Soundness ranges over a supplied predicate and a stated set of worlds.
+A wrong waiver, an omitted compatibility check or an excluded outcome
+can invalidate the interpretation of a correct decision tree. The
+review questions were written retrospectively and the build questions
+are hypothetical. A single conversation might settle both questions.
+A response might instead take days or change the requirement.
+No participant was contacted in our replay. We cannot infer a reduction
+in interruptions, human effort or release latency.
+
+\paragraph{What transfers.}
+Unrestricted outcomes make single failures available to the lower-bound
+arguments. Correlated observations require recomputing certificates.
+Nondeterministic tests, artifact loss, blocking failures, concurrency
+and eviction break parts of the execution model. The three backends
+implement one standard with the same two observed patterns. Their
+agreement says little about unrelated pipelines. The example counts
+give neither a sampling distribution nor an estimate of general adoption.
+The exact suffix is a practical limit on the size of the explicit
+models. The proof of its quality leaves scalability open.
+
+\paragraph{Reproducibility.}
+The replication package contains the question encodings, snapshot
+identifiers, raw observations and timing records, integer-price
+solvers, independent budget checks and Lean scripts. The offline
+workflow recomputes the tables from the records. Fresh measurements
+depend on the execution environment.
+\IfFileExists{artifact-link.tex}{\input{artifact-link}}{}
+
+\section{Conclusion}
+A passing change can need no explanation and still take a full round
+of questions to verify economically. A common activation rule makes
+that distinction exact. With separate rules the same successful trace
+gives a lower bound whose failures point to decisions forced by possible
+rejections. For reusable work, a verifier can certify a limited early
+commitment by pricing what it adds to unavoidable evidence. The next
+empirical test is a change with a pre-existing waiver rule and a costly
+downstream job, with questions and possible outcomes specified before
+the candidate is examined.
+
+\paragraph{Use of generative AI.}
+OpenAI ChatGPT and Codex assisted with the literature search, research
+design, case selection, mathematical arguments, counterexample search,
+Lean proofs, experimental code, analysis, and substantial drafting and
+editing of this manuscript. The authors are responsible for the
+claims, sources and artifacts.

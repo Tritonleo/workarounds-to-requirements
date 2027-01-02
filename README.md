@@ -1,5 +1,7 @@
 # 从用户绕行到可验证的软件需求
 
+**FM 论文工作稿**　[英文全文与附录](fm/paper/paper.pdf) · [主线与复现](fm/paper/README.md) · [审稿风险和缺失实验](fm/paper/REVIEW.zh.md) · [LaTeX](fm/paper/main.tex)
+
 **FM 第十轮**　[多个测试共用构建产物时，问几次才够？](fm/shared-cost/README.md) · [反例与修正保证](fm/shared-cost/THEORY.md) · [三组实际构建](fm/shared-cost/CASES.md) · [论文取舍](fm/shared-cost/PRIOR.md)
 
 **FM 第九轮**　[多问用户一次，够不够？](fm/slack/README.md) · [两个门槛与近似保证](fm/slack/THEORY.md) · [Lean 证明](fm/slack/proof/Audit.lean) · [创新性与查重](fm/slack/PRIOR.md)

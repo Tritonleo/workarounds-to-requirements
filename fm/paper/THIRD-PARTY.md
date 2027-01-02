@@ -1,0 +1,3 @@
+# Typesetting files
+
+The files `llncs.cls` and `splncs04.bst` are unmodified copies from the [Springer LNCS package on CTAN](https://ctan.org/pkg/llncs), class version 2.26 dated 25 February 2025. Copyright © 1996–2025 Springer. See the [package distribution](https://mirrors.ctan.org/macros/latex/contrib/llncs.zip) for the original files, full credits and license notice. The package permits distribution and modification under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) or later. The embedded acknowledgments, including credit for the bibliography style, are retained. These files are covered by their own license.

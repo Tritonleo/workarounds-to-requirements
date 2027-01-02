@@ -1,0 +1,114 @@
+\section{What can a verifier commit to testing early?}\label{sec:shared}
+The trace argument exploits one common rule. We next allow arbitrary
+\(b\mapsto S_b\), including empty scopes, and derive a computable
+criterion for restricting a search before its first question.
+
+\subsection{A cost floor from nested sets of checks}
+For each scope collect its distinct cold prices
+\(Z_b=\{c_i:i\in S_b\}\) and define \(B_{b,z}=\{i\in S_b:c_i\le z\}\).
+\begin{theorem}[Unrestricted cost]\label{th:tier}
+With all combinations of outcomes possible and the work model
+(\ref{eq:cost}),
+\begin{equation}
+ L=\max\big(\{0\}\cup
+ \{C(B_{b,z})-z:b\in\{0,1\}^m,\ z\in Z_b\}\big).
+ \label{eq:tier}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Fix \(b,z\) and a policy. On the all-success path let \(i\) be the last
+member of \(B_{b,z}\) observed. Change \(i\) alone to failure. Everything
+up to its observation agrees, so the policy has paid at least
+\(C(B_{b,z})\). Rejection has a certificate costing \(c_i\le z\).
+
+For attainment ask all questions. Process enabled targets by increasing
+cold price, breaking ties topologically and completing missing
+predecessors on demand. Stop at an enabled failure. A predecessor has
+cold price at most that of its target, so any enabled predecessor has
+already been treated as a target. At the first enabled failure of
+price \(z\), no cheaper enabled failure remains, and the work paid for
+lies in the closure of \(B_{b,z}\). Apply (\ref{eq:full}). Acceptance
+uses exactly the work in \(C(S_b)\), including when the scope is empty.
+\qed\end{proof}
+
+For independent additive prices the largest tier suffices since the sum
+of prices up to \(z\) minus \(z\) never decreases across tiers. With
+sharing the lower tiers carry information. Let two unit tasks be used
+separately by \(A,B\) and jointly by \(D\). With all checks enabled the
+largest tier gives \(2-2=0\), but the lower tier forces \(2-1=1\).
+In the parallel example of Section~\ref{sec:gate} the upper tier
+gives \(15-12=3\). Adding the precedence edge increases the higher cold
+price to 15, leaving both tier differences zero.
+
+\input{gap}
+
+\subsection{A commitment with a worst-case guarantee}
+Fix a legal ordered prefix with underlying set \(F\). Follow it until
+the verdict is forced or the prefix ends. In the latter case use an
+optimal continuation under the original bounds. Denote the resulting
+minimum worst excess by \(E_r[F]\). Put \(I=\bigcup_b S_b\) and set
+\begin{equation}
+ \Delta(F)=
+ \begin{cases}
+ C(F)&\text{if some scope is empty},\\
+ \displaystyle\max_{i\in I}\big(C(F\cup H_i)-C(H_i)\big)&\text{otherwise}.
+ \end{cases}\label{eq:delta}
+\end{equation}
+This quantity bounds what the prefix can add on top of work that
+any correct strategy must perform.
+
+\begin{theorem}[Cost of committing early]\label{th:prefix}
+At every feasible \(r\),
+\[
+ E_r\ \le\ E_r[F]\ \le\ E_r+\Delta(F).
+\]
+In particular \(\Delta(F)\le L\) implies \(E_r[F]\le 2E_r\), including
+when \(E_r=0\).
+\end{theorem}
+\begin{proof}
+Restricting the strategy class yields the first inequality. For the
+second, run the prefix, then simulate an optimal policy for allowance \(r\), replying to repeated tests from the cache. The simulation is
+legal because completed work never disables a test. It asks exactly
+the original questions unless it can stop sooner. For a fixed input
+let \(T\) be the original policy's test set. If its scope is nonempty,
+the certificate argument for (\ref{eq:full}) supplies \(i\in S_b\cap T\)
+and \(H_i\subseteq T\). Therefore
+\[
+ C(F\cup T)-C(T)\le C(F\cup H_i)-C(H_i)
+\]
+by diminishing marginal cost. If any scope is empty, the upper bound
+\(C(F)\) always holds. Subtraction of the same \(\tcert(w)\), followed
+by maximization, proves the claim. An optimal continuation can only
+improve this simulation. Finally \(L\le E_r\). \qed\end{proof}
+
+\paragraph{Policy construction.}
+Sort all tests by cold price with topological ties. Take the longest
+prefix with \(\Delta(F)\le L\). The empty prefix always qualifies.
+Computing the tiers and extending the prefix uses polynomial work in
+the explicit scope table, graph and work sets. For the continuation
+we store states with each coordinate unknown, false or true. At a
+state with compatible worlds \(V\), set the value to infinity if the
+number of questions already exceeds \(r+\min_{w\in V}\qcert(w)\).
+For a uniform verdict return \(C(T)-\min_{w\in V}\tcert(w)\).
+Otherwise minimize over legal actions the maximum value of their
+nonempty children. This finite recursion also gives the exact baseline
+with \(F=\varnothing\). It has at most \(3^{m+n}\) states on binary
+inputs. Recomputing certificates inside \(V\) would change the objective.
+Theorem~\ref{th:prefix} is a quality bound on fixing initial actions.
+It supplies no polynomial running-time guarantee.
+
+\paragraph{Why individual prices can be misleading.}
+As a control, treat cold starts as additive. Compute the resulting
+floor \(\max_{b:S_b\ne\varnothing}(\sum_{i\in S_b}c_i-\max_{i\in S_b}c_i)\),
+using zero if all scopes are empty, and take the longest sorted
+prefix whose summed price fits that floor. Consider unit checks
+\(A,B,D\), with \(A,B\) sharing a setup costing \(K\ge1\) and no
+edges. One answer selects \(\{A\}\) or all checks. At \(r=1\),
+(\ref{eq:tier}) gives \(E_1=L=2\). The additive calculation permits
+\(D,A\), breaking ties alphabetically. Even if \(D\) fails the verdict
+is unresolved because the narrow scope may accept. On a wide-scope
+input with this failure the policy spends at least \(K+2\) against a
+unit certificate. No continuation can undo that cost. In contrast the
+marginal rule allows just \(D\) for large \(K\).
+Appendix~\ref{app:tight} shows that the factor two itself is attainable
+for the marginal rule.

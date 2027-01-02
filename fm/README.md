@@ -1,5 +1,7 @@
 # FM 2027　需求晚确认时，哪些兼容性测试必须留下？
 
+**FM 论文工作稿**　[英文全文与附录](paper/paper.pdf) · [主线与复现](paper/README.md) · [审稿风险和缺失实验](paper/REVIEW.zh.md) · [LaTeX](paper/main.tex)
+
 **FM 第十轮**　[多个测试共用构建产物时，问几次才够？](shared-cost/README.md) · [反例与修正保证](shared-cost/THEORY.md) · [三组实际构建](shared-cost/CASES.md) · [论文取舍](shared-cost/PRIOR.md)
 
 **FM 第九轮**　[多问用户一次，够不够？](slack/README.md) · [两个门槛与近似保证](slack/THEORY.md) · [Lean 证明](slack/proof/Audit.lean) · [创新性与查重](slack/PRIOR.md)

@@ -1,0 +1,182 @@
+\section{Checks on finite models and software changes}\label{sec:study}
+We ask three questions. How often do the bounds identify the optimum on
+small instances? Can we reconstruct meaningful clarification choices from
+change reviews? When work is shared, which scheduling decisions
+explain differences in cost? The first question concerns exhaustive
+analysis of finite models. The other two probe the interpretation of the model.
+
+\subsection{Finite checks and an order control}\label{sec:grid}
+We enumerated the \(65{,}812\) Boolean tables on one through four
+questions. Sixteen three-bit tables require two excess questions and
+32 four-bit tables require three. We checked (\ref{eq:gate}) on every
+nonconstant rule up to three bits, with two prices for an independent
+test and two dependency graphs for a group. All \(540+540\) curves
+agreed. Lean checks selected proof components, including the independent
+two-test result. Appendix~\ref{app:lean} separates checked statements
+from mathematical arguments and executable checks.
+
+For arbitrary scopes we enumerated 10,880 three-test models with one
+or two questions, varying the dependency graph and sharing pattern
+(Appendix~\ref{app:grid}). Of 29,952 model--allowance pairs,
+7,840 were infeasible. In the remaining 22,112 pairs the price floor
+alone attained the exact value in 12,842. Adding the trace bound,
+\(\max(L,A_r)\), raised this count to 19,124. Thus the all-success
+argument explains many cases with different activation rules, leaving
+2,988 gaps. These are counts in a chosen finite grid.
+
+\begin{table}[t]
+\caption{Excess cost on the 22,112 feasible grid instances.
+A violation means \(E(P)>2E_r\), also tested at \(E_r=0\).
+The first two rows isolate the effect of a forced prefix.}
+\label{tab:grid}
+\centering
+\begin{tabular}{lrr}
+\toprule
+Policy restriction & Violations & Exact matches\\
+\midrule
+Additive prices, execute with reuse & 5,532 & 13,527\\
+Same prefix, optimal shared continuation & 5,444 & 13,623\\
+Marginal prefix, optimal shared continuation & 0 & 20,093\\
+Fixed cold order, optional skips & 84 & 21,884\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A strong alternative fixes the test order by cold price, allowing the
+policy to ask at any point, permanently skip tests and stop. We optimize
+these choices by dynamic programming. It achieves more exact matches
+than the marginal prefix (Table~\ref{tab:grid}). Yet it exceeds twice
+the optimum 84 times, including 12 with positive optimum. The marginal
+prefix is better on 228 pairs and worse on 2,019. In 5,706 pairs it
+fixes no tests at all. Thus the guarantee can come at the cost of
+unrestricted search. The additive control plans a prefix and continuation using individual
+cold prices and pays for actual prerequisites only once at execution.
+Reoptimizing after its prefix removes just 88 violations.
+
+\subsection{Reconstructing questions from seven reviews}\label{sec:reviews}
+We selected public pull requests with a recoverable review commit,
+subsequent clarification and small executable examples. We reconstructed
+one or two questions per review and wrote checks for the corresponding
+obligations. We replayed the base, review and final snapshots for each
+change. Across 42 executions of the selected policy (two price schedules
+per snapshot), paths and verdicts agreed with replay from the full
+observations. This checks the implementation against our decision rules.
+The 388 possible worlds used for optimization include hypothetical answers
+and outcomes. The Jinja review uses categorical observations and a
+general predicate, handled by (\ref{eq:q})--(\ref{eq:values}).
+
+With unit test prices, \(\rmin=\ropt\) in all seven models.
+Fixing prices to per-test median times over nine rounds on the review
+snapshot separates the thresholds in five models
+(Appendix~\ref{app:reviews}). In the opening attrs example, three
+checks pass and the old subclass fails. The recorded responses permit
+acceptance under our waiver. If either party insisted on compatibility,
+the identical program would be rejected. Across the model the best worst excess
+drops from \(1470.346\) to \(1208.665\) microseconds when the allowance
+rises from one to two. All nine individual price schedules require
+two for exact optimality. At unit prices both allowances yield
+three excess tests. Thus the verdict change follows from the waiver,
+whereas the observed separation of budgets depends on the prices. These are model values over inputs. The
+historical review did not measure time saved by contacting either project.
+
+\subsection{Reusing real build products}\label{sec:builds}
+We chose three implementations of the same license metadata migration
+in Python packaging~\cite{pep639}. For each backend we rebuilt an
+unchanged downstream source release using an earlier and a later
+backend version. Figure~\ref{fig:work} shows how the checks consume
+their inputs. Check \(S\) regenerates a source distribution and checks
+its license files. \(R\) verifies the license text in a wheel built
+from that distribution and \(M\) checks its metadata. \(D\) builds
+a wheel directly and checks package identity and module entry files.
+\(F\) reads the license at its legacy flat location. An assertion can
+fail while the artifact remains readable. A build exception would
+terminate the experiment.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth,
+ box/.style={draw=ink,rounded corners=2pt,inner sep=4pt,fill=ink!4,align=center},
+ flow/.style={->,thick,draw=ink}]
+\node[box] (s) at (0,.75) {\(S\) Source};
+\node[box,draw=accent,dashed,fill=accent!4] (w) at (3.7,.75) {Rebuild wheel};
+\node[box] (r) at (8.0,1.17) {\(R\) Text at new path};
+\node[box] (m) at (8.0,.30) {\(M\) Metadata};
+\node[box] (d) at (0,-.75) {\(D\) Direct wheel};
+\node[box] (f) at (8,-.75) {\(F\) Text at old path};
+\draw[flow] (s)--(w);
+\draw[flow] (w.east)--++(.55,0)|-(r);
+\draw[flow] (w.east)--++(.55,0)|-(m);
+\draw[flow] (d)--(f);
+\end{tikzpicture}
+\caption{Two copies of a downstream source release. The dashed build
+is charged once and has no verdict bit. The two paths use different
+wheels. Five cold checks require seven build hooks. Reuse needs three.}
+\label{fig:work}
+\end{figure}
+
+We measured five randomized rounds of joint and separate executions
+for each backend version, 180 runs in total. Across the three new versions,
+joint execution reduced the median total time by 57.80--60.55\%
+relative to five separate cold checks.
+For planning we fixed each work item's price to the median of its five
+old-version joint measurements. Our primary rule always requires \(S\)
+and asks two independent questions, whether to require \(R,M\) and
+whether to require \(D,F\). We also tried a joint activation by two
+affirmative answers and a master switch above the independent choices.
+These are constructed downstream policies. The older versions all
+produced \(10011\) and the newer ones \(11110\) in order \(S,R,M,D,F\).
+The changed location is expected under the migration.
+
+\begin{table}[t]
+\caption{Worst excess in milliseconds at one extra question.
+Independent routes use the full \(32\times4\) worlds. The last column
+changes only the activation rule, requiring both answers for either route.}
+\label{tab:build}
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Backend & Additive control & Marginal prefix & Exact & Joint rule, exact\\
+\midrule
+Setuptools & 1135.398 & 556.670 & 556.670 & 1113.446\\
+Flit Core & 374.839 & 149.424 & 149.424 & 288.543\\
+Poetry Core & 1757.666 & 638.462 & 638.462 & 1270.418\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{When to ask.}
+For independent routes both thresholds equal one. For the other rules
+the minimum stays one but optimum cost requires two. This holds at all
+ten individual round prices per project. The additive control fixes
+\(D,F,S,R\) while the marginal prefix fixes \(D,F\)
+(Table~\ref{tab:build}). After observing failure of \(F\), asking
+whether the old location matters can settle rejection immediately.
+Once \(R\) has run, the second wheel has already been built. In 36
+paired trials on the newer releases the marginal policy was faster
+32 times. Across trials the two policies asked equally many questions
+on each input. Appendix~\ref{app:builds} gives timings and the unequal
+planning overheads.
+
+\paragraph{Does test order have to adapt?}
+For every project, rule and feasible \(r\) from zero through \(m\)
+we tried all 20 topological orders, yielding 420 comparisons.
+If a policy could ask only after completing the order, it never
+matched the optimum, even with early stopping at a forced verdict. Allowing questions
+between consecutive tests matched it in 51. The same 51 matched when
+skips were permitted. In particular, the single cold order \(D,F,S,R,M\)
+with adaptive questioning matched the marginal policy and the optimum
+in all 21 settings even without skips. The combined lower bound was exact
+throughout. Thus these builds demonstrate the importance of allowing
+early questions. They supply no advantage for changing test order online.
+
+\paragraph{What if only observed outcomes are possible?}
+Keeping only the two measured vectors in each independent-routes model
+changes \((\rmin,\ropt)\) from \((1,1)\) to \((0,1)\) and yields \(L=0\).
+We then added each of the 30 unseen vectors separately. For every
+backend, 13 additions preserved \((0,1)\), eight gave \((0,2)\)
+and nine gave \((1,1)\). The last nine are exactly the cases where
+\(S\) passes and both routes have a failure. Acceptance then requires
+both answers to be negative. In one order or the other a single
+affirmative witness can be found only on the second question.
+Excluding such cases from two observations alone would make an
+unjustified promise about the next release.

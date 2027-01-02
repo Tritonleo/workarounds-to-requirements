@@ -1,0 +1,352 @@
+\section{Supplementary proofs and algorithms}\label{app:dp}
+\subsection{Hindsight certificates and exact search}
+Write a history \(h\) as two partial assignments. Let \(V_h\) be the
+nonempty set of compatible worlds, \(I_h\) the questions already asked
+and \(T_h\) the tests already performed. If \(P\) is correct, then at
+any leaf reached by \((x,b)\) every vector \((x,b')\) agreeing on
+\(I_h\) reaches the same leaf. This follows by induction down the path.
+The same argument with \((x',b)\) and \(T_h\) proves the test claim.
+Consequently the two excesses are nonnegative on every path. Conversely,
+on a product domain two separate hindsight certificates need not
+determine a verdict together. For example take \(y=x_1\lor b_1\)
+at \(x_1=b_1=1\). Both empty sets certify the answer given the other
+coordinate, yet \((0,0)\) rejects. This is an enabled check waived
+when \(b_1=1\).
+
+For an unresolved state let \(B(h)\) contain all unread questions and
+all unread tests with their predecessors read. For action \(a\) let
+\(O(h,a)\) be its values in \(V_h\). The exact recursion is
+\[
+ V_r(h)=
+ \begin{cases}
+ \infty & |I_h|>r+\min_{w\in V_h}\qcert(w),\\
+ C(T_h)-\min_{w\in V_h}\tcert(w)&
+            \text{otherwise if \(y\) is constant on \(V_h\)},\\
+ \displaystyle\min_{a\in B(h)}\max_{v\in O(h,a)}V_r(h[a=v])&
+            \text{otherwise}.
+ \end{cases}
+\]
+The first branch is irreversible because counts never decrease. Stopping
+in the second branch is optimal by nonnegative prices. In the last
+branch every tree chooses some first action, and every nonempty child
+must have a valid subtree. Combining the minimizing subtrees proves
+attainment by induction on the number of unread coordinates. A
+topological extension exists whenever tests remain. The last branch
+cannot have an empty action set because a fully observed input has
+a unique verdict. Terminal costs include earlier observations, so no
+edge prices are added on return.
+
+To force a prefix we restrict \(B(h)\) to its next test until it is
+exhausted. For a fixed order with skips, keep questions available and
+allow only tests later than the greatest position read, with all their
+prerequisites already present. Without skips, only the immediate next
+test is allowed among tests. For the questions-last control force the
+whole order as a prefix. A uniform verdict always permits stopping.
+The implementation memoizes partial assignments. For example, a direct
+scan of all worlds at each state and each successor requires at most
+\(O((n+m)3^{n+m}|W|)\) row inspections after tabulating masks, prices
+and certificates. This is an upper bound for binary coordinates with
+constant-time mask operations. It excludes constructing the table.
+
+\paragraph{Question-only values.}
+For a question cell \(V\), let \(k(b)\) be the original certificate size.
+A terminal cell contributes \(-\min_{b\in V}k(b)\) to the residual
+objective. A nonterminal cell returns one plus the minimum, over
+splitting bits, of the maximum child value. Negative terminal values
+are necessary because earlier questions are counted on return. The
+root returns \(R(f)\). Replacing terminal values with zero returns
+\(D(f)\). For the all-success bound compute
+\[
+ A(V,0)=w(V),\quad
+ A(V,t+1)=\min\left(w(V),\ \min_i\max_{j\in\{0,1\}}
+                                  A(V_{i=j},t)\right),
+\]
+where \(i\) ranges over bits splitting \(V\). This recursion may stop
+before identifying any particular scope. It uses no outcome enumeration.
+
+\subsection{Extracting a rule from a trace}
+Fix the all-success vector and contract all test nodes. To retain the
+performed set during contraction, accumulate a mask along each path.
+At a leaf reached by a vector \(b\), if an enabled \(i\) is absent
+then the vector differing only at \(i\) reaches that leaf and must
+reject. This contradicts correctness. All \(b\) in a contracted leaf
+therefore have their selected sets inside its mask. This proves
+Proposition~\ref{th:trace} even when the mask also contains disabled
+prerequisites. In the common-rule setting a mixed leaf includes all
+checks and a vector requiring only \(G\). Its cost difference is at
+least \(U\). Conversely, a tree of depth \(D(f)\) has no mixed leaves
+and \(w(V)=0\) throughout. Thus \(A_r=U\) for \(r<D(f)\) and \(A_r=0\)
+afterwards.
+
+For the independent unit core, the cheapest test evidence is 1 if the
+core fails, 1 for a disabled successful core, \(M\) for an enabled
+optional failure with a successful core, and \(1+M\) for enabled
+success. Query evidence is \(k_f(b)\) precisely when the core succeeds
+and the optional test fails, and zero otherwise. These cases imply
+the following equivalent condition for a policy of excesses at most
+\((r,e)\), for \(M\ge1\),
+\[
+             r\ge R(f),\qquad e\ge 1,\qquad
+             (e\ge M\ \lor\ r\ge D(f)).
+\]
+For sufficiency at \(e\ge M\) perform both tests, consulting an
+\(R(f)\)-optimal tree only on the distinguishing outcome. Otherwise
+first determine the gate and then test the core before any enabled
+optional check. Necessity follows from contraction, the last-failure
+argument and the mixed-leaf cost. The independent expensive core in
+Proposition~\ref{th:gap} violates the unit-core price ordering.
+We checked its curve at all integer \(K\) from 4 to 64 and at 100,
+1,000 and 1,000,000 by two finite decision procedures.
+
+\subsection{Tightness of a fixed early commitment}\label{app:tight}
+Take two independent unit tests \(A,B\) with \(A\) ordered first on
+ties. For answers \(00,01,10,11\) choose respectively
+\(\varnothing,\{B\},\{B\},\{A,B\}\). At \(r=1\) the price floor is 1.
+The empty scope makes \(\Delta(F)=C(F)\), so the marginal rule fixes
+\(A\). A policy achieving excess 1 instead runs \(B\) first and asks
+the first bit.
+\begin{itemize}
+\item If \(B\) fails and the first bit is 1, reject. If it is 0,
+ask the second bit and accept exactly when that bit is 0.
+\item If \(B\) passes and the first bit is 0, accept. Otherwise
+run \(A\), accept on success and on failure ask the second bit,
+accepting exactly when it is 0.
+\end{itemize}
+Two questions occur only on nonconstant residual predicates. At least
+one question belongs to any certificate on those inputs. The empty
+scope pays just one test and all other scopes have test certificates
+of cost at least one, proving \(E_1=1\).
+
+Now take the input with both tests passing and answers \(00\). After
+\(A\), any policy omitting \(B\) on this input would have to rule out
+both \(01\) and \(10\) with \(B\) failing. One question cannot do so,
+yet \(\qcert=0\). The policy pays two for an empty test certificate.
+By Theorem~\ref{th:prefix} this gives equality. This is tightness for
+the specified rule and tie order. Reversing the order helps here.
+
+\paragraph{Why a fixed cold order can also lose.}
+Take unit tests \(A,B,D\) with \(A\) preceding \(B\). One preparation
+of price 5 serves \(A,B\), another of price 5 serves \(B,D\). The two
+scopes are \(\{A\}\) and \(\{B,D\}\). Cold prices are \(6,12,6\),
+and ties give the order \(A,D,B\). At \(r=1\) asking first and running
+\(D\) before preparing \(B\) on the wide scope attains \(L=1\).
+A policy constrained to that fixed order, even with skips, must run
+\(A\) before \(D\) on a successful wide path to leave \(B\) accessible.
+Changing \(D\) alone to failure costs at least 12 against a certificate
+of 6. Asking first and following the order achieves that excess of 6.
+This example isolates the effect of committing to a particular tie
+order, without excluding a better fixed order.
+
+\section{Mechanization boundary}\label{app:lean}
+The proof development uses Lean 4.15.0. The audit scripts compile
+dependencies afresh, reject warnings and check the reported axioms for
+each named result. The two lists contain 20 and eight entries. They
+use only subsets of propositional extensionality, classical choice and
+quotient soundness. The identifiers below refer to declarations in the
+replication package.
+
+\begin{itemize}
+\raggedright
+\item \texttt{Evidence.question\_classes} handles reduction to fixed
+observations. \texttt{Reserve.width\_bound} bounds extra questions.
+\texttt{Counts.exact\_span} and \texttt{Counts.threshold} capture the
+count-interval and voting arguments.
+\item \texttt{Gate.floors} establishes the two-test evidence values.
+\texttt{Gate.frontier} gives the feasibility equivalence above for a
+natural-valued fee with an active input and a supplied question cap.
+\texttt{Reserve.Tight.optimum} and \texttt{Reserve.Tight.prefix\_cost}
+check the tight example.
+\item \texttt{Reuse.cover} and \texttt{Reuse.tier\_lower} provide the
+witness argument for a tier. \texttt{Reuse.diminishing},
+\texttt{Reuse.trace}, \texttt{Reuse.transfer} and \texttt{Reuse.twice}
+check the shared-work transfer with a witness for each original
+execution. The formal trace can contain repeated cached tests, which
+carry no additional work. The proof in the text supplies the witness
+\(H_i\) or the empty set and contracts repeated observations.
+\end{itemize}
+The general group result and the trace bound are proved on paper.
+The same applies to Proposition~\ref{th:gap}, the upper bound for
+Theorem~\ref{th:tier} and the correspondence with the Python planner.
+The Lean checks do not cover the planner, the historical interpretation,
+the build harness or timing measurements.
+
+\section{Supplementary experiments}
+\subsection{Enumeration protocol}\label{app:grid}
+We used Python 3.12 and integer prices throughout. For \(m=1,2,3\)
+there are respectively 2, 14 and 254 nonconstant rules. Each was
+checked for independent optional prices 2 and 11, and on both the
+fork and chain with private prices 3 and 7 and shared setup 4.
+Separately we checked the 36 nonconstant voting thresholds up to
+eight votes. One fixed-budget checker enumerates closed subsets for
+certificates and uses Boolean reachability with a proposed excess
+limit. In the graph examples and the 90 outcome extensions it checks
+the computed optimum, infeasibility one integer below it, and any
+infeasible question allowances using a total-cost cap.
+
+For the three-test grid all tests have a private item of cost 1.
+A sharing block adds a cost-5 item used by its members. With one
+answer we enumerate \(8^2\) maps to subsets of three tests, all seven
+distinct transitive closures consistent with index order, and six
+sharing patterns. These are no block, one of the three possible pairs,
+one triple and the overlapping pairs \(12,23\). With two answers we
+enumerate \(8^4\) maps for each of two structures. The first has no
+edges and block \(12\). The second has edges from 1 to 2 and 3 and
+blocks \(12,23\). Thus \(64\cdot7\cdot6+4096\cdot2=10{,}880\).
+We use each allowance in \(0,\ldots,m\).
+
+Of 22,112 feasible instances 3,268 have \(E_r=0\), so a ratio-only
+summary would discard a substantive boundary case. The additive
+control incurs positive excess on 850 of them, the fixed cold order
+on 72 and the marginal prefix on none. In 104 models a lower price
+tier strictly improves the floor obtained using only the largest
+price in each scope. The all-success bound is strictly stronger than
+the tier floor on 6,762 feasible instances. Of these, 6,282 become
+exact with that bound.
+
+\subsection{Review models and prices}\label{app:reviews}
+Table~\ref{tab:review} reports the reconstructed questions and the
+minimum feasible and cost-optimal allowances. Each identifier links
+to the public review. Commit identifiers and individual measurements
+are in the replication data. A positive answer is oriented toward the
+historical choice, but both alternatives enter the search.
+
+\begin{table}[ht]
+\caption{Review models at candidate median prices. Both cost columns
+use microseconds of worst excess, rounded to the nearest nanosecond.
+The unit-price model has the same \(\rmin\) and always reaches its
+own floor there.}
+\label{tab:review}
+\centering\small
+\begin{tabular}{llrrrr}
+\toprule
+Review & Question topics & \(\rmin\) & \(\ropt\) & \(E_{\rmin}\) & \(L\)\\
+\midrule
+\prlink{pallets/jinja}{1663}{Jinja} & Missing path report & 0 & 1 & 22.846 & 9.594\\
+\prlink{python-babel/babel}{1105}{Babel} & Read escaped names & 0 & 1 & 70.045 & 48.471\\
+\prlink{python-babel/babel}{1173}{Babel} & Empty and null keys & 1 & 1 & 63.198 & 63.198\\
+\prlink{more-itertools/more-itertools}{855}{more-itertools} & Strict sampling & 0 & 1 & 15.047 & 14.187\\
+\prlink{more-itertools/more-itertools}{1040}{more-itertools} & Window and keyword & 1 & 1 & 4.181 & 4.181\\
+\prlink{python-attrs/attrs}{1417}{attrs} & Iterator support & 0 & 1 & 685.309 & 673.684\\
+\prlink{python-attrs/attrs}{1457}{attrs} & Two downstream waivers & 1 & 2 & 1470.346 & 1208.665\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Jinja the observation for each missing-template case distinguishes
+a message, an attribute-only result and neither acceptable result.
+The encoded alternatives preserve the missing template name. For
+Babel \#1105 the test of tab preservation is stricter than the expressed
+concern about filenames with spaces. For \#1173 the encoding observes
+which keys are queried. A return-value-only oracle would miss part
+of this behavior. The strict sampling question covers weighted and
+unweighted calls. The window review contains a choice of keyword as
+well as treatment of a nonpositive window. The first attrs review
+extends a generator example to other iterators.
+
+In \prlink{python-attrs/attrs}{1457}{attrs} the
+\href{https://github.com/python-attrs/attrs/pull/1457\#pullrequestreview-3080958055}{review example},
+\href{https://github.com/python-attrs/attrs/pull/1457\#issuecomment-3146677758}{Hypothesis response}
+and
+\href{https://github.com/python-attrs/attrs/pull/1457\#issuecomment-3149312747}{Airflow response}
+motivate the answer coordinates. The candidate \texttt{d19e543}
+and final snapshot \texttt{cc4517d} both yield \(1110\).
+An explicit override, inherited positional parameters and a migration
+option pass. The old definition raises \texttt{ValueError}. We require
+the first three checks and waive the fourth only at \(11\). This
+uses three mandatory checks, so we computed the costs by enumeration
+rather than substituting them into the two-test equation.
+
+\subsection{Release pairs and accounting}\label{app:builds}
+The relevant reviews are
+\prlink{pypa/setuptools}{4829}{Setuptools},
+\prlink{pypa/flit}{705}{Flit} and
+\prlink{python-poetry/poetry-core}{870}{Poetry Core}.
+We compare published releases, which include other changes. None
+of the checks assumes a specific upstream continuous integration policy.
+Each pair of releases built the same downstream input.
+\begin{itemize}
+\item Setuptools 76.1.0 and 77.0.1 with Lark 1.2.2.
+\item Flit Core 3.10.1 and 3.11.0 with packaging 24.2.
+\item Poetry Core 2.1.3 and 2.2.0 with TOMLKit 0.13.2.
+\end{itemize}
+\(S\) compares root license files byte for byte. \(R\) compares each
+license under the wheel's \texttt{.dist-info/licenses/} directory.
+\(M\) requires metadata version at least 2.4 and exact equality of
+the declared \texttt{License-File} set to the expected file names.
+\(F\) checks the old flat location. Setuptools already declared the
+files in the old wheel, but metadata version 2.2 still failed \(M\).
+
+\begin{table}[ht]
+\caption{Old-version median work prices in microseconds. \(W'\) is
+the hidden wheel rebuild. The price of observing \(R\) from scratch
+includes \(S,W',R\). The extra work of \(M\) after \(R\) is just \(M\).}
+\label{tab:price}
+\centering
+\begin{tabular}{lrrrrrr}
+\toprule
+Backend & \(S\) & \(W'\) & \(R\) & \(M\) & \(D\) & \(F\)\\
+\midrule
+Setuptools & 578647 & 556291 & 268 & 485 & 556210 & 192\\
+Flit Core & 235648 & 138700 & 243 & 419 & 148933 & 248\\
+Poetry Core & 1125798 & 631538 & 177 & 418 & 638132 & 153\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For example, in the Setuptools model the union at the price of \(R\)
+costs \(1691608\) microseconds. Subtracting its cold price \(1135206\)
+gives \(556402\). At the price of \(M\) the corresponding subtraction
+gives \(556670\), the global floor. Under joint activation, fixing only
+one question leaves a leaf with scopes \(\{S\}\) and all five checks.
+Its disagreement costs \(1113446\). This exceeds twice the floor by
+only 106 microseconds. The question thresholds stayed fixed
+over the measured prices, while crossing this factor-two boundary
+was sensitive to timing variation.
+
+\begin{table}[ht]
+\caption{Online policy trials on new releases, aggregated seconds
+and number of pairs in which the marginal policy was faster.
+Each row covers three backends with three paired executions each.}
+\label{tab:paired}
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Required in addition to \(S\) & Additive & Marginal & Faster pairs\\
+\midrule
+Neither route & 14.807 & 10.714 & 9/9\\
+Rebuilt wheel only & 15.282 & 15.183 & 5/9\\
+Legacy path only & 14.599 & 4.366 & 9/9\\
+Both routes & 14.388 & 4.086 & 9/9\\
+\midrule
+Total & 59.075 & 34.349 & 32/36\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:paired} uses \(r=1\). In each pair we randomized
+which policy ran first. Each used a fresh directory, cached work
+within a run and read preset answers. All 72 decisions agreed with
+the corresponding complete checklist. The additive control planned
+on demand with caching. The marginal tree was precomputed. Timings
+include online decision overhead but exclude precomputation,
+downloading, environment preparation, cleanup and human waiting.
+The aggregate reduction of 41.85\% weights four hypothetical needs
+equally by trial count. It is conditional on this comparator and mix.
+When only the rebuilt wheel mattered both policies ran all checks.
+The aggregate difference there was 0.64\%, and on Poetry Core the
+marginal policy took 1.71\% longer. The fixed-order experiment uses
+exact prices and has no corresponding wall-clock measurements.
+
+\paragraph{Sensitivity to the possibility set.}
+With only the old and new vectors, \(S,D\) always pass. If both routes
+are required neither vector passes both. If neither is required both
+vectors pass. For a single required route, one distinguishing
+observation suffices. The two-outcome model therefore has zero
+unrestricted excess. Its curve is \((556402,0,0)\) for Setuptools,
+\((149181,0,0)\) for Flit Core and \((638285,0,0)\) for Poetry Core,
+in microseconds. Every additional vector is a hypothetical possibility.
+The nine vectors that change feasibility arise from three possible
+failing pairs on each route with \(S=1\), giving \(3\cdot3=9\).
+The questions can still be answered in either order. The obstacle at
+zero excess is identifying which single affirmative answer, if any,
+will settle rejection.

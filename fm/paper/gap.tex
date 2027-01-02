@@ -1,0 +1,32 @@
+\subsection{A failure that the successful trace cannot price}\label{sec:gap}
+The common prerequisite in Theorem~\ref{th:gate} does real work.
+Without it even the two lower bounds together can miss an arbitrarily
+large cost. The following family arose from a three-check example.
+
+\begin{proposition}[An independent mandatory test]\label{th:gap}
+Let \(G\) be mandatory and cost \(K\ge4\). Two optional checks \(A,B\)
+are enabled together by \(b_1\land b_2\). They share a unit setup and
+cost 1 and 2 privately, respectively. There are no edges or other shared
+items. Then \(A_1=L=4\), yet \((E_0,E_1,E_2)=(\infty,K+1,4)\).
+\end{proposition}
+\begin{proof}
+A depth-one tree must mix scopes on some leaf, giving \(A_1=4\).
+The enabled tiers at \(2,3,K\) yield \(0,1,4\), so \(L=4\).
+Theorem~\ref{th:feasible} gives \(\rmin=1\).
+
+Take any policy at allowance one on the enabled all-success input.
+Change the last optional test observed to failure. Both optional
+tests still run. If \(G\) has yet to run, at most one question can
+have been asked, since a completion with \(G\) failing has
+\(\qcert=0\). A second question remains forbidden until \(G\) runs.
+With at most one affirmative answer, a disabled scope with \(G\)
+passing is still possible, so the policy cannot reject yet. Hence
+the changed execution pays \(K+4\) for a failure certified at cost
+at most 3. Conversely, run \(G,A,B\) in that order, stopping on a
+failed core and computing the gate on the first optional failure.
+The worst enabled excess is \(K+1\) on a failure of \(B\) alone.
+Disabled inputs waste at most 4. \qed\end{proof}
+
+The existence of a still possible \emph{different} failure constrains
+the questions allowed on the current path. Pricing only successful
+paths cannot express that restriction.

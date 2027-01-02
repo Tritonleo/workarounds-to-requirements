@@ -1,0 +1,186 @@
+\section{When skipping a test computes a requirement}\label{sec:gate}
+\subsection{The first feasible allowance}
+Fix \(x\) and write \(f_x(b)=y(x,b)\). For a Boolean function \(f\) write
+\(k_f(b)\) for the size of a smallest certificate of \(f(b)\) in answer
+coordinates. Over exact question trees \(D'\) computing \(f\), with
+path lengths \(d_{D'}(b)\), define
+\[
+ R(f)=\min_{D'}\max_b (d_{D'}(b)-k_f(b)),\qquad
+ D(f)=\min_{D'}\max_b d_{D'}(b).
+\]
+Both quantities are invariant under complement. A constant function
+has both equal to zero. For a function with \(d>0\) relevant bits,
+\(R(f)\le d-1\) by reading all relevant bits.
+
+\begin{theorem}[Feasibility]\label{th:feasible}
+For any finite outcome set and binary verdict, provided all tests can be
+completed, \(\rmin=\max_{x\in X} R(f_x)\).
+\end{theorem}
+\begin{proof}
+On fixing \(x\), contract every test node to its observed child.
+The remaining tree computes \(f_x\) with unchanged question counts,
+and \(k_{f_x}(b)=\qcert(x,b)\). Conversely, perform every test in
+topological order and use an optimizing tree for the observed \(x\).
+\qed\end{proof}
+
+This reduction isolates what can change feasibility. Altering prices
+or adding precedence while keeping all outcomes possible has no effect.
+Ruling out a joint failure may matter even if both individual failures
+remain possible.
+
+\begin{proposition}[Symmetric rules]\label{th:count}
+Let nonconstant \(f\) depend only on the number of yes answers among
+\(m\) bits. If the longest constant run in its values at counts
+\(0,\ldots,m\) has length \(\ell\), then \(R(f)=\ell-1\) and \(D(f)=m\).
+For approval by at least \(s\) votes, \(R(f)=\max(s-1,m-s)\).
+\end{proposition}
+\begin{proof}
+Fixing \(a\) yes and \(d\) no answers admits exactly the counts in
+\([a,m-d]\). Any certificate therefore fixes at least \(m-\ell+1\)
+bits. For the converse choose a change between \(j\) and \(j+1\)
+bordering a longest run. Give the first \(m-1\) distinct queries
+exactly \(j\) yes answers in any prescribed sequence. Both final
+counts remain possible at every earlier step. Choose the last answer
+to land inside that run, say \([u,v]\). The resulting input has a
+certificate of \(u\) yes and \(m-v\) no answers and has required
+\(m\) queries. The two runs of a threshold have lengths \(s\) and
+\(m-s+1\). \qed\end{proof}
+
+\subsection{A common activation rule}
+Assume the full outcome cube from here through
+Section~\ref{sec:shared}. Consider a mandatory root \(G\) and a nonempty
+group of optional checks, each transitively dependent on \(G\). A
+nonconstant Boolean rule \(f(b)\) activates the entire group when true.
+Let \(U=C([n])-C(\{G\})\) be the incremental price of the group.
+
+\begin{theorem}[Two question thresholds]\label{th:gate}
+For a common activation rule,
+\begin{equation}
+ E_r=\begin{cases}
+ +\infty & r<R(f),\\
+ U & R(f)\le r<D(f),\\
+ L & r\ge D(f).
+ \end{cases}\label{eq:gate}
+\end{equation}
+If \(L<U\) then \(\ropt=D(f)\). If \(L=U\) then
+\(\ropt=\rmin=R(f)\).
+\end{theorem}
+\begin{proof}
+The residual verdict is constant when \(G\) fails or all tests pass.
+Otherwise it is \(\neg f\). All cases occur. Theorem~\ref{th:feasible}
+gives the first threshold. Every test certificate costs at least
+\(C(\{G\})\), since even a single optional failure requires \(G\).
+Thus the test-all construction costs at most \(U\) in excess.
+
+Now simulate a policy of excess strictly below \(U\) by answering
+every test with success. For enabled inputs it must perform every
+test, since any unobserved enabled result could alone fail. For
+disabled inputs it must omit at least one test, since the certificate
+costs only \(C(\{G\})\). Label each simulated leaf by whether the
+policy performed all tests. This computes \(f\) using just its questions.
+Every simulated input satisfies \(\qcert=0\), so its depth is at
+most \(r\). Hence \(r\ge D(f)\). Figure~\ref{fig:trace} illustrates
+the reduction.
+
+Finally, learning \(f\) first with \(D(f)\) questions permits the best
+test strategy for either scope. With unrestricted questions the
+best value is the maximum of these two scope-specific optima.
+Fixing a complete answer vector in any unrestricted policy gives the
+lower bound, and learning the scope attains it. \qed\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth,
+ box/.style={draw=ink,rounded corners=2pt,align=center,inner sep=4pt,fill=ink!4},
+ line/.style={->,thick,draw=ink}]
+\node[box] (p) at (0,0) {Run the verifier\\on answers \(b\)};
+\node[box] (t) at (4.0,0) {Return 1 for every test\\Log the tests performed};
+\node[box] (a) at (8.35,.67) {All tests run\\Infer \(f(b)=1\)};
+\node[box] (b) at (8.35,-.67) {Some test omitted\\Infer \(f(b)=0\)};
+\draw[line] (p)--(t);
+\draw[line] (t.east)--++(.35,0)|-(a);
+\draw[line] (t.east)--++(.35,0)|-(b);
+\node[below=6pt of t,align=center,text=accent] {Every verdict is accept\\Every question is excess};
+\end{tikzpicture}
+\caption{Reading a decision tree from an all-success trace under
+\(E(P)<U\). The simulation reads the actual answers only on request.
+The output bit is recovered from the work done.}
+\label{fig:trace}
+\end{figure}
+
+\paragraph{Independent checks.}
+The running example has no precedence edge. With a unit core and an
+independent check priced at \(M\ge1\), (\ref{eq:gate}) still holds
+with \(U=M\) and \(L=1\). Every certificate costs at least 1. On an
+enabled all-success path, changing the last test alone to failure
+forces at least one unit of excess. Checking the core first attains
+one once the scope is known. The same trace argument applies. With
+five voters and majority activation, the values for allowances
+\(0,\ldots,5\) are \(\infty,\infty,M,M,M,1\).
+Since \(M\) is arbitrary, even one fewer question than \(D(f)\) can
+preclude any fixed multiple of the unrestricted value. Here \(r\)
+limits \emph{excess} questions. A policy at \(r=2\) may still ask all
+five voters on a failure with a three-vote certificate.
+
+\paragraph{An executable policy for a voting rule.}
+For a threshold of \(s\) out of \(m\), the following implementation of
+the two-test result needs only a vote count and a count of remaining
+voters. It runs in \(O(m)\) decisions and never queries a voter twice.
+\begin{enumerate}
+\item Refuse an infeasible allowance \(r<\max(s-1,m-s)\) at planning
+time. Run \(G\). Reject immediately on its failure.
+\item If \(r<m\), run the optional test now and accept on success.
+Otherwise leave its result unknown.
+\item Ask in a fixed order until the yes count reaches \(s\) or the
+remaining votes cannot bring it to \(s\). In the latter case accept.
+In the former case return the optional test result, running it now
+if it is still unknown.
+\end{enumerate}
+In step 3 with \(r<m\), the only remaining outcome has residual
+predicate \(\neg f\), so Proposition~\ref{th:count} bounds the excess.
+With \(r\ge m\), the strategy knows whether to incur the optional cost.
+The implementation was checked on all inputs for 106 threshold and
+allowance combinations up to eight voters.
+
+\paragraph{Where the formula stops.}
+Consider \(G\) of cost 1 followed by two checks sharing preparation of
+cost 4 and incurring private costs 3 and 7. Their cold prices are 8 and
+12. The total is 15. With activation \(a\land b\) for both checks,
+the curve is \((\infty,14,3)\). Requiring the cheaper check before the
+other changes it to \((\infty,14,0)\). The second test's certificate
+now includes the first. If instead the parallel checks have separate
+rules \(h\land a\) and \(h\land b\), exact search gives
+\((\infty,14,7,3)\). An intermediate value emerges because the trace
+can omit just one obligation. We give the search and an additional
+boundary case in Appendix~\ref{app:dp}.
+
+\subsection{A trace bound for different activation rules}\label{sec:trace}
+The all-success simulation also works when several obligations can
+be omitted separately. For a nonempty set \(V\) of answer vectors
+define the cost of their unresolved disagreement by
+\[
+ w(V)= C\Big(\bigcup_{b\in V} S_b\Big)-\min_{b\in V} C(S_b).
+\]
+Let \(\mathcal{D}_r\) be the question trees of depth at most \(r\) with
+no required output label. Their nonempty leaves partition the answer
+cube into sets \(V\). Write \(A_r=\min_{D'\in\mathcal{D}_r}
+\max_{V\text{ leaf of }D'} w(V)\).
+
+\begin{proposition}[Unresolved scope]\label{th:trace}
+Every feasible allowance satisfies \(E_r\ge\max(L,A_r)\).
+\end{proposition}
+\begin{proof}
+Simulate any feasible policy with every test returning 1. Its question
+tree belongs to \(\mathcal{D}_r\) because \(\qcert=0\). All inputs
+at one leaf execute the same tests. Their common trace must cover the
+union of their scopes, while one input has the smallest certificate
+cost at that leaf. This gives \(w(V)\). Minimize over question trees
+and use \(E_r\ge L\). \qed\end{proof}
+
+For a common rule, any leaf mixing enabled and disabled answers costs
+\(U\), recovering the jump in Theorem~\ref{th:gate}. For the separate
+rules \(h\land a,h\land b\), the values \(A_1,A_2,A_3\) are \(14,7,0\).
+At depth two, querying \(h\) then \(b\) when necessary leaves at most
+the cheaper branch unresolved. Together with \(L=3\) this explains all
+three finite costs. The bound can be strict when a cheap rejection
+requires an early action that is wasteful on the successful trace.
